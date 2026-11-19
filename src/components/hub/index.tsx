@@ -48,6 +48,7 @@ import {
 import { LiveClock } from "@/components/ui/live-clock";
 import { playMicroTick, getSoundMuted, toggleSound } from "@/lib/sound";
 import { CommandPalette } from "./command-palette";
+import { FannedCardDeck } from "./fanned-cards";
 
 type ProjectCategory = "all" | "web" | "systems" | "mobile" | "ai";
 type ViewMode = "list" | "bento";
@@ -138,6 +139,28 @@ export function ExecutiveHub() {
       el.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
+
+  // Surprise Me Random Project Handler (inspired by directoryyy.com)
+  const handleSurpriseProject = useCallback(() => {
+    playMicroTick();
+    const randomIndex = Math.floor(Math.random() * projects.length);
+    const randomProject = projects[randomIndex];
+    if (randomProject) {
+      setSelectedModalProject(randomProject);
+      showToast(
+        isId
+          ? `🎲 Membuka: ${randomProject.title}`
+          : `🎲 Deep-dive: ${randomProject.title}`
+      );
+    }
+  }, [isId, showToast]);
+
+  // Toggle View Mode (List vs Bento Grid)
+  const handleToggleViewMode = useCallback(() => {
+    playMicroTick();
+    setViewMode((prev) => (prev === "list" ? "bento" : "list"));
+    showToast(viewMode === "list" ? "Grid View" : "List View");
+  }, [showToast, viewMode]);
 
   // Mouse move handler for floating image preview (strictly active only when project hovered)
   const handleMouseMove = useCallback(
@@ -252,6 +275,20 @@ export function ExecutiveHub() {
         shortcut: "L",
       },
       {
+        id: "act-surprise",
+        group: isId ? "Aksi Cepat" : "Quick Actions",
+        title: isId ? "Acak Proyek Unggulan (Surprise Me)" : "Surprise Me (Random Project)",
+        action: () => handleSurpriseProject(),
+        shortcut: "R",
+      },
+      {
+        id: "act-viewmode",
+        group: isId ? "Aksi Cepat" : "Quick Actions",
+        title: isId ? "Ganti Tampilan (List / Grid)" : "Toggle View (List / Grid)",
+        action: () => handleToggleViewMode(),
+        shortcut: "V",
+      },
+      {
         id: "act-cv",
         group: isId ? "Aksi Cepat" : "Quick Actions",
         title: "Download CV (Resume PDF)",
@@ -269,9 +306,9 @@ export function ExecutiveHub() {
         shortcut: "↗",
       })),
     ];
-  }, [handleCopyEmail, handleToggleSound, isDark, isId, jumpToSection, runConcurrencySimulation, setTheme, showToast, toggleLanguage]);
+  }, [handleCopyEmail, handleSurpriseProject, handleToggleSound, handleToggleViewMode, isDark, isId, jumpToSection, runConcurrencySimulation, setTheme, showToast, toggleLanguage]);
 
-  // Global Keyboard Shortcuts (Cmd+K, C, T, 1-5, Esc)
+  // Global Keyboard Shortcuts (Cmd+K, C, T, S, R, V, 1-5, Esc)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Close Case Study Modal
@@ -303,6 +340,20 @@ export function ExecutiveHub() {
       if (isInput) return;
 
       const key = e.key.toLowerCase();
+
+      // R: Surprise Me (Random Project)
+      if (key === "r" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        handleSurpriseProject();
+        return;
+      }
+
+      // V: Toggle View Mode
+      if (key === "v" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        handleToggleViewMode();
+        return;
+      }
 
       // C: Copy Email
       if (key === "c" && !e.metaKey && !e.ctrlKey) {
@@ -352,7 +403,9 @@ export function ExecutiveHub() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
     handleCopyEmail,
+    handleSurpriseProject,
     handleToggleSound,
+    handleToggleViewMode,
     isCommandOpen,
     isDark,
     isId,
@@ -685,11 +738,67 @@ export function ExecutiveHub() {
       </AnimatePresence>
 
       {/* ===================================================================== */}
+      {/* DESKTOP TACTILE FLOATING DOCK (directoryyy.com Standard)              */}
+      {/* ===================================================================== */}
+      <div className="hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-2xl items-center gap-3 font-mono text-xs transform-gpu select-none">
+        {/* Live Availability Status */}
+        <div className="flex items-center gap-2 pr-2.5 border-r border-border/70">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span className="text-[11px] text-foreground font-semibold">
+            {isId ? "Tersedia untuk Rekrutmen" : "Available for Work"}
+          </span>
+        </div>
+
+        {/* Surprise Me Randomizer */}
+        <button
+          onClick={handleSurpriseProject}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted/80 hover:bg-muted text-foreground transition-all cursor-pointer group"
+          title="Surprise Me (Press R)"
+        >
+          <span className="text-xs group-hover:rotate-12 transition-transform">🎲</span>
+          <span className="text-[11px] font-semibold">{isId ? "Acak Proyek" : "Surprise Me"}</span>
+          <kbd className="px-1 py-0.2 rounded bg-background border border-border/70 text-[9px] text-muted-foreground">
+            R
+          </kbd>
+        </button>
+
+        {/* View Mode Toggle */}
+        <button
+          onClick={handleToggleViewMode}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted/80 hover:bg-muted text-foreground transition-all cursor-pointer"
+          title="Toggle List/Grid View (Press V)"
+        >
+          <span className="text-[11px]">
+            {viewMode === "list" ? "Grid" : "List"}
+          </span>
+          <kbd className="px-1 py-0.2 rounded bg-background border border-border/70 text-[9px] text-muted-foreground">
+            V
+          </kbd>
+        </button>
+
+        {/* Command Menu Trigger */}
+        <button
+          onClick={() => {
+            playMicroTick();
+            setIsCommandOpen(true);
+          }}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-foreground text-background font-bold text-[11px] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-xs"
+          title="Command Palette (Cmd+K)"
+        >
+          <Command size={12} weight="bold" />
+          <span>⌘K</span>
+        </button>
+      </div>
+
+      {/* ===================================================================== */}
       {/* MOBILE FLOATING QUICK-NAV HUD (Viewport < 1024px)                     */}
       {/* ===================================================================== */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="lg:hidden fixed bottom-5 inset-x-0 mx-auto w-fit z-40 px-3 py-1.5 rounded-full bg-card/85 backdrop-blur-xl border border-border/80 shadow-xl flex items-center gap-1"
+        className="lg:hidden fixed bottom-5 inset-x-0 mx-auto w-fit z-40 px-3 py-1.5 rounded-full bg-card/90 border border-border/80 shadow-xl flex items-center gap-1"
       >
         {[
           { id: "overview", label: "Overview", icon: Sparkle },
@@ -722,6 +831,14 @@ export function ExecutiveHub() {
             </button>
           );
         })}
+        {/* Mobile Surprise Project Quick Button */}
+        <button
+          onClick={handleSurpriseProject}
+          className="p-1.5 rounded-full text-foreground hover:bg-muted transition-colors cursor-pointer"
+          title="Surprise Project"
+        >
+          <span className="text-xs">🎲</span>
+        </button>
       </nav>
 
       {/* Main Dual-Column Container */}
@@ -1029,11 +1146,12 @@ export function ExecutiveHub() {
                         playMicroTick();
                         setViewMode("list");
                       }}
-                      className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
                         viewMode === "list" ? "bg-background text-foreground shadow-xs font-bold" : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
-                      List
+                      <span>List</span>
+                      <kbd className="hidden sm:inline px-1 py-0.2 rounded bg-muted text-[9px] font-mono text-muted-foreground">V</kbd>
                     </button>
                     <button
                       onClick={() => {
@@ -1048,6 +1166,13 @@ export function ExecutiveHub() {
                     </button>
                   </div>
                 </div>
+
+                {/* 3D FANNED CARD DECK (Signature Showcase inspired by directoryyy.com) */}
+                <FannedCardDeck
+                  projects={projects}
+                  onSelectProject={setSelectedModalProject}
+                  isId={isId}
+                />
 
                 {/* Category Pills */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -1076,10 +1201,10 @@ export function ExecutiveHub() {
                 </div>
               </div>
 
-              {/* LIST VIEW with Gliding Spring Spotlight (Paco Coursey / Rauno Style) */}
+              {/* LIST VIEW with Mutual Dimming Spotlight Focus (directoryyy.com Standard) */}
               {viewMode === "list" && (
                 <div
-                  className="space-y-1 relative"
+                  className="space-y-1 relative group/projects-list"
                   onMouseLeave={() => {
                     setHoveredProjectId(null);
                     setActivePreviewProject(null);
@@ -1096,7 +1221,7 @@ export function ExecutiveHub() {
                           setHoveredProjectId(project.id);
                           setActivePreviewProject(project);
                         }}
-                        className="relative group rounded-xl p-3.5 sm:p-4 transition-colors flex flex-col gap-2.5 border border-transparent hover:border-border/40"
+                        className="relative group rounded-xl p-3.5 sm:p-4 transition-all duration-200 flex flex-col gap-2.5 border border-transparent hover:border-border/40 group-hover/projects-list:opacity-35 hover:!opacity-100"
                       >
                         {/* Gliding Spring Hover Pill */}
                         {isHovered && (
