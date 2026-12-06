@@ -85,7 +85,7 @@ export function ExecutiveHub() {
   // Command Palette & CV Role Selector State
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
-  const [isSimpleMode, setIsSimpleMode] = useState(false);
+  const [isSimpleMode, setIsSimpleMode] = useState(true);
 
   // Floating Cursor Preview Motion Values (Signature Moment)
   const mouseX = useMotionValue(-500);
