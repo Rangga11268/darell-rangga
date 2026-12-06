@@ -76,43 +76,41 @@ export function PixelHorizonCanvas({
     let lastFrame = 0;
 
     const drawFrame = (t: number) => {
-      // 1. Sky backdrop (Winter Night vs Winter/Spring Dusk)
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, 46);
+      // 1. Sky backdrop (harmonized with portfolio's obsidian/editorial-stone palette)
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 48);
       if (isDark) {
-        skyGrad.addColorStop(0, "#060913");
-        skyGrad.addColorStop(0.55, "#11182c");
-        skyGrad.addColorStop(1, "#1e293b");
-      } else if (season === "spring") {
-        skyGrad.addColorStop(0, "#1e293b");
-        skyGrad.addColorStop(0.55, "#475569");
-        skyGrad.addColorStop(1, "#94a3b8");
+        skyGrad.addColorStop(0, "#05060a");
+        skyGrad.addColorStop(0.55, "#0c0f17");
+        skyGrad.addColorStop(1, "#181b24");
       } else {
-        skyGrad.addColorStop(0, "#0f172a");
-        skyGrad.addColorStop(0.6, "#1e293b");
-        skyGrad.addColorStop(1, "#475569");
+        skyGrad.addColorStop(0, "#d4d4d8");
+        skyGrad.addColorStop(0.55, "#e4e4e7");
+        skyGrad.addColorStop(1, "#f4f4f5");
       }
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Twinkling pixel stars
+      // 2. Twinkling pixel stars (dark mode) / faint dust motes (light mode)
       for (const s of stars) {
-        const b = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.04 + s.phase));
-        ctx.fillStyle = `rgba(226, 232, 240, ${b.toFixed(2)})`;
+        const b = 0.25 + 0.65 * Math.abs(Math.sin(t * 0.04 + s.phase));
+        ctx.fillStyle = isDark
+          ? `rgba(228, 228, 231, ${b.toFixed(2)})`
+          : `rgba(82, 82, 91, ${(b * 0.35).toFixed(2)})`;
         ctx.fillRect(s.x, s.y, 1, 1);
       }
 
-      // 3. Glowing Pixel Moon
+      // 3. Glowing Pixel Moon (Dark) / Soft Sun Disc (Light)
       const mx = 178;
       const my = 14;
-      ctx.fillStyle = "rgba(241, 245, 249, 0.14)";
+      ctx.fillStyle = isDark ? "rgba(250, 250, 250, 0.1)" : "rgba(24, 24, 27, 0.08)";
       ctx.fillRect(mx - 6, my - 6, 13, 13);
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = isDark ? "#fafafa" : "#ffffff";
       ctx.fillRect(mx - 3, my - 3, 7, 7);
       ctx.fillRect(mx - 4, my - 2, 9, 5);
       ctx.fillRect(mx - 2, my - 4, 5, 9);
 
       // 4. Distant pine silhouettes along cliff tops
-      ctx.fillStyle = isDark ? "#0b1120" : "#1e293b";
+      ctx.fillStyle = isDark ? "#09090b" : "#3f3f46";
       const pineXs = [6, 15, 24, 34, 52, 166, 178, 194, 212, 226];
       for (const px of pineXs) {
         const py = px < 100 ? 18 : 16;
@@ -121,28 +119,41 @@ export function PixelHorizonCanvas({
         ctx.fillRect(px - 3, py - 2, 8, 3);
       }
 
-      // 5. Left & Right Rocky Cliffs
-      ctx.fillStyle = season === "spring" ? "#3f2e2b" : "#2d2a3e";
+      // 5. Left & Right Rocky Cliffs (Zinc / Charcoal Editorial Palette)
+      ctx.fillStyle = isDark ? "#18181b" : "#3f3f46";
       ctx.fillRect(0, 18, 98, 36);
       ctx.fillRect(142, 16, 98, 38);
 
       // Cliff rock ledges & highlights
-      ctx.fillStyle = season === "spring" ? "#5c4033" : "#443c59";
+      ctx.fillStyle = isDark ? "#27272a" : "#52525b";
       ctx.fillRect(8, 22, 78, 4);
       ctx.fillRect(14, 32, 66, 3);
       ctx.fillRect(150, 21, 80, 4);
       ctx.fillRect(160, 34, 68, 3);
 
-      // Snow or moss cap on cliff edges
-      ctx.fillStyle = season === "spring" ? "#4d7c0f" : "#cbd5e1";
+      // Snow (Winter) or Muted Emerald Moss (Spring) cap on cliff edges
+      ctx.fillStyle =
+        season === "spring"
+          ? isDark
+            ? "#059669"
+            : "#10b981"
+          : isDark
+            ? "#a1a1aa"
+            : "#fafafa";
       ctx.fillRect(0, 17, 98, 2);
       ctx.fillRect(142, 15, 98, 2);
 
-      // 6. Cascading Pixel Waterfall (Center x: 98..142)
+      // 6. Cascading Silver-Slate Pixel Waterfall (Center x: 98..142)
       const wfGrad = ctx.createLinearGradient(0, 16, 0, 56);
-      wfGrad.addColorStop(0, "#60a5fa");
-      wfGrad.addColorStop(0.5, "#93c5fd");
-      wfGrad.addColorStop(1, "#e0f2fe");
+      if (isDark) {
+        wfGrad.addColorStop(0, "#3f3f46");
+        wfGrad.addColorStop(0.5, "#71717a");
+        wfGrad.addColorStop(1, "#d4d4d8");
+      } else {
+        wfGrad.addColorStop(0, "#71717a");
+        wfGrad.addColorStop(0.5, "#a1a1aa");
+        wfGrad.addColorStop(1, "#fafafa");
+      }
       ctx.fillStyle = wfGrad;
       ctx.fillRect(98, 16, 44, 40);
 
@@ -151,42 +162,56 @@ export function PixelHorizonCanvas({
         const sx = 100 + ((i * 7) % 40);
         const sy = 16 + ((Math.floor(t * 1.4) + i * 9) % 36);
         const sh = 4 + (i % 4);
-        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.65)" : "rgba(186,230,253,0.5)";
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.6)" : "rgba(228,228,231,0.4)";
         ctx.fillRect(sx, sy, 1, Math.min(sh, 56 - sy));
       }
 
       // 7. River & Ground Bank
-      ctx.fillStyle = season === "spring" ? "#1e3a2f" : "#1e293b";
+      ctx.fillStyle = isDark ? "#09090b" : "#27272a";
       ctx.fillRect(0, 52, W, 16);
 
-      // Shimmering river stream
-      ctx.fillStyle = "#1d4ed8";
+      // Shimmering slate-silver river stream
+      ctx.fillStyle = isDark ? "#18181b" : "#3f3f46";
       ctx.fillRect(72, 54, 96, 14);
-      ctx.fillStyle = "#3b82f6";
+      ctx.fillStyle = isDark ? "#27272a" : "#52525b";
       ctx.fillRect(84, 56, 72, 10);
       for (let i = 0; i < 10; i++) {
         const rx = 86 + ((i * 11 + Math.floor(t * 0.4)) % 64);
         const ry = 56 + (i % 4) * 3;
-        ctx.fillStyle = "rgba(224, 242, 254, 0.55)";
+        ctx.fillStyle = "rgba(244, 244, 245, 0.45)";
         ctx.fillRect(rx, ry, 5, 1);
       }
 
       // 8. Left Bank Pixel Tree + Wooden Bench
-      // Tree trunk
-      ctx.fillStyle = "#451a03";
+      ctx.fillStyle = isDark ? "#27272a" : "#18181b";
       ctx.fillRect(36, 36, 3, 18);
       ctx.fillRect(34, 40, 2, 2);
       ctx.fillRect(39, 39, 2, 2);
-      // Canopy (Snowy blue-white in Winter, Sakura pink in Spring)
-      ctx.fillStyle = season === "spring" ? "#f472b6" : "#94a3b8";
+
+      // Canopy (Silver Frost in Winter, Muted Amber/Crimson in Spring)
+      ctx.fillStyle =
+        season === "spring"
+          ? isDark
+            ? "#b45309"
+            : "#d97706"
+          : isDark
+            ? "#71717a"
+            : "#a1a1aa";
       ctx.fillRect(28, 25, 19, 12);
       ctx.fillRect(31, 22, 13, 16);
-      ctx.fillStyle = season === "spring" ? "#fbcfe8" : "#e2e8f0";
+      ctx.fillStyle =
+        season === "spring"
+          ? isDark
+            ? "#f59e0b"
+            : "#fbbf24"
+          : isDark
+            ? "#e4e4e7"
+            : "#fafafa";
       ctx.fillRect(30, 24, 12, 7);
       ctx.fillRect(34, 22, 7, 4);
 
-      // Tiny wooden bench next to tree
-      ctx.fillStyle = "#78350f";
+      // Tiny bench next to tree
+      ctx.fillStyle = isDark ? "#52525b" : "#71717a";
       ctx.fillRect(52, 48, 12, 2);
       ctx.fillRect(53, 50, 1, 3);
       ctx.fillRect(62, 50, 1, 3);
@@ -195,13 +220,15 @@ export function PixelHorizonCanvas({
       for (const sp of spray) {
         const px = (sp.x + Math.sin(t * 0.08 + sp.phase) * 4) | 0;
         const py = (50 - ((t * 0.25 + sp.phase * 3) % 7)) | 0;
-        ctx.fillStyle = "rgba(241, 245, 249, 0.5)";
+        ctx.fillStyle = "rgba(250, 250, 250, 0.55)";
         ctx.fillRect(px, py, sp.size, 1);
       }
 
-      // 10. Drifting Snowflakes / Spring Sakura Petals
+      // 10. Drifting Snowflakes (Winter) / Warm Amber Fireflies (Spring)
       ctx.fillStyle =
-        season === "spring" ? "rgba(249, 168, 212, 0.85)" : "rgba(248, 250, 252, 0.8)";
+        season === "spring"
+          ? "rgba(251, 191, 36, 0.85)"
+          : "rgba(250, 250, 250, 0.8)";
       for (const f of flakes) {
         const fx = (f.x + t * f.vx + Math.sin(t * 0.05 + f.phase) * 2.5 + W) % W;
         const fy = (f.y + t * f.vy) % H;
@@ -242,7 +269,7 @@ export function PixelHorizonCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative rounded-2xl overflow-hidden border border-zinc-800/85 bg-[#060913] text-zinc-100 shadow-md"
+      className="relative rounded-2xl overflow-hidden border border-border/80 bg-card text-zinc-100 shadow-md"
     >
       {/* Procedural Pixel-Art Waterfall Canvas */}
       <canvas
@@ -269,7 +296,7 @@ export function PixelHorizonCanvas({
         className="absolute top-2.5 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/55 hover:bg-black/75 border border-white/20 text-[10px] font-mono font-bold text-zinc-100 tracking-wider uppercase transition-colors cursor-pointer"
         title="Switch pixel-art season"
       >
-        {season === "winter" ? "❄ WINTER" : "🌸 SPRING"} • 25 FPS
+        {season === "winter" ? "❄ WINTER" : "✦ AUTUMN"} • 25 FPS
       </button>
 
       {/* Foreground Content Slot */}
