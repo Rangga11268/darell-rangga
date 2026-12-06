@@ -85,6 +85,7 @@ export function ExecutiveHub() {
   // Command Palette & CV Role Selector State
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
+  const [isSimpleMode, setIsSimpleMode] = useState(false);
 
   // Floating Cursor Preview Motion Values (Signature Moment)
   const mouseX = useMotionValue(-500);
@@ -957,6 +958,36 @@ export function ExecutiveHub() {
                   <button
                     onClick={() => {
                       playMicroTick();
+                      setIsSimpleMode((prev) => {
+                        const next = !prev;
+                        showToast(
+                          next
+                            ? isId
+                              ? "Mode Non-IT (Bahasa Sederhana)"
+                              : "Plain / Non-IT Mode"
+                            : isId
+                              ? "Mode Teknis (Engineering)"
+                              : "Technical Mode",
+                        );
+                        return next;
+                      });
+                    }}
+                    title={
+                      isId
+                        ? "Ganti penjelasan Teknis ↔ Non-IT (Awam)"
+                        : "Switch Technical ↔ Non-IT explanation"
+                    }
+                    className={`px-2 py-0.5 rounded text-[10.5px] font-mono font-bold transition-colors cursor-pointer border ${
+                      isSimpleMode
+                        ? "bg-foreground text-background border-foreground"
+                        : "bg-muted hover:bg-muted/80 text-foreground border-transparent"
+                    }`}
+                  >
+                    {isSimpleMode ? (isId ? "Awam" : "Plain") : "Tech"}
+                  </button>
+                  <button
+                    onClick={() => {
+                      playMicroTick();
                       toggleLanguage();
                     }}
                     className="px-2 py-0.5 rounded text-[10.5px] font-mono font-bold bg-muted hover:bg-muted/80 text-foreground transition-colors cursor-pointer"
@@ -1147,7 +1178,25 @@ export function ExecutiveHub() {
                 
                 {/* Editorial Headline ("The Poster Frame") */}
                 <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.03em] text-foreground font-display leading-[1.15]">
-                  {isId ? (
+                  {isSimpleMode ? (
+                    isId ? (
+                      <>
+                        Membangun website &amp; aplikasi pintar yang{" "}
+                        <span className="underline decoration-border/80 underline-offset-4">
+                          cepat, aman, dan siap dipakai bisnis
+                        </span>
+                        .
+                      </>
+                    ) : (
+                      <>
+                        Building reliable websites and smart apps that{" "}
+                        <span className="underline decoration-border/80 underline-offset-4">
+                          stay fast and solve real business needs
+                        </span>
+                        .
+                      </>
+                    )
+                  ) : isId ? (
                     <>
                       Membangun platform web tangguh dengan{" "}
                       <span className="underline decoration-border/80 underline-offset-4">konsistensi atomik</span>{" "}
@@ -1163,9 +1212,13 @@ export function ExecutiveHub() {
                 </h2>
 
                 <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed pt-1">
-                  {isId
-                    ? "Berfokus pada perancangan arsitektur backend berkinerja tinggi, manajemen konkurensi data, dan integrasi API real-time. Berpengalaman memimpin tim engineering membangun solusi digital untuk sektor logistik armada, keselamatan publik, dan ekosistem bisnis."
-                    : "Focused on high-performance backend architecture, database concurrency control, and real-time API integrations. Experienced leading engineering teams delivering production platforms across transport logistics, citizen safety, and enterprise operations."}
+                  {isSimpleMode
+                    ? isId
+                      ? "Saya membantu perusahaan, UMKM, dan tim mengubah ide menjadi website, aplikasi HP, atau sistem AI yang mudah dipakai—mulai dari sistem tiket anti-bentrok, aplikasi kasir & stok, hingga pendeteksi penipuan otomatis."
+                      : "I help businesses and teams turn ideas into fast, dependable websites, mobile apps, and smart AI tools—from double-booking-proof ticketing to automated fraud protection."
+                    : isId
+                      ? "Berfokus pada perancangan arsitektur backend berkinerja tinggi, manajemen konkurensi data, dan integrasi API real-time. Berpengalaman memimpin tim engineering membangun solusi digital untuk sektor logistik armada, keselamatan publik, dan ekosistem bisnis."
+                      : "Focused on high-performance backend architecture, database concurrency control, and real-time API integrations. Experienced leading engineering teams delivering production platforms across transport logistics, citizen safety, and enterprise operations."}
                 </p>
               </div>
 
@@ -1479,7 +1532,9 @@ export function ExecutiveHub() {
 
                         {/* Summary */}
                         <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed sm:pl-13.5">
-                          {project.shortDescription[language]}
+                          {isSimpleMode && project.plainSummary
+                            ? project.plainSummary[language]
+                            : project.shortDescription[language]}
                         </p>
 
                         {/* Tech Tags */}
@@ -1684,10 +1739,18 @@ export function ExecutiveHub() {
                     <MacCpuIcon className="w-5 h-5" />
                   </Tactile3DIcon>
                   <h3 className="text-xs font-bold text-foreground">
-                    Concurrency & Systems
+                    {isSimpleMode
+                      ? isId
+                        ? "Anti-Error Saat Ramai"
+                        : "Reliable Under Heavy Traffic"
+                      : "Concurrency & Systems"}
                   </h3>
                   <p className="text-[11.5px] text-muted-foreground leading-relaxed">
-                    Atomic DB locks, Redis queues, and sub-50ms WebSockets for high throughput.
+                    {isSimpleMode
+                      ? isId
+                        ? "Mencegah data bentrok atau pesanan ganda meski ratusan orang akses bersamaan."
+                        : "Prevents double bookings and data errors even when hundreds of users order at once."
+                      : "Atomic DB locks, Redis queues, and sub-50ms WebSockets for high throughput."}
                   </p>
                 </div>
 
@@ -1697,10 +1760,18 @@ export function ExecutiveHub() {
                     <MacGaugeIcon className="w-5 h-5" />
                   </Tactile3DIcon>
                   <h3 className="text-xs font-bold text-foreground">
-                    Quality & Performance
+                    {isSimpleMode
+                      ? isId
+                        ? "Cepat & Nyaman Dipakai"
+                        : "Fast & User-Friendly"
+                      : "Quality & Performance"}
                   </h3>
                   <p className="text-[11.5px] text-muted-foreground leading-relaxed">
-                    Type-safe TypeScript, clean architecture, and strict 100/100 Lighthouse scores.
+                    {isSimpleMode
+                      ? isId
+                        ? "Tampilan bersih, ringan dibuka di HP maupun laptop, dan ramah mesin pencari Google."
+                        : "Clean interface that loads fast on phones and laptops, built with SEO best practices."
+                      : "Type-safe TypeScript, clean architecture, and strict 100/100 Lighthouse scores."}
                   </p>
                 </div>
 
@@ -1710,10 +1781,18 @@ export function ExecutiveHub() {
                     <MacTrophyIcon className="w-5 h-5" />
                   </Tactile3DIcon>
                   <h3 className="text-xs font-bold text-foreground">
-                    Leadership & Delivery
+                    {isSimpleMode
+                      ? isId
+                        ? "Terbukti Memimpin Tim"
+                        : "Proven Team Delivery"
+                      : "Leadership & Delivery"}
                   </h3>
                   <p className="text-[11.5px] text-muted-foreground leading-relaxed">
-                    Led 11 engineers (1st Place Winner Bootcamp 2026) and delivered 12+ prod apps.
+                    {isSimpleMode
+                      ? isId
+                        ? "Memimpin 11 anggota tim meraih Juara 1 IT Bootcamp 2026 & merilis 12+ aplikasi aktif."
+                        : "Led an 11-person team to 1st Place in IT Bootcamp 2026 and shipped 12+ live apps."
+                      : "Led 11 engineers (1st Place Winner Bootcamp 2026) and delivered 12+ prod apps."}
                   </p>
                 </div>
               </div>

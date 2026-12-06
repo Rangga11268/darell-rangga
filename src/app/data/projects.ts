@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   title: string;
   shortDescription: { en: string; id: string };
+  plainSummary?: { en: string; id: string };
   fullDescription: { en: string; id: string };
   tags: string[];
   imageUrl: string;
@@ -30,6 +31,10 @@ export const projects: Project[] = [
     shortDescription: {
       en: "Digital Transformation Platform for bus operations.",
       id: "Platform Transformasi Digital untuk operasional bus.",
+    },
+    plainSummary: {
+      en: "Online bus ticket booking website so passengers can pick seats easily and operators prevent double-booked seats.",
+      id: "Website pemesanan tiket bus online agar penumpang mudah pilih kursi dan pengelola terhindar dari kursi ganda.",
     },
     fullDescription: {
       en: "An end-to-end bus ticket booking platform that digitally transforms conventional bus operations. It combines ease of ticket booking for passengers with efficient fleet management, utilizing a Modern Monolith architecture.",
@@ -102,6 +107,10 @@ export const projects: Project[] = [
       en: "Student-to-SME Micro-Freelancing Ecosystem with Escrow Payment Protection.",
       id: "Ekosistem Kolaborasi Micro-Freelancing Mahasiswa × UMKM dengan Escrow Protection.",
     },
+    plainSummary: {
+      en: "Safe freelance marketplace connecting university students with small businesses, holding payment safely until work is delivered.",
+      id: "Marketplace kerja lepas yang menghubungkan mahasiswa dan UMKM, lengkap dengan sistem rekening bersama (rekber) agar pembayaran aman.",
+    },
     fullDescription: {
       en: "A comprehensive digital ecosystem bridging active university students with local micro-enterprises (UMKM) for structured digital micro-projects. Built with Python FastAPI backend, React.js web portal, and React Native (Expo) mobile application, secured with automated Midtrans escrow payment holding until work approval.",
       id: "Platform ekosistem digital terpadu yang menghubungkan mahasiswa aktif dengan UMKM lokal untuk kolaborasi proyek digital skala mikro secara terstruktur dan aman. Dibangun dengan backend Python FastAPI, web portal React.js, serta aplikasi mobile React Native (Expo), dilengkapi sistem proteksi pembayaran rekber (Escrow) Midtrans otomatis.",
@@ -166,6 +175,10 @@ export const projects: Project[] = [
       en: "1st Place Winner at IT Bootcamp 2026. Real-time citizen safety and SOS broadcast platform powered by Laravel 12 and Laravel Reverb.",
       id: "Juara 1 IT Bootcamp 2026. Platform pelaporan darurat dan SOS real-time warga berbasis Laravel 12 dan Laravel Reverb.",
     },
+    plainSummary: {
+      en: "1st Place Competition Winner. Emergency SOS & flood reporting app so citizens can alert responders instantly with live map locations.",
+      id: "Juara 1 Lomba IT 2026. Aplikasi laporan darurat & banjir agar warga bisa kirim sinyal SOS beserta titik lokasi langsung ke petugas.",
+    },
     fullDescription: {
       en: "The Champion / 1st Place Winner at IT Bootcamp 2026. Led a cross-functional team of 11 engineers to architect and build TitikAman—a real-time civic emergency and incident reporting network. Engineered the backend using Laravel 12, MySQL, and Laravel Reverb WebSockets for instant SOS emergency broadcasting, fully validated through rigorous black-box testing.",
       id: "Proyek Juara 1 IT Bootcamp 2026. Memimpin tim lintas fungsi beranggotakan 11 orang untuk merancang arsitektur sistem TitikAman—platform pelaporan insiden darurat dan keselamatan warga. Dibangun menggunakan Laravel 12, MySQL, dan Laravel Reverb WebSockets untuk broadcast SOS darurat secara real-time, lolos uji black-box testing tanpa celah.",
@@ -227,6 +240,10 @@ export const projects: Project[] = [
     shortDescription: {
       en: "SINTA 3 Journal Submitted. Real-time fraud detection under 30-day delayed feedback & concept drift (<2ms CPU).",
       id: "Submitted Jurnal SINTA 3. Deteksi fraud real-time dengan delayed feedback 30 hari & concept drift (<2ms CPU).",
+    },
+    plainSummary: {
+      en: "Published-track AI system that catches suspicious financial transactions in milliseconds, even as fraudsters change tactics over time.",
+      id: "Sistem AI (submitted jurnal SINTA 3) yang mendeteksi transaksi keuangan mencurigakan dalam hitungan milidetik meski pola penipuan terus berubah.",
     },
     fullDescription: {
       en: "A real-time financial fraud detection engine engineered for streaming environments with 30-day delayed label feedback and concept drift. Combines a streaming sliding-window feature store, Dirichlet-smoothed PSI drift telemetry, LightGBM inference under 2ms on CPU, and 3-tier asymmetric cost-matrix routing, validated by 186 passing automated tests and submitted for SINTA 3 journal publication.",
@@ -294,6 +311,10 @@ export const projects: Project[] = [
       en: "Entropy-gated speculative RAG engine cutting compute cost by 72.2% with 100% NDCG@10 parity.",
       id: "Mesin Speculative RAG berbasis entropy-gating yang memangkas biaya komputasi 72.2% dengan paritas 100% NDCG@10.",
     },
+    plainSummary: {
+      en: "Smart AI document search engine that delivers the same accurate answers while cutting server operating costs by over 70%.",
+      id: "Mesin pencari dokumen AI yang tetap akurat namun mampu menghemat biaya server perusahaan hingga lebih dari 70%.",
+    },
     fullDescription: {
       en: "A low-latency, entropy-gated speculative Retrieval-Augmented Generation (RAG) engine in Python 3.12. Uses hybrid SIMD dense vector search and BM25 fused via Reciprocal Rank Fusion (RRF k=60), bypassing expensive Cross-Encoder rerankers on high-confidence queries via Shannon entropy gating—achieving a 72.2% compute cost reduction with 100% NDCG@10 parity across 319 passing tests.",
       id: "Mesin Speculative RAG berlatensi rendah di Python 3.12. Menggabungkan pencarian vektor dense SIMD dan BM25 melalui Reciprocal Rank Fusion (RRF k=60), lalu melewati reranker Cross-Encoder yang berat pada query berkeyakinan tinggi lewat Shannon entropy gating—menghemat biaya komputasi hingga 72.2% dengan paritas NDCG@10 100% serta 319 test lulus.",
@@ -340,6 +361,10 @@ export const projects: Project[] = [
       en: "Real-time transaction fraud scoring & ingestion gateway (~3 µs in-process scoring) with Rust & PostgreSQL.",
       id: "Gateway scoring & ingesti fraud transaksi real-time (~3 µs in-process scoring) dengan Rust & PostgreSQL.",
     },
+    plainSummary: {
+      en: "Ultra-fast payment security gatekeeper that checks whether a transaction is safe or risky in microseconds without slowing checkout.",
+      id: "Penjaga keamanan pembayaran super cepat yang mengecek risiko transaksi secara instan tanpa membuat proses checkout pelanggan melambat.",
+    },
     fullDescription: {
       en: "A high-throughput transaction fraud scoring and ingestion gateway built with Laravel for Rust (laravel-rust) and PostgreSQL. Inspired by the StreamGuard architecture, it evaluates incoming transactions in ~3 microseconds using bounded per-account sliding windows (5m & 1h), dispatches non-blocking queue persistence, and enforces fail-closed constant-time API key authentication.",
       id: "Gateway scoring dan ingesti deteksi penipuan transaksi berkecepatan tinggi yang dibangun menggunakan Laravel for Rust (laravel-rust) dan PostgreSQL. Terinspirasi dari arsitektur StreamGuard, sistem ini mengevaluasi transaksi dalam ~3 mikrodetik memakai bounded sliding windows (5m & 1h), persistensi antrean non-blocking, dan autentikasi API key fail-closed.",
@@ -385,6 +410,10 @@ export const projects: Project[] = [
       en: "NASA Space Apps 2026: Planetary multi-sensor climatology & Indonesian tropical peatland intelligence suite.",
       id: "NASA Space Apps 2026: Platform harmonisasi satelit & intelijen gambut tropis Indonesia berbasis MODIS/VIIRS.",
     },
+    plainSummary: {
+      en: "NASA Space Apps 2026 web app that turns live NASA satellite data into easy-to-read fire & drought risk maps for Indonesian peatlands.",
+      id: "Aplikasi web untuk NASA Space Apps 2026 yang mengubah data satelit NASA menjadi peta pemantauan risiko kebakaran lahan gambut Indonesia.",
+    },
     fullDescription: {
       en: "Built for the NASA Space Apps Challenge 2026, Wanareksa is a planetary multi-sensor climatology and Indonesian tropical peatland intelligence suite. It harmonizes MODIS and VIIRS Earth observation streams with live NASA FIRMS NRT and GIBS satellite feeds to monitor peatland fire risks, moisture anomalies, and multi-decade environmental trends.",
       id: "Dikembangkan untuk NASA Space Apps Challenge 2026, Wanareksa adalah platform intelijen klimatologi multi-sensor dan pemantauan gambut tropis Indonesia. Menggabungkan data satelit MODIS & VIIRS dengan feed real-time NASA FIRMS NRT serta GIBS untuk mendeteksi risiko kebakaran gambut dan anomali iklim.",
@@ -429,6 +458,10 @@ export const projects: Project[] = [
     shortDescription: {
       en: "Multi-platform urban waste reporting powered by FastAPI, PyTorch MobileNetV2 (92.8% Acc), Next.js 14 & Flutter.",
       id: "Sistem pelaporan sampah kota multi-platform dengan FastAPI, PyTorch MobileNetV2 (92.8% Acc), Next.js 14 & Flutter.",
+    },
+    plainSummary: {
+      en: "City waste-reporting mobile app & dashboard where AI automatically identifies trash types from photos (92.8% accuracy) for faster pickup.",
+      id: "Aplikasi HP dan dashboard pelaporan sampah kota yang otomatis mengenali jenis sampah dari foto (akurasi 92,8%) agar cepat ditangani petugas.",
     },
     fullDescription: {
       en: "An end-to-end Smart Waste Management System (SWMS) combining a FastAPI backend, PyTorch MobileNetV2 computer-vision waste classifier (92.8% accuracy), Next.js 14 command dashboard, and Flutter mobile field app for real-time urban waste reporting, classification, and collection routing.",
@@ -476,6 +509,10 @@ export const projects: Project[] = [
       en: "Vectorized Spatio-Temporal Pitch Control (PPCF) & football kinematics engine (>40 FPS CPU, 409x speedup).",
       id: "Mesin analitik sepak bola Potential Pitch Control Field (PPCF) tervectorisasi (>40 FPS CPU, 409x speedup).",
     },
+    plainSummary: {
+      en: "Football tactical analytics tool that calculates which team controls each zone of the pitch in real time to spot pressing & counter-attack gaps.",
+      id: "Alat analisis taktik sepak bola yang menghitung area penguasaan lapangan tiap tim secara real-time untuk membaca peluang pressing dan serangan balik.",
+    },
     fullDescription: {
       en: "A high-performance Spatio-Temporal Potential Pitch Control Field (PPCF) and Gegenpressing analytics engine in Python 3.12. Implements vectorized Spearman (2018) kinematics via 4D NumPy broadcasting—achieving >40 FPS on CPU (409x speedup) alongside Spatial Dominance Contraction (DCR) and Counter-Attack Risk Surface (CARS) metrics.",
       id: "Mesin analitik sepak bola Potential Pitch Control Field (PPCF) dan Gegenpressing berkinerja tinggi di Python 3.12. Mengimplementasikan kinematika Spearman (2018) tervectorisasi via 4D NumPy broadcasting hingga mencapai >40 FPS di CPU (409x lebih cepat) lengkap dengan metrik DCR dan Counter-Attack Risk Surface (CARS).",
@@ -519,6 +556,10 @@ export const projects: Project[] = [
     shortDescription: {
       en: "Causal Inference (X-Learner, Doubly Robust CATE) + Constrained Knapsack promo budget optimizer.",
       id: "Mesin Causal Inference (X-Learner, Doubly Robust CATE) + optimasi anggaran promo Knapsack.",
+    },
+    plainSummary: {
+      en: "Marketing budget optimizer that predicts which customers truly stay because of a promo, avoiding wasted discounts on users who would stay anyway.",
+      id: "Alat optimasi anggaran promo yang memprediksi pelanggan mana yang benar-benar bertahan karena diskon, sehingga budget marketing tidak terbuang percuma.",
     },
     fullDescription: {
       en: "A production-grade Causal Inference and Uplift Modeling engine built with Python, FastAPI, and LightGBM. Estimates Individual Treatment Effects (CATE) using X-Learner and Doubly Robust Learners evaluated via Qini/AUUC curves, then solves constrained Knapsack budget allocation for optimal customer retention campaigns.",
@@ -564,6 +605,10 @@ export const projects: Project[] = [
     shortDescription: {
       en: "Vectorized BLS photometry & Split Conformal Prediction (95% finite-sample guarantee) on NASA Kepler & TESS.",
       id: "Fotometri BLS tervectorisasi & Split Conformal Prediction (garansi 95%) pada data NASA Kepler & TESS.",
+    },
+    plainSummary: {
+      en: "Scientific AI tool analyzing NASA space telescope light data to detect distant exoplanets with a 95% mathematical confidence guarantee.",
+      id: "Alat AI ilmiah yang menganalisis data teleskop luar angkasa NASA untuk mendeteksi planet di luar tata surya dengan tingkat kepastian 95%.",
     },
     fullDescription: {
       en: "An astrophysics scientific ML engine combining vectorized Box Least Squares (BLS) photometry with distribution-free Split Conformal Prediction for exoplanet transit discovery on NASA Kepler & TESS light curves—providing mathematically guaranteed finite-sample error bounds (1 - α = 95%) served via FastAPI.",
