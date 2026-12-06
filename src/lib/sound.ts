@@ -142,58 +142,89 @@ export const playCoffeeClink = () => {
 let lofiTimer: number | null = null;
 let lofiStep = 0;
 
-// 8-bit / Pixel Chiptune rendition of Linkin Park's iconic "In the End" motif (E minor)
-const PIXEL_LP_MELODY: Array<{ lead: number; bass?: number }> = [
-  { lead: 329.63, bass: 82.41 }, // E4 + E2
-  { lead: 493.88 },              // B4
-  { lead: 493.88 },              // B4
-  { lead: 392.0 },               // G4
-  { lead: 369.99, bass: 73.42 }, // F#4 + D2
-  { lead: 369.99 },              // F#4
-  { lead: 369.99 },              // F#4
-  { lead: 392.0 },               // G4
-  { lead: 329.63, bass: 65.41 }, // E4 + C2
-  { lead: 493.88 },              // B4
-  { lead: 493.88 },              // B4
-  { lead: 392.0 },               // G4
-  { lead: 369.99, bass: 73.42 }, // F#4 + D2
-  { lead: 369.99 },              // F#4
-  { lead: 392.0 },               // G4
-  { lead: 369.99 },              // F#4
+// Exact Eb minor (D#m) "In the End" piano hook on a 16th-note grid (~105 BPM, 142ms/step)
+const PIXEL_LP_STEPS: Array<{ lead?: number; dur?: number; bass?: number } | null> = [
+  { lead: 311.13, dur: 0.26, bass: 77.78 }, // 0: Eb4 + Eb2
+  null,
+  { lead: 466.16, dur: 0.26 },              // 2: Bb4
+  null,
+  { lead: 466.16, dur: 0.52 },              // 4: Bb4 (held)
+  null,
+  null,
+  null,
+  { lead: 369.99, dur: 0.34, bass: 69.3 },  // 8: Gb4 + Db2
+  null,
+  { lead: 349.23, dur: 0.24 },              // 10: F4
+  null,
+  { lead: 349.23, dur: 0.14 },              // 12: F4
+  { lead: 349.23, dur: 0.14 },              // 13: F4
+  { lead: 369.99, dur: 0.26 },              // 14: Gb4
+  null,
+  { lead: 311.13, dur: 0.26, bass: 61.74 }, // 16: Eb4 + B1
+  null,
+  { lead: 466.16, dur: 0.26 },              // 18: Bb4
+  null,
+  { lead: 466.16, dur: 0.52 },              // 20: Bb4 (held)
+  null,
+  null,
+  null,
+  { lead: 369.99, dur: 0.34, bass: 69.3 },  // 24: Gb4 + Db2
+  null,
+  { lead: 349.23, dur: 0.24 },              // 26: F4
+  null,
+  { lead: 349.23, dur: 0.24 },              // 28: F4
+  null,
+  { lead: 369.99, dur: 0.14 },              // 30: Gb4
+  { lead: 349.23, dur: 0.16 },              // 31: F4 turnaround
 ];
 
-function playPixelNote(step: { lead: number; bass?: number }) {
+function playPixelNote(step: { lead?: number; dur?: number; bass?: number } | null) {
+  if (!step) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
     const now = ctx.currentTime;
+    const dur = step.dur ?? 0.24;
 
-    // 8-bit square wave lead
-    const leadOsc = ctx.createOscillator();
-    const leadGain = ctx.createGain();
-    leadOsc.type = "square";
-    leadOsc.frequency.setValueAtTime(step.lead, now);
-    leadGain.gain.setValueAtTime(0.001, now);
-    leadGain.gain.linearRampToValueAtTime(0.018, now + 0.015);
-    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
-    leadOsc.connect(leadGain);
-    leadGain.connect(ctx.destination);
-    leadOsc.start(now);
-    leadOsc.stop(now + 0.25);
+    if (step.lead) {
+      // Crisp 8-bit square + warm triangle layer (chiptune piano timbre)
+      const sq = ctx.createOscillator();
+      const sqGain = ctx.createGain();
+      sq.type = "square";
+      sq.frequency.setValueAtTime(step.lead, now);
+      sqGain.gain.setValueAtTime(0.001, now);
+      sqGain.gain.linearRampToValueAtTime(0.013, now + 0.01);
+      sqGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      sq.connect(sqGain);
+      sqGain.connect(ctx.destination);
+      sq.start(now);
+      sq.stop(now + dur + 0.02);
 
-    // Warm triangle bass on downbeats
+      const tri = ctx.createOscillator();
+      const triGain = ctx.createGain();
+      tri.type = "triangle";
+      tri.frequency.setValueAtTime(step.lead, now);
+      triGain.gain.setValueAtTime(0.001, now);
+      triGain.gain.linearRampToValueAtTime(0.032, now + 0.01);
+      triGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.08);
+      tri.connect(triGain);
+      triGain.connect(ctx.destination);
+      tri.start(now);
+      tri.stop(now + dur + 0.1);
+    }
+
     if (step.bass) {
       const bassOsc = ctx.createOscillator();
       const bassGain = ctx.createGain();
       bassOsc.type = "triangle";
       bassOsc.frequency.setValueAtTime(step.bass, now);
       bassGain.gain.setValueAtTime(0.001, now);
-      bassGain.gain.linearRampToValueAtTime(0.04, now + 0.02);
-      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+      bassGain.gain.linearRampToValueAtTime(0.045, now + 0.02);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
       bassOsc.connect(bassGain);
       bassGain.connect(ctx.destination);
       bassOsc.start(now);
-      bassOsc.stop(now + 0.58);
+      bassOsc.stop(now + 1.0);
     }
   } catch {}
 }
@@ -202,15 +233,15 @@ export const startLoFiLoop = () => {
   if (typeof window === "undefined" || isMuted) return;
   stopLoFiLoop();
   lofiStep = 0;
-  playPixelNote(PIXEL_LP_MELODY[0]);
+  playPixelNote(PIXEL_LP_STEPS[0]);
   lofiTimer = window.setInterval(() => {
     if (isMuted) {
       stopLoFiLoop();
       return;
     }
-    lofiStep = (lofiStep + 1) % PIXEL_LP_MELODY.length;
-    playPixelNote(PIXEL_LP_MELODY[lofiStep]);
-  }, 270);
+    lofiStep = (lofiStep + 1) % PIXEL_LP_STEPS.length;
+    playPixelNote(PIXEL_LP_STEPS[lofiStep]);
+  }, 142);
 };
 
 export const stopLoFiLoop = () => {
