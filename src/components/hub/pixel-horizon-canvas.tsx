@@ -363,9 +363,11 @@ export function PixelHorizonCanvas({
           style={{ imageRendering: "pixelated" }}
           className="w-full h-14 sm:h-16 object-cover block"
         />
-        <div className="relative z-10 -mt-14 sm:-mt-16 h-14 sm:h-16 px-3.5 flex items-center justify-between">
-          {children}
-        </div>
+        {children && (
+          <div className="relative z-10 -mt-14 sm:-mt-16 h-14 sm:h-16 px-3.5 flex items-center justify-between">
+            {children}
+          </div>
+        )}
       </div>
     );
   }
