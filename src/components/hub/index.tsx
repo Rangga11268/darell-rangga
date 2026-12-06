@@ -57,6 +57,7 @@ import {
 import { HobbyDeskHeader } from "./hobby-desk-header";
 import { StudioRails } from "./studio-rails";
 import { TechStackGrid } from "./tech-stack-grid";
+import { PixelHorizonCanvas } from "./pixel-horizon-canvas";
 
 type ProjectCategory = "all" | "web" | "systems" | "mobile" | "ai";
 type ViewMode = "list" | "bento";
@@ -889,6 +890,10 @@ export function ExecutiveHub() {
         <span aria-hidden="true" className="hidden lg:block absolute -top-2 -right-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
         <span aria-hidden="true" className="hidden lg:block absolute -bottom-2 -left-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
         <span aria-hidden="true" className="hidden lg:block absolute -bottom-2 -right-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
+
+        {/* Full-Width Pixel Sky Banner (matches exact Footer width) */}
+        <PixelHorizonCanvas variant="sky" className="mb-8 lg:mb-10" />
+
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           
           {/* ===================================================================== */}

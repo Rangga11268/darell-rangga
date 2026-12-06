@@ -11,7 +11,6 @@ import {
   subscribeMusicState,
   toggleMusicLoop,
 } from "@/lib/sound";
-import { PixelHorizonCanvas } from "./pixel-horizon-canvas";
 
 interface HobbyDeskHeaderProps {
   isId: boolean;
@@ -104,10 +103,7 @@ export function HobbyDeskHeader({
         backgroundSize: "18px 18px",
       }}
     >
-      {/* Unobstructed Pixel Sky Window (Dark = Moonlit Stars, Light = Sunny Sky) */}
-      <PixelHorizonCanvas variant="sky" className="mb-3" />
-
-      {/* Compact Status Bar Below Sky */}
+      {/* Compact Status Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border/60 text-xs font-mono">
         <div className="flex items-center gap-2 text-muted-foreground">
           <span
