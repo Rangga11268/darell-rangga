@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import fallbackContributions from "@/app/data/github-contributions.json";
 
 // Revalidate every 1 hour (ISR)
 export const revalidate = 3600;
@@ -21,10 +22,12 @@ interface GithubRepo {
   fork: boolean;
 }
 
-const GITHUB_HEADERS = {
-  Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+const GITHUB_HEADERS: Record<string, string> = {
   "X-GitHub-Api-Version": "2022-11-28",
   Accept: "application/vnd.github+json",
+  ...(process.env.GITHUB_TOKEN
+    ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+    : {}),
 };
 
 const EVENT_LABELS: Record<string, string> = {
@@ -40,7 +43,7 @@ const EVENT_LABELS: Record<string, string> = {
 
 export async function GET() {
   try {
-    const [userRes, eventsRes, reposRes] = await Promise.all([
+    const [userRes, eventsRes, reposRes, contribRes] = await Promise.all([
       fetch("https://api.github.com/users/Rangga11268", {
         headers: GITHUB_HEADERS,
         next: { revalidate: 3600 },
@@ -53,13 +56,44 @@ export async function GET() {
         "https://api.github.com/users/Rangga11268/repos?per_page=100&sort=updated",
         { headers: GITHUB_HEADERS, next: { revalidate: 3600 } },
       ),
+      fetch("https://github-contributions-api.jogruber.de/v4/Rangga11268?y=last", {
+        next: { revalidate: 3600 },
+      }).catch(() => null),
     ]);
 
     const [userData, eventsData, reposData] = await Promise.all([
-      userRes.json(),
-      eventsRes.json(),
-      reposRes.json(),
+      userRes.ok ? userRes.json() : Promise.resolve({}),
+      eventsRes.ok ? eventsRes.json() : Promise.resolve([]),
+      reposRes.ok ? reposRes.json() : Promise.resolve([]),
     ]);
+
+    let contributionsData: {
+      total: number;
+      contributions: Array<{ date: string; count: number; level: number }>;
+      isLive?: boolean;
+    } = {
+      total: fallbackContributions.total,
+      contributions: fallbackContributions.contributions,
+      isLive: false,
+    };
+
+    if (contribRes && contribRes.ok) {
+      const parsed = await contribRes.json().catch(() => null);
+      if (parsed && Array.isArray(parsed.contributions) && parsed.contributions.length > 0) {
+        const totalLastYear =
+          typeof parsed.total?.lastYear === "number"
+            ? parsed.total.lastYear
+            : parsed.contributions.reduce(
+                (sum: number, item: { count?: number }) => sum + (item.count ?? 0),
+                0,
+              );
+        contributionsData = {
+          total: totalLastYear,
+          contributions: parsed.contributions,
+          isLive: true,
+        };
+      }
+    }
 
     // Activity feed — deduplicate by repo, max 5 distinct events
     const seen = new Set<string>();
@@ -180,6 +214,7 @@ export async function GET() {
       activityFeed,
       topLanguages,
       topRepos,
+      contributions: contributionsData,
     });
   } catch (error) {
     console.error("GitHub API Error:", error);

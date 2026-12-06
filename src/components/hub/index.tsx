@@ -49,6 +49,13 @@ import { LiveClock } from "@/components/ui/live-clock";
 import { playMicroTick, getSoundMuted, toggleSound } from "@/lib/sound";
 import { CommandPalette } from "./command-palette";
 import { FannedCardDeck } from "./fanned-cards";
+import { GithubHeatmap } from "./github-heatmap";
+import {
+  Tactile3DIcon,
+  Folder3DIcon,
+  Keycap3DSticker,
+  Terminal3DSticker,
+} from "./tactile-3d-icon";
 
 type ProjectCategory = "all" | "web" | "systems" | "mobile" | "ai";
 type ViewMode = "list" | "bento";
@@ -76,8 +83,9 @@ export function ExecutiveHub() {
   const [simState, setSimState] = useState<"idle" | "running" | "done">("idle");
   const [simRequests, setSimRequests] = useState(0);
 
-  // Command Palette State
+  // Command Palette & CV Role Selector State
   const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const [cvMenuOpen, setCvMenuOpen] = useState(false);
 
   // Floating Cursor Preview Motion Values (Signature Moment)
   const mouseX = useMotionValue(-500);
@@ -291,8 +299,9 @@ export function ExecutiveHub() {
       {
         id: "act-cv",
         group: isId ? "Aksi Cepat" : "Quick Actions",
-        title: "Download CV (Resume PDF)",
-        action: () => window.open("/pdf/Resume_Darell_Rangga_EN.pdf", "_blank"),
+        title: isId ? "Unduh CV Fullstack (PDF)" : "Download Fullstack CV (PDF)",
+        action: () =>
+          window.open(`/pdf/CV_Fullstack_${isId ? "ID" : "EN"}.pdf`, "_blank"),
         shortcut: "CV",
       },
       // Selected Works Direct Links
@@ -460,13 +469,33 @@ export function ExecutiveHub() {
       return combined.includes("laravel") || combined.includes("react") || combined.includes("vue") || combined.includes("next");
     }
     if (selectedCategory === "systems") {
-      return combined.includes("laravel") || combined.includes("websocket") || combined.includes("redis") || combined.includes("fastapi") || combined.includes("backend");
+      return (
+        combined.includes("laravel") ||
+        combined.includes("websocket") ||
+        combined.includes("redis") ||
+        combined.includes("fastapi") ||
+        combined.includes("backend") ||
+        combined.includes("rust") ||
+        combined.includes("postgres") ||
+        combined.includes("engine")
+      );
     }
     if (selectedCategory === "mobile") {
       return p.hasMobileApp || combined.includes("mobile") || combined.includes("flutter") || combined.includes("android");
     }
     if (selectedCategory === "ai") {
-      return combined.includes("ai") || combined.includes("gemini") || combined.includes("gpt") || combined.includes("faktanesia");
+      return (
+        combined.includes("ai") ||
+        combined.includes("ml") ||
+        combined.includes("rag") ||
+        combined.includes("lightgbm") ||
+        combined.includes("pytorch") ||
+        combined.includes("conformal") ||
+        combined.includes("causal") ||
+        combined.includes("gemini") ||
+        combined.includes("gpt") ||
+        combined.includes("faktanesia")
+      );
     }
     return true;
   });
@@ -959,17 +988,89 @@ export function ExecutiveHub() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <a
-                  href="/pdf/Resume_Darell_Rangga_EN.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playMicroTick()}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-foreground text-background text-xs font-bold hover:opacity-90 active:scale-95 transition-all shadow-xs"
-                >
-                  <FilePdf size={14} weight="bold" />
-                  <span>Download CV</span>
-                </a>
+              <div className="flex items-center gap-2 relative">
+                <div className="relative flex-1 flex items-center rounded-full bg-gradient-to-b from-foreground to-foreground/85 text-background shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-2px_rgba(0,0,0,0.28)]">
+                  <a
+                    href={`/pdf/CV_Fullstack_${isId ? "ID" : "EN"}.pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      playMicroTick();
+                      setCvMenuOpen(false);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 pl-3 pr-2 py-2 text-xs font-bold hover:opacity-90 transition-opacity rounded-l-full"
+                  >
+                    <FilePdf size={14} weight="bold" />
+                    <span>{isId ? "Unduh CV" : "Download CV"}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playMicroTick();
+                      setCvMenuOpen((prev) => !prev);
+                    }}
+                    aria-expanded={cvMenuOpen}
+                    aria-label={isId ? "Pilih CV sesuai role" : "Select role-specific CV"}
+                    className="px-2.5 py-2 border-l border-background/20 hover:bg-background/10 rounded-r-full transition-colors cursor-pointer"
+                  >
+                    <CaretDown
+                      size={12}
+                      weight="bold"
+                      className={`transition-transform duration-150 ${cvMenuOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                </div>
+
+                {cvMenuOpen && (
+                  <div
+                    onMouseLeave={() => setCvMenuOpen(false)}
+                    className="absolute left-0 right-16 top-full mt-2 z-50 rounded-xl border border-border bg-card p-1.5 shadow-lg space-y-0.5"
+                  >
+                    <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+                      <span>{isId ? "Pilih CV Role" : "Role-Tailored CV"}</span>
+                      <span className="font-bold text-foreground">{isId ? "ID" : "EN"}</span>
+                    </div>
+                    {[
+                      {
+                        label: "Fullstack Engineer",
+                        tag: isId ? "Utama" : "Default",
+                        href: `/pdf/CV_Fullstack_${isId ? "ID" : "EN"}.pdf`,
+                      },
+                      {
+                        label: "AI / ML Engineer",
+                        tag: "SINTA 3",
+                        href: `/pdf/CV_AI_Engineer_${isId ? "ID" : "EN"}.pdf`,
+                      },
+                      {
+                        label: "Backend Engineer",
+                        tag: "Systems",
+                        href: `/pdf/CV_Backend_${isId ? "ID" : "EN"}.pdf`,
+                      },
+                      {
+                        label: "SWE Intern",
+                        tag: "Jan '27",
+                        href: `/pdf/CV_Intern_SWE_${isId ? "ID" : "EN"}.pdf`,
+                      },
+                    ].map((cv) => (
+                      <a
+                        key={cv.label}
+                        href={cv.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          playMicroTick();
+                          setCvMenuOpen(false);
+                        }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-foreground hover:bg-muted transition-colors"
+                      >
+                        <span className="font-medium truncate">{cv.label}</span>
+                        <span className="text-[10px] font-mono text-muted-foreground ml-2 shrink-0">
+                          {cv.tag}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
                 <button
                   onClick={handleCopyEmail}
                   className="p-2 rounded-xl border border-border bg-card hover:bg-muted text-foreground transition-colors cursor-pointer active:scale-95"
@@ -1035,9 +1136,21 @@ export function ExecutiveHub() {
             {/* ------------------------------------------------------------------- */}
             <section id="overview" className="space-y-6 scroll-mt-16">
               <div className="space-y-3">
-                <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
-                  01 / {isId ? "Ringkasan Eksekutif" : "Executive Overview"}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
+                    01 / {isId ? "Ringkasan Eksekutif" : "Executive Overview"}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <Keycap3DSticker
+                      onClick={() => setIsCommandOpen(true)}
+                      label={isId ? "Buka Command Palette (⌘K)" : "Open Command Palette (⌘K)"}
+                    />
+                    <Terminal3DSticker
+                      onClick={() => jumpToSection("architecture")}
+                      label={isId ? "Lompat ke Telemetri" : "Jump to Telemetry"}
+                    />
+                  </div>
+                </div>
                 
                 {/* Editorial Headline ("The Poster Frame") */}
                 <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.03em] text-foreground font-display leading-[1.15]">
@@ -1096,6 +1209,50 @@ export function ExecutiveHub() {
                 </div>
               </div>
 
+              {/* NOW BLOCK (Building / Learning / Focus — inspired by soumyachakraborty.dev) */}
+              <div className="p-4 rounded-2xl border border-border/70 bg-card/50 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-muted-foreground">
+                    Now
+                  </span>
+                  <span className="text-[10.5px] font-mono text-muted-foreground">
+                    {isId ? "Status Terkini" : "Current Snapshot"}
+                  </span>
+                </div>
+                <div className="space-y-1.5 text-xs sm:text-[13px] leading-relaxed">
+                  <div className="flex flex-col sm:flex-row sm:gap-3">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground w-20 shrink-0">
+                      Building
+                    </span>
+                    <span className="text-foreground/90">
+                      {isId
+                        ? "StreamGuard Fraud Engine (submitted SINTA 3) & Fraud Gateway berbasis Laravel-Rust."
+                        : "StreamGuard Fraud Engine (SINTA 3 submitted) & Laravel-Rust Fraud Gateway."}
+                    </span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:gap-3">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground w-20 shrink-0">
+                      Learning
+                    </span>
+                    <span className="text-foreground/90">
+                      {isId
+                        ? "Rust async internals, Split Conformal Prediction, dan Speculative RAG gating."
+                        : "Rust async internals, Split Conformal Prediction, and Speculative RAG gating."}
+                    </span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:gap-3">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground w-20 shrink-0">
+                      Focus
+                    </span>
+                    <span className="text-foreground/90">
+                      {isId
+                        ? "Terbuka untuk posisi Fullstack / AI Systems Engineer & proyek kolaborasi terukur."
+                        : "Open for Fullstack / AI Systems Engineer roles & high-impact engineering collaborations."}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               {/* KINETIC ENGINEERING MARQUEE (Continuous Idle Motion) */}
               <div className="overflow-hidden whitespace-nowrap py-2 border-b border-border/50 text-[11px] font-mono text-muted-foreground select-none">
                 <div className="inline-block animate-marquee">
@@ -1134,9 +1291,15 @@ export function ExecutiveHub() {
                     <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
                       02 / {isId ? "Karya & Sistem" : "Selected Works"}
                     </span>
-                    <h2 className="text-lg sm:text-xl font-bold text-foreground font-display">
-                      {isId ? "Sistem & Aplikasi Terpilih" : "Featured Production Systems"}
-                    </h2>
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <Folder3DIcon className="w-6 h-6 shrink-0" />
+                      <h2 className="text-lg sm:text-xl font-bold text-foreground font-display">
+                        {isId ? "Sistem & Aplikasi Terpilih" : "Featured Production Systems"}
+                      </h2>
+                      <span className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono text-muted-foreground border border-border/60 hidden sm:inline">
+                        2025–2026
+                      </span>
+                    </div>
                   </div>
 
                   {/* View Mode Toggle */}
@@ -1245,8 +1408,20 @@ export function ExecutiveHub() {
 
                             {project.id === "titik-aman" && (
                               <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold flex items-center gap-1">
-                                <Trophy size={11} weight="fill" />
+                                <Trophy size={11} weight="fill" className="text-amber-500" />
                                 Juara 1
+                              </span>
+                            )}
+
+                            {project.id === "streamguard-fraud-engine" && (
+                              <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold border border-border/60">
+                                SINTA 3
+                              </span>
+                            )}
+
+                            {project.id === "wanareksa" && (
+                              <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold border border-border/60">
+                                NASA &apos;26
                               </span>
                             )}
 
@@ -1511,10 +1686,10 @@ export function ExecutiveHub() {
               {/* 3 Core Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Pillar 1 */}
-                <div className="p-4 rounded-xl border border-border/70 bg-card/60 space-y-2">
-                  <div className="w-7 h-7 rounded-lg bg-muted text-foreground flex items-center justify-center border border-border/60">
-                    <MacCpuIcon className="w-4 h-4" />
-                  </div>
+                <div className="p-4 rounded-xl border border-border/70 bg-card/60 space-y-2.5">
+                  <Tactile3DIcon label="Concurrency & Systems" size="md">
+                    <MacCpuIcon className="w-5 h-5" />
+                  </Tactile3DIcon>
                   <h3 className="text-xs font-bold text-foreground">
                     Concurrency & Systems
                   </h3>
@@ -1524,10 +1699,10 @@ export function ExecutiveHub() {
                 </div>
 
                 {/* Pillar 2 */}
-                <div className="p-4 rounded-xl border border-border/70 bg-card/60 space-y-2">
-                  <div className="w-7 h-7 rounded-lg bg-muted text-foreground flex items-center justify-center border border-border/60">
-                    <MacGaugeIcon className="w-4 h-4" />
-                  </div>
+                <div className="p-4 rounded-xl border border-border/70 bg-card/60 space-y-2.5">
+                  <Tactile3DIcon label="Quality & Performance" size="md">
+                    <MacGaugeIcon className="w-5 h-5" />
+                  </Tactile3DIcon>
                   <h3 className="text-xs font-bold text-foreground">
                     Quality & Performance
                   </h3>
@@ -1537,10 +1712,10 @@ export function ExecutiveHub() {
                 </div>
 
                 {/* Pillar 3 */}
-                <div className="p-4 rounded-xl border border-border/70 bg-card/60 space-y-2">
-                  <div className="w-7 h-7 rounded-lg bg-muted text-foreground flex items-center justify-center border border-border/60">
-                    <MacTrophyIcon className="w-4 h-4" />
-                  </div>
+                <div className="p-4 rounded-xl border border-border/70 bg-card/60 space-y-2.5">
+                  <Tactile3DIcon label="Leadership & Delivery" size="md">
+                    <MacTrophyIcon className="w-5 h-5" />
+                  </Tactile3DIcon>
                   <h3 className="text-xs font-bold text-foreground">
                     Leadership & Delivery
                   </h3>
@@ -1618,18 +1793,54 @@ export function ExecutiveHub() {
                 </div>
               </div>
 
-              {/* Core Stack */}
-              <div className="pt-1 flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground mr-1">
-                  Core Technologies:
-                </span>
-                {["Laravel 12", "React 19", "Next.js 15", "TypeScript", "Tailwind CSS v4", "PostgreSQL", "MySQL", "Redis", "WebSockets"].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded bg-muted/60 text-foreground font-mono text-[10.5px] border border-border/60"
+              {/* GITHUB ACTIVITY HEATMAP */}
+              <GithubHeatmap isId={isId} />
+
+              {/* 4-Column Categorized Stack (soumyachakraborty.dev Standard) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                {[
+                  {
+                    num: "01",
+                    title: isId ? "Bahasa" : "Languages",
+                    items: ["TypeScript", "Python 3.12", "Rust", "PHP 8", "Dart"],
+                  },
+                  {
+                    num: "02",
+                    title: "Frontend & Mobile",
+                    items: ["Next.js 15", "React 19", "Vue 3", "Tailwind v4", "Flutter"],
+                  },
+                  {
+                    num: "03",
+                    title: "Backend & AI/ML",
+                    items: ["Laravel 12", "FastAPI", "LightGBM", "PyTorch", "RAG / NLP"],
+                  },
+                  {
+                    num: "04",
+                    title: isId ? "Data & Infra" : "Tools & Infra",
+                    items: ["PostgreSQL", "MySQL", "Redis", "Docker", "Git & CI"],
+                  },
+                ].map((group) => (
+                  <div
+                    key={group.num}
+                    className="p-3.5 rounded-xl border border-border/70 bg-card/40 space-y-2"
                   >
-                    {tech}
-                  </span>
+                    <div className="flex items-center gap-2 text-[11px] font-mono">
+                      <span className="text-muted-foreground font-bold">{group.num}</span>
+                      <span className="text-foreground font-bold uppercase tracking-wider">
+                        {group.title}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {group.items.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded bg-muted/60 text-foreground font-mono text-[10.5px] border border-border/60"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </section>
