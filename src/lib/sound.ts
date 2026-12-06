@@ -142,31 +142,59 @@ export const playCoffeeClink = () => {
 let lofiTimer: number | null = null;
 let lofiStep = 0;
 
-const LOFI_CHORDS = [
-  [261.63, 329.63, 392.0, 493.88], // Cmaj7
-  [220.0, 261.63, 329.63, 392.0],  // Am7
-  [174.61, 220.0, 261.63, 329.63], // Fmaj7
-  [196.0, 246.94, 293.66, 349.23], // G7
+// 8-bit / Pixel Chiptune rendition of Linkin Park's iconic "In the End" motif (E minor)
+const PIXEL_LP_MELODY: Array<{ lead: number; bass?: number }> = [
+  { lead: 329.63, bass: 82.41 }, // E4 + E2
+  { lead: 493.88 },              // B4
+  { lead: 493.88 },              // B4
+  { lead: 392.0 },               // G4
+  { lead: 369.99, bass: 73.42 }, // F#4 + D2
+  { lead: 369.99 },              // F#4
+  { lead: 369.99 },              // F#4
+  { lead: 392.0 },               // G4
+  { lead: 329.63, bass: 65.41 }, // E4 + C2
+  { lead: 493.88 },              // B4
+  { lead: 493.88 },              // B4
+  { lead: 392.0 },               // G4
+  { lead: 369.99, bass: 73.42 }, // F#4 + D2
+  { lead: 369.99 },              // F#4
+  { lead: 392.0 },               // G4
+  { lead: 369.99 },              // F#4
 ];
 
-function playLoFiChord(freqs: number[]) {
+function playPixelNote(step: { lead: number; bass?: number }) {
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
     const now = ctx.currentTime;
-    freqs.forEach((f, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(f, now + idx * 0.025);
-      gain.gain.setValueAtTime(0.0001, now + idx * 0.025);
-      gain.gain.linearRampToValueAtTime(0.016, now + idx * 0.025 + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + idx * 0.025);
-      osc.stop(now + 1.4);
-    });
+
+    // 8-bit square wave lead
+    const leadOsc = ctx.createOscillator();
+    const leadGain = ctx.createGain();
+    leadOsc.type = "square";
+    leadOsc.frequency.setValueAtTime(step.lead, now);
+    leadGain.gain.setValueAtTime(0.001, now);
+    leadGain.gain.linearRampToValueAtTime(0.018, now + 0.015);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+    leadOsc.connect(leadGain);
+    leadGain.connect(ctx.destination);
+    leadOsc.start(now);
+    leadOsc.stop(now + 0.25);
+
+    // Warm triangle bass on downbeats
+    if (step.bass) {
+      const bassOsc = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bassOsc.type = "triangle";
+      bassOsc.frequency.setValueAtTime(step.bass, now);
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.linearRampToValueAtTime(0.04, now + 0.02);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+      bassOsc.connect(bassGain);
+      bassGain.connect(ctx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + 0.58);
+    }
   } catch {}
 }
 
@@ -174,15 +202,15 @@ export const startLoFiLoop = () => {
   if (typeof window === "undefined" || isMuted) return;
   stopLoFiLoop();
   lofiStep = 0;
-  playLoFiChord(LOFI_CHORDS[lofiStep % LOFI_CHORDS.length]);
+  playPixelNote(PIXEL_LP_MELODY[0]);
   lofiTimer = window.setInterval(() => {
     if (isMuted) {
       stopLoFiLoop();
       return;
     }
-    lofiStep = (lofiStep + 1) % LOFI_CHORDS.length;
-    playLoFiChord(LOFI_CHORDS[lofiStep]);
-  }, 1450);
+    lofiStep = (lofiStep + 1) % PIXEL_LP_MELODY.length;
+    playPixelNote(PIXEL_LP_MELODY[lofiStep]);
+  }, 270);
 };
 
 export const stopLoFiLoop = () => {

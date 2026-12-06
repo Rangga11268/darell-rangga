@@ -55,7 +55,7 @@ export function HobbyDeskHeader({
     } else {
       startLoFiLoop();
       setIsPlaying(true);
-      setStatusNote("♪ Now Playing: Late-Night Coding Lo-Fi");
+      setStatusNote("♪ 8-Bit: Linkin Park — In the End");
     }
   };
 
@@ -147,7 +147,7 @@ export function HobbyDeskHeader({
 
           <div className="w-full flex items-center justify-between pt-2 border-t border-border/50">
             <span className="text-[11px] font-mono font-bold text-foreground">
-              {isPlaying ? "PLAYING" : "LO-FI"}
+              {isPlaying ? "8-BIT LP" : "LINKIN PARK"}
             </span>
             <div className="flex items-end gap-[2.5px] h-3.5">
               {[0, 1, 2, 3, 4].map((bar) => (
