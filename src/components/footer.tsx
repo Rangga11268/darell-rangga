@@ -3,6 +3,7 @@
 import { useLanguage } from "@/app/providers/language-provider";
 import { playMicroTick } from "@/lib/sound";
 import { ArrowUpRight, ArrowUp } from "@phosphor-icons/react";
+import { PixelHorizonCanvas } from "@/components/hub/pixel-horizon-canvas";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -153,42 +154,25 @@ export function Footer() {
           </button>
         </div>
 
-        {/* 3. Atmospheric Night-Sky Horizon Strip */}
-        <div className="relative rounded-2xl overflow-hidden border border-zinc-800/80 bg-gradient-to-b from-zinc-950 via-[#090d16] to-[#0f172a] px-5 py-4 text-zinc-200">
-          {/* Subtle Starfield SVG */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 600 80"
-            className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
-            preserveAspectRatio="none"
-          >
-            <circle cx="42" cy="18" r="1" fill="#ffffff" />
-            <circle cx="115" cy="48" r="0.8" fill="#93c5fd" />
-            <circle cx="195" cy="22" r="1.2" fill="#fde68a" />
-            <circle cx="275" cy="56" r="0.9" fill="#ffffff" />
-            <circle cx="348" cy="14" r="1.1" fill="#93c5fd" />
-            <circle cx="430" cy="42" r="0.8" fill="#ffffff" />
-            <circle cx="512" cy="24" r="1.2" fill="#fde68a" />
-            <circle cx="568" cy="54" r="0.9" fill="#ffffff" />
-          </svg>
-
-          <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* 3. Procedural Pixel-Art Waterfall Horizon (Winter / Spring) */}
+        <PixelHorizonCanvas>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded-lg bg-white text-zinc-950 flex items-center justify-center font-mono font-black text-[10px]">
+              <div className="w-6 h-6 rounded-lg bg-white text-zinc-950 flex items-center justify-center font-mono font-black text-[10px] shadow-sm">
                 DR
               </div>
-              <span className="text-xs font-mono text-zinc-300">
+              <span className="text-xs font-mono text-zinc-100">
                 &copy; {currentYear} Darell Rangga.{" "}
                 {isId ? "Hak cipta dilindungi." : "All rights reserved."}
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/20 border border-blue-400/35 text-[10.5px] font-mono font-bold text-blue-200 tracking-wider uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 border border-white/20 text-[10.5px] font-mono font-bold text-zinc-100 tracking-wider uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>BEKASI, ID • NEXT.JS 15</span>
             </div>
           </div>
-        </div>
+        </PixelHorizonCanvas>
       </div>
     </footer>
   );
