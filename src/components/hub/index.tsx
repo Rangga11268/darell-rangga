@@ -53,9 +53,8 @@ import { GithubHeatmap } from "./github-heatmap";
 import {
   Tactile3DIcon,
   Folder3DIcon,
-  Keycap3DSticker,
-  Terminal3DSticker,
 } from "./tactile-3d-icon";
+import { HobbyDeskHeader } from "./hobby-desk-header";
 
 type ProjectCategory = "all" | "web" | "systems" | "mobile" | "ai";
 type ViewMode = "list" | "bento";
@@ -1135,22 +1134,16 @@ export function ExecutiveHub() {
             {/* 01. OVERVIEW & PROOF METRICS (Editorial Typographic Scale)          */}
             {/* ------------------------------------------------------------------- */}
             <section id="overview" className="space-y-6 scroll-mt-16">
+              <HobbyDeskHeader
+                isId={isId}
+                onOpenCommand={() => setIsCommandOpen(true)}
+                onJumpTelemetry={() => jumpToSection("architecture")}
+              />
+
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
-                    01 / {isId ? "Ringkasan Eksekutif" : "Executive Overview"}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <Keycap3DSticker
-                      onClick={() => setIsCommandOpen(true)}
-                      label={isId ? "Buka Command Palette (⌘K)" : "Open Command Palette (⌘K)"}
-                    />
-                    <Terminal3DSticker
-                      onClick={() => jumpToSection("architecture")}
-                      label={isId ? "Lompat ke Telemetri" : "Jump to Telemetry"}
-                    />
-                  </div>
-                </div>
+                <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
+                  01 / {isId ? "Ringkasan Eksekutif" : "Executive Overview"}
+                </span>
                 
                 {/* Editorial Headline ("The Poster Frame") */}
                 <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.03em] text-foreground font-display leading-[1.15]">
