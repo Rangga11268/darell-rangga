@@ -790,7 +790,7 @@ export function ExecutiveHub() {
         >
           <span className="text-xs group-hover:rotate-12 transition-transform">🎲</span>
           <span className="text-[11px] font-semibold">{isId ? "Acak Proyek" : "Surprise Me"}</span>
-          <kbd className="px-1 py-0.2 rounded bg-background border border-border/70 text-[9px] text-muted-foreground">
+          <kbd className="px-1.5 py-0.5 rounded bg-gradient-to-b from-background to-muted border border-border/80 text-[9px] font-bold text-foreground shadow-[0_2px_0_0_var(--border)]">
             R
           </kbd>
         </button>
@@ -804,18 +804,18 @@ export function ExecutiveHub() {
           <span className="text-[11px]">
             {viewMode === "list" ? "Grid" : "List"}
           </span>
-          <kbd className="px-1 py-0.2 rounded bg-background border border-border/70 text-[9px] text-muted-foreground">
+          <kbd className="px-1.5 py-0.5 rounded bg-gradient-to-b from-background to-muted border border-border/80 text-[9px] font-bold text-foreground shadow-[0_2px_0_0_var(--border)]">
             V
           </kbd>
         </button>
 
-        {/* Command Menu Trigger */}
+        {/* Command Menu Trigger (CNC Keycap) */}
         <button
           onClick={() => {
             playMicroTick();
             setIsCommandOpen(true);
           }}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-foreground text-background font-bold text-[11px] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white font-bold text-[11px] shadow-[0_3px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[1.5px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all cursor-pointer"
           title="Command Palette (Cmd+K)"
         >
           <Command size={12} weight="bold" />
@@ -1176,6 +1176,8 @@ export function ExecutiveHub() {
             <section id="overview" className="space-y-6 scroll-mt-16">
               <HobbyDeskHeader
                 isId={isId}
+                isSimpleMode={isSimpleMode}
+                onToggleSimpleMode={() => setIsSimpleMode((prev) => !prev)}
                 onOpenCommand={() => setIsCommandOpen(true)}
                 onJumpTelemetry={() => jumpToSection("architecture")}
               />
