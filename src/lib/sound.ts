@@ -229,23 +229,44 @@ function playPixelNote(step: { lead?: number; dur?: number; bass?: number } | nu
   } catch {}
 }
 
+let bgAudio: HTMLAudioElement | null = null;
+
+const TRACK_URL = encodeURI(
+  "/In The End [8 Bit Tribute to Chester Bennington (RIP) & Linkin Park] - 8 Bit Universe.mp3",
+);
+
 export const startLoFiLoop = () => {
   if (typeof window === "undefined" || isMuted) return;
-  stopLoFiLoop();
-  lofiStep = 0;
-  playPixelNote(PIXEL_LP_STEPS[0]);
-  lofiTimer = window.setInterval(() => {
-    if (isMuted) {
-      stopLoFiLoop();
-      return;
+  try {
+    if (!bgAudio) {
+      bgAudio = new Audio(TRACK_URL);
+      bgAudio.loop = true;
+      bgAudio.volume = 0.25;
+      bgAudio.preload = "none";
     }
-    lofiStep = (lofiStep + 1) % PIXEL_LP_STEPS.length;
-    playPixelNote(PIXEL_LP_STEPS[lofiStep]);
-  }, 142);
+    bgAudio.play().catch(() => {
+      // Fallback to Web Audio chiptune if audio file fails to play
+      stopLoFiLoop();
+      lofiStep = 0;
+      playPixelNote(PIXEL_LP_STEPS[0]);
+      lofiTimer = window.setInterval(() => {
+        if (isMuted) {
+          stopLoFiLoop();
+          return;
+        }
+        lofiStep = (lofiStep + 1) % PIXEL_LP_STEPS.length;
+        playPixelNote(PIXEL_LP_STEPS[lofiStep]);
+      }, 142);
+    });
+  } catch {}
 };
 
 export const stopLoFiLoop = () => {
-  if (typeof window !== "undefined" && lofiTimer !== null) {
+  if (typeof window === "undefined") return;
+  if (bgAudio) {
+    bgAudio.pause();
+  }
+  if (lofiTimer !== null) {
     window.clearInterval(lofiTimer);
     lofiTimer = null;
   }
