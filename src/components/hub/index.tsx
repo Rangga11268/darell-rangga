@@ -55,6 +55,7 @@ import {
   Folder3DIcon,
 } from "./tactile-3d-icon";
 import { HobbyDeskHeader } from "./hobby-desk-header";
+import { StudioRails } from "./studio-rails";
 
 type ProjectCategory = "all" | "web" | "systems" | "mobile" | "ai";
 type ViewMode = "list" | "bento";
@@ -870,8 +871,16 @@ export function ExecutiveHub() {
         </button>
       </nav>
 
-      {/* Main Dual-Column Container */}
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-10 lg:py-16">
+      {/* Outer Blueprint Gutters & 2xl Margin Notes */}
+      <StudioRails isId={isId} />
+
+      {/* Main Dual-Column Container with Architectural Guide Rails */}
+      <div className="relative mx-auto max-w-7xl 2xl:max-w-[1380px] px-5 sm:px-8 lg:px-12 py-10 lg:py-16 lg:border-x lg:border-border/50">
+        {/* Corner Crosshairs (+) on Guide Rails */}
+        <span aria-hidden="true" className="hidden lg:block absolute -top-2 -left-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
+        <span aria-hidden="true" className="hidden lg:block absolute -top-2 -right-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
+        <span aria-hidden="true" className="hidden lg:block absolute -bottom-2 -left-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
+        <span aria-hidden="true" className="hidden lg:block absolute -bottom-2 -right-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           
           {/* ===================================================================== */}
