@@ -75,7 +75,26 @@ export const playMicroTick = () => {
   }
 };
 
-export const playCatMeow = () => {
+const sfxCache = new Map<string, HTMLAudioElement>();
+
+function playSfxFile(url: string, volume: number, fallback: () => void) {
+  if (typeof window === "undefined" || isMuted) return;
+  try {
+    let audio = sfxCache.get(url);
+    if (!audio) {
+      audio = new Audio(url);
+      audio.preload = "none";
+      sfxCache.set(url, audio);
+    }
+    audio.volume = volume;
+    audio.currentTime = 0;
+    audio.play().catch(fallback);
+  } catch {
+    fallback();
+  }
+}
+
+function synthCatMeow() {
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
@@ -96,9 +115,13 @@ export const playCatMeow = () => {
     osc.start(now);
     osc.stop(now + 0.32);
   } catch {}
+}
+
+export const playCatMeow = () => {
+  playSfxFile("/sfx/cat-meow.mp3", 0.45, synthCatMeow);
 };
 
-export const playLiverpoolChime = () => {
+function synthLiverpoolChime() {
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
@@ -118,9 +141,13 @@ export const playLiverpoolChime = () => {
       osc.stop(start + 0.3);
     });
   } catch {}
+}
+
+export const playLiverpoolChime = () => {
+  playSfxFile("/sfx/ynwa-cheer.mp3", 0.35, synthLiverpoolChime);
 };
 
-export const playCoffeeClink = () => {
+function synthCoffeeClink() {
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
@@ -137,6 +164,10 @@ export const playCoffeeClink = () => {
     osc.start(now);
     osc.stop(now + 0.13);
   } catch {}
+}
+
+export const playCoffeeClink = () => {
+  playSfxFile("/sfx/coffee-clink.mp3", 0.4, synthCoffeeClink);
 };
 
 let lofiTimer: number | null = null;
