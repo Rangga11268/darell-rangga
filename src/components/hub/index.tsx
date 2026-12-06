@@ -875,7 +875,7 @@ export function ExecutiveHub() {
       <StudioRails isId={isId} />
 
       {/* Main Dual-Column Container with Architectural Guide Rails */}
-      <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 py-10 lg:py-16 lg:border-x lg:border-border/60 bg-background/85">
+      <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 py-10 lg:py-16 lg:border-x lg:border-border/60 bg-transparent">
         {/* Corner Crosshairs (+) on Guide Rails */}
         <span aria-hidden="true" className="hidden lg:block absolute -top-2 -left-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
         <span aria-hidden="true" className="hidden lg:block absolute -top-2 -right-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>

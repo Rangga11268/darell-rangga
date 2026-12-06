@@ -19,25 +19,30 @@ export function BackgroundController() {
       aria-hidden="true"
       className="fixed inset-0 -z-10 pointer-events-none overflow-hidden select-none"
     >
-      {/* 1. Base Minimalist Solid Canvas */}
+      {/* 1. Base Editorial Studio Gradient Canvas (Anti-Slop, 0px blur) */}
       <div
-        className={`absolute inset-0 transition-colors duration-500 ${
-          isDark ? "bg-[#050508]" : "bg-[#fafafa]"
-        }`}
+        className="absolute inset-0 transition-colors duration-500"
+        style={{
+          background: isDark
+            ? "linear-gradient(180deg, #0b0c10 0%, #050508 45%, #07080c 100%)"
+            : "linear-gradient(180deg, #f3f4f6 0%, #fafafa 40%, #f1f2f4 100%)",
+        }}
       />
 
-      {/* 2. Soft Ambient Top Spotlight (Paco / Rauno standard: zero lag, pure focus) */}
+      {/* 2. Architectural Skylight & Warm Ambient Wash (Visible on Mobile & Desktop, Zero AI-Slop Neon) */}
       <div
         className="absolute inset-0 transition-opacity duration-700 pointer-events-none"
         style={{
           backgroundImage: isDark
             ? `
-              radial-gradient(ellipse 80% 50% at 50% -10%, rgba(120, 119, 198, 0.12), transparent 100%),
-              radial-gradient(circle 600px at 50% 10%, rgba(255, 255, 255, 0.02), transparent 70%)
+              radial-gradient(ellipse 95% 55% at 50% -8%, rgba(148, 163, 184, 0.16), transparent 72%),
+              radial-gradient(circle at 85% 22%, rgba(245, 158, 11, 0.06), transparent 48%),
+              radial-gradient(circle at 12% 75%, rgba(148, 163, 184, 0.08), transparent 55%)
             `
             : `
-              radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.05), transparent 100%),
-              radial-gradient(circle 600px at 50% 10%, rgba(0, 0, 0, 0.015), transparent 70%)
+              radial-gradient(ellipse 95% 55% at 50% -8%, rgba(15, 23, 42, 0.065), transparent 72%),
+              radial-gradient(circle at 88% 18%, rgba(217, 119, 6, 0.055), transparent 46%),
+              radial-gradient(circle at 10% 78%, rgba(100, 116, 139, 0.055), transparent 52%)
             `,
         }}
       />

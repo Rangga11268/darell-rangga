@@ -451,11 +451,11 @@ export function HobbyDeskHeader({
             </svg>
           </div>
 
-          <div className="w-full flex items-center justify-between pt-2 border-t border-border/50">
-            <span className="text-[11px] font-mono font-bold text-foreground">
+          <div className="w-full flex items-center justify-between gap-1.5 pt-2 border-t border-border/50">
+            <span className="text-[10.5px] font-mono font-bold text-foreground truncate">
               ESPRESSO
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">
+            <span className="text-[9.5px] font-mono text-muted-foreground shrink-0">
               double
             </span>
           </div>
@@ -490,12 +490,12 @@ export function HobbyDeskHeader({
             </div>
           </div>
 
-          <div className="w-full flex items-center justify-between pt-2 border-t border-border/50">
-            <span className="text-[11px] font-mono font-bold text-foreground">
+          <div className="w-full flex items-center justify-between gap-1.5 pt-2 border-t border-border/50">
+            <span className="text-[10.5px] font-mono font-bold text-foreground truncate">
               MACROPAD
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">
-              alu-cnc
+            <span className="text-[9.5px] font-mono text-muted-foreground shrink-0">
+              cnc
             </span>
           </div>
         </div>
