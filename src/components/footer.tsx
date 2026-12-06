@@ -1,7 +1,8 @@
 "use client";
 
 import { useLanguage } from "@/app/providers/language-provider";
-
+import { playMicroTick } from "@/lib/sound";
+import { ArrowUpRight, ArrowUp } from "@phosphor-icons/react";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -12,75 +13,180 @@ import {
 
 export function Footer() {
   const { language } = useLanguage();
+  const isId = language === "id";
   const currentYear = new Date().getFullYear();
 
+  const scrollToSection = (id: string) => {
+    playMicroTick();
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <footer className="py-8 border-t border-border/70 bg-card transition-colors">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-foreground text-background flex items-center justify-center font-bold text-[10px]">
-              DR
+    <footer className="relative z-10 mt-12 border-t border-border/70 bg-card/40">
+      <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 pt-12 pb-24 lg:border-x lg:border-border/60 space-y-10">
+        {/* 1. Floating Sign-Off Card ("Away from the keyboard.") */}
+        <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="space-y-3 max-w-lg">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground uppercase tracking-widest">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{isId ? "Status // Siap Kolaborasi" : "Status // Open for Projects"}</span>
             </div>
-            <p className="text-xs sm:text-sm text-foreground/80 font-medium">
-              &copy; {currentYear} Darell Rangga.{" "}
-              {language === "id"
-                ? "Hak cipta dilindungi."
-                : "All rights reserved."}
+
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-display">
+              {isId ? "Di luar jam ngoding." : "Away from the keyboard."}
+            </h2>
+
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {isId
+                ? "Biasanya lagi dengerin Linkin Park 8-bit, nonton Liverpool FC, main sama kucing, atau ngeracik kopi sambil baca arsitektur sistem baru."
+                : "Usually spinning 8-bit Linkin Park, cheering on Liverpool FC, petting cats, or sketching resilient systems over double espresso."}
             </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              {/* Tactile Glossy 3D Cobalt Pill CTA */}
+              <a
+                href="mailto:darellrangga@gmail.com"
+                onClick={() => playMicroTick()}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-xs font-mono font-bold shadow-[0_4px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all"
+              >
+                <span>{isId ? "Sapa Saya" : "Say hi"}</span>
+                <ArrowUpRight size={14} weight="bold" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-mono font-semibold transition-colors cursor-pointer"
+              >
+                <span>{isId ? "Kirim Pesan" : "Direct Inquiry"}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 text-muted-foreground">
-            <a
-              href="https://github.com/Rangga11268"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-lg hover:bg-muted hover:text-foreground transition-colors"
-              title="GitHub"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/darellrangga/"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-lg hover:bg-muted hover:text-[#0a66c2] transition-colors"
-              title="LinkedIn"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://x.com/ranggsdarell"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-lg hover:bg-muted hover:text-foreground transition-colors"
-              title="X (Twitter)"
-              aria-label="X Twitter"
-            >
-              <XTwitterIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.instagram.com/darellrangga17/"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-lg hover:bg-muted hover:text-[#E4405F] transition-colors"
-              title="Instagram"
-              aria-label="Instagram"
-            >
-              <InstagramIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://wa.me/628978638973"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-lg hover:bg-muted hover:text-emerald-500 transition-colors"
-              title="WhatsApp"
-              aria-label="WhatsApp"
-            >
-              <WhatsappIcon className="w-4 h-4" />
-            </a>
+          {/* 2-Column Compact Footer Index */}
+          <div className="grid grid-cols-2 gap-8 sm:gap-12 text-xs font-mono shrink-0">
+            <div className="space-y-2.5">
+              <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
+                {isId ? "Navigasi" : "Navigate"}
+              </span>
+              <ul className="space-y-1.5 text-muted-foreground">
+                {[
+                  { id: "overview", label: isId ? "01 Ringkasan" : "01 Overview" },
+                  { id: "projects", label: isId ? "02 Karya" : "02 Works" },
+                  { id: "architecture", label: isId ? "03 Arsitektur" : "03 Stack" },
+                  { id: "experience", label: isId ? "04 Rekam Jejak" : "04 Career" },
+                  { id: "contact", label: isId ? "05 Kontak" : "05 Contact" },
+                ].map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className="hover:text-foreground transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-2.5">
+              <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
+                {isId ? "Terhubung" : "Connect"}
+              </span>
+              <ul className="space-y-1.5 text-muted-foreground">
+                <li>
+                  <a href="https://github.com/Rangga11268" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                    <GithubIcon className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/darellrangga/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#0a66c2] transition-colors">
+                    <LinkedinIcon className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://x.com/ranggsdarell" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                    <XTwitterIcon className="w-3.5 h-3.5" />
+                    <span>X / Twitter</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/darellrangga17/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#E4405F] transition-colors">
+                    <InstagramIcon className="w-3.5 h-3.5" />
+                    <span>Instagram</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/628978638973" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors">
+                    <WhatsappIcon className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Editorial Quote */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1 text-xs">
+          <p className="italic text-muted-foreground font-serif sm:text-[13px]">
+            &ldquo;Simplicity is prerequisite for reliability.&rdquo;{" "}
+            <span className="not-italic font-mono text-[11px] text-muted-foreground/70">
+              — Edsger W. Dijkstra
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={() => scrollToSection("top")}
+            className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <span>{isId ? "Kembali ke atas" : "Back to top"}</span>
+            <ArrowUp size={12} weight="bold" />
+          </button>
+        </div>
+
+        {/* 3. Atmospheric Night-Sky Horizon Strip */}
+        <div className="relative rounded-2xl overflow-hidden border border-zinc-800/80 bg-gradient-to-b from-zinc-950 via-[#090d16] to-[#0f172a] px-5 py-4 text-zinc-200">
+          {/* Subtle Starfield SVG */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 600 80"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+            preserveAspectRatio="none"
+          >
+            <circle cx="42" cy="18" r="1" fill="#ffffff" />
+            <circle cx="115" cy="48" r="0.8" fill="#93c5fd" />
+            <circle cx="195" cy="22" r="1.2" fill="#fde68a" />
+            <circle cx="275" cy="56" r="0.9" fill="#ffffff" />
+            <circle cx="348" cy="14" r="1.1" fill="#93c5fd" />
+            <circle cx="430" cy="42" r="0.8" fill="#ffffff" />
+            <circle cx="512" cy="24" r="1.2" fill="#fde68a" />
+            <circle cx="568" cy="54" r="0.9" fill="#ffffff" />
+          </svg>
+
+          <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded-lg bg-white text-zinc-950 flex items-center justify-center font-mono font-black text-[10px]">
+                DR
+              </div>
+              <span className="text-xs font-mono text-zinc-300">
+                &copy; {currentYear} Darell Rangga.{" "}
+                {isId ? "Hak cipta dilindungi." : "All rights reserved."}
+              </span>
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/20 border border-blue-400/35 text-[10.5px] font-mono font-bold text-blue-200 tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>BEKASI, ID • NEXT.JS 15</span>
+            </div>
           </div>
         </div>
       </div>

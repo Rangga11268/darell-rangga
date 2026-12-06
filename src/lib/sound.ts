@@ -18,6 +18,7 @@ export const setSoundMuted = (muted: boolean) => {
   isMuted = muted;
   if (muted) {
     stopLoFiLoop();
+    stopYnwaAudio();
   }
   if (typeof window !== "undefined") {
     try {
@@ -143,7 +144,17 @@ function synthLiverpoolChime() {
   } catch {}
 }
 
+export const stopYnwaAudio = () => {
+  const ynwa = sfxCache.get("/sfx/ynwa-cheer.mp3");
+  if (ynwa) {
+    ynwa.pause();
+    ynwa.currentTime = 0;
+  }
+};
+
 export const playLiverpoolChime = () => {
+  // Mutually exclusive with In The End track
+  stopLoFiLoop();
   playSfxFile("/sfx/ynwa-cheer.mp3", 0.35, synthLiverpoolChime);
 };
 
@@ -283,6 +294,8 @@ const TRACK_URL = encodeURI(
 
 export const startLoFiLoop = () => {
   if (typeof window === "undefined") return;
+  // Mutually exclusive with YNWA track
+  stopYnwaAudio();
   isMusicPlaying = true;
   notifyMusicListeners();
   if (isMuted) return;
