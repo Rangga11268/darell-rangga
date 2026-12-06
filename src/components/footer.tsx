@@ -154,21 +154,21 @@ export function Footer() {
           </button>
         </div>
 
-        {/* 3. Procedural Pixel-Art Waterfall Horizon (Winter / Spring) */}
+        {/* 3. Procedural Pixel-Art Waterfall Horizon (Blended Seamlessly into Background) */}
         <PixelHorizonCanvas>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded-lg bg-white text-zinc-950 flex items-center justify-center font-mono font-black text-[10px] shadow-sm">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-card/85 border border-border/75 shadow-xs">
+              <div className="w-5 h-5 rounded-md bg-foreground text-background flex items-center justify-center font-mono font-black text-[9.5px]">
                 DR
               </div>
-              <span className="text-xs font-mono text-zinc-100">
+              <span className="text-xs font-mono text-foreground">
                 &copy; {currentYear} Darell Rangga.{" "}
                 {isId ? "Hak cipta dilindungi." : "All rights reserved."}
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 border border-white/20 text-[10.5px] font-mono font-bold text-zinc-100 tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/85 border border-border/75 text-[10.5px] font-mono font-bold text-foreground tracking-wider uppercase shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>BEKASI, ID • NEXT.JS 15</span>
             </div>
           </div>

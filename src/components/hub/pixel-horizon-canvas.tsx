@@ -81,16 +81,16 @@ export function PixelHorizonCanvas({
 
     const drawFrame = (t: number) => {
       if (variant === "sky") {
-        // Sky-only Header Variant: Dark = Starry Moonlit Sky, Light = Bright Sun & Drifting Pixel Clouds
+        // Sky gradient matched seamlessly to page background
         const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
         if (isDark) {
-          skyGrad.addColorStop(0, "#05060a");
-          skyGrad.addColorStop(0.6, "#0c101d");
-          skyGrad.addColorStop(1, "#161b29");
+          skyGrad.addColorStop(0, "#0b0c10");
+          skyGrad.addColorStop(0.6, "#090b12");
+          skyGrad.addColorStop(1, "#050508");
         } else {
-          skyGrad.addColorStop(0, "#93c5fd");
-          skyGrad.addColorStop(0.55, "#dbeafe");
-          skyGrad.addColorStop(1, "#f4f4f5");
+          skyGrad.addColorStop(0, "#dbeafe");
+          skyGrad.addColorStop(0.55, "#eef2f6");
+          skyGrad.addColorStop(1, "#f5f6f8");
         }
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, W, H);
@@ -157,8 +157,8 @@ export function PixelHorizonCanvas({
           ctx.fillRect(fx | 0, fy | 0, 1, 1);
         }
 
-        // Distant horizon ridge silhouette along bottom edge
-        ctx.fillStyle = isDark ? "#090d16" : "#cbd5e1";
+        // Soft horizon ridge blended into background
+        ctx.fillStyle = isDark ? "#08090e" : "#e2e8f0";
         ctx.fillRect(0, H - 8, W, 8);
         ctx.fillRect(14, H - 12, 42, 4);
         ctx.fillRect(92, H - 11, 56, 3);
@@ -166,16 +166,16 @@ export function PixelHorizonCanvas({
         return;
       }
 
-      // 1. Sky backdrop (harmonized with portfolio's obsidian/editorial-stone palette)
+      // 1. Sky backdrop (blended seamlessly with BackgroundController)
       const skyGrad = ctx.createLinearGradient(0, 0, 0, 48);
       if (isDark) {
-        skyGrad.addColorStop(0, "#05060a");
-        skyGrad.addColorStop(0.55, "#0c0f17");
-        skyGrad.addColorStop(1, "#181b24");
+        skyGrad.addColorStop(0, "#07080c");
+        skyGrad.addColorStop(0.55, "#0d1018");
+        skyGrad.addColorStop(1, "#161a24");
       } else {
-        skyGrad.addColorStop(0, "#d4d4d8");
+        skyGrad.addColorStop(0, "#f3f4f6");
         skyGrad.addColorStop(0.55, "#e4e4e7");
-        skyGrad.addColorStop(1, "#f4f4f5");
+        skyGrad.addColorStop(1, "#d4d4d8");
       }
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
@@ -360,14 +360,22 @@ export function PixelHorizonCanvas({
     return (
       <div
         ref={containerRef}
-        className={`relative rounded-xl overflow-hidden border border-border/70 ${className}`}
+        className={`relative overflow-hidden bg-transparent ${className}`}
       >
         <canvas
           ref={canvasRef}
           width={W}
           height={H}
           aria-hidden="true"
-          style={{ imageRendering: "pixelated" }}
+          style={{
+            imageRendering: "pixelated",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, black 18%, black 65%, transparent 100%), linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, black 18%, black 65%, transparent 100%), linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            maskComposite: "intersect",
+            WebkitMaskComposite: "source-in",
+          }}
           className="w-full h-24 sm:h-28 object-cover block"
         />
         {children && (
@@ -382,38 +390,40 @@ export function PixelHorizonCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative rounded-2xl overflow-hidden border border-border/80 bg-card text-zinc-100 shadow-md"
+      className="relative overflow-hidden bg-transparent"
     >
-      {/* Procedural Pixel-Art Waterfall Canvas */}
+      {/* Procedural Pixel-Art Waterfall Canvas feathered into background */}
       <canvas
         ref={canvasRef}
         width={W}
         height={H}
         aria-hidden="true"
-        style={{ imageRendering: "pixelated" }}
+        style={{
+          imageRendering: "pixelated",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%), linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%), linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
+          maskComposite: "intersect",
+          WebkitMaskComposite: "source-in",
+        }}
         className="w-full h-28 sm:h-32 object-cover block opacity-90"
       />
 
-      {/* Subtle Bottom Scrim for Crisp Text Contrast */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
-      />
-
-      {/* Top-Right Interactive Season Pill (Winter ↔ Spring) */}
+      {/* Top-Right Interactive Season Pill (Winter ↔ Autumn) */}
       <button
         type="button"
         onClick={() =>
           setSeason((prev) => (prev === "winter" ? "spring" : "winter"))
         }
-        className="absolute top-2.5 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/55 hover:bg-black/75 border border-white/20 text-[10px] font-mono font-bold text-zinc-100 tracking-wider uppercase transition-colors cursor-pointer"
+        className="absolute top-2.5 right-3 z-20 px-2.5 py-0.5 rounded-full bg-card/85 hover:bg-card border border-border/80 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase transition-colors cursor-pointer"
         title="Switch pixel-art season"
       >
         {season === "winter" ? "❄ WINTER" : "✦ AUTUMN"} • 25 FPS
       </button>
 
       {/* Foreground Content Slot */}
-      <div className="relative z-10 px-5 py-3.5 -mt-14">{children}</div>
+      <div className="relative z-10 px-4 sm:px-5 py-3 -mt-14">{children}</div>
     </div>
   );
 }
