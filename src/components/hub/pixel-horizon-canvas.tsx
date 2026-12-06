@@ -24,8 +24,12 @@ const H = 68;
  */
 export function PixelHorizonCanvas({
   children,
+  variant = "waterfall",
+  className = "",
 }: {
   children?: React.ReactNode;
+  variant?: "waterfall" | "sky";
+  className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -76,6 +80,85 @@ export function PixelHorizonCanvas({
     let lastFrame = 0;
 
     const drawFrame = (t: number) => {
+      if (variant === "sky") {
+        // Sky-only Header Variant: Dark = Starry Moonlit Sky, Light = Bright Sun & Drifting Pixel Clouds
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        if (isDark) {
+          skyGrad.addColorStop(0, "#05060a");
+          skyGrad.addColorStop(0.6, "#0c101d");
+          skyGrad.addColorStop(1, "#161b29");
+        } else {
+          skyGrad.addColorStop(0, "#93c5fd");
+          skyGrad.addColorStop(0.55, "#dbeafe");
+          skyGrad.addColorStop(1, "#f4f4f5");
+        }
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        if (isDark) {
+          // Twinkling stars
+          for (const s of stars) {
+            const b = 0.25 + 0.75 * Math.abs(Math.sin(t * 0.04 + s.phase));
+            ctx.fillStyle = `rgba(244, 244, 245, ${b.toFixed(2)})`;
+            ctx.fillRect(s.x, (s.y * 2.1) % (H - 8), 1, 1);
+          }
+
+          // Pixel Moon + Crescent Halo
+          const mx = 192;
+          const my = 20;
+          ctx.fillStyle = "rgba(250, 250, 250, 0.12)";
+          ctx.fillRect(mx - 8, my - 8, 17, 17);
+          ctx.fillStyle = "#fafafa";
+          ctx.fillRect(mx - 4, my - 4, 9, 9);
+          ctx.fillRect(mx - 5, my - 2, 11, 5);
+          ctx.fillRect(mx - 2, my - 5, 5, 11);
+          ctx.fillStyle = "#d4d4d8";
+          ctx.fillRect(mx + 1, my - 2, 2, 2);
+          ctx.fillRect(mx - 2, my + 1, 1, 2);
+        } else {
+          // Warm Pixel Sun + Rays
+          const sx = 192;
+          const sy = 20;
+          const pulse = Math.sin(t * 0.05) > 0 ? 1 : 0;
+          ctx.fillStyle = "rgba(251, 191, 36, 0.22)";
+          ctx.fillRect(sx - 9 - pulse, sy - 9 - pulse, 19 + pulse * 2, 19 + pulse * 2);
+          ctx.fillStyle = "#f59e0b";
+          ctx.fillRect(sx - 5, sy - 5, 11, 11);
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(sx - 4, sy - 4, 9, 9);
+          ctx.fillRect(sx - 6, sy - 2, 13, 5);
+          ctx.fillRect(sx - 2, sy - 6, 5, 13);
+        }
+
+        // Drifting Pixel Clouds
+        const clouds = [
+          { x: 26, y: 18, w: 26, speed: 0.09 },
+          { x: 96, y: 28, w: 34, speed: 0.06 },
+          { x: 148, y: 12, w: 22, speed: 0.11 },
+        ];
+        for (const c of clouds) {
+          const cx = ((c.x + t * c.speed) % (W + 40)) - 20;
+          ctx.fillStyle = isDark
+            ? "rgba(148, 163, 184, 0.16)"
+            : "rgba(255, 255, 255, 0.85)";
+          ctx.fillRect(cx | 0, c.y, c.w, 6);
+          ctx.fillRect((cx + 4) | 0, c.y - 3, c.w - 8, 4);
+          ctx.fillRect((cx + 8) | 0, c.y - 5, c.w - 16, 3);
+        }
+
+        // Subtle drifting snow / sparkles
+        ctx.fillStyle = isDark
+          ? "rgba(250, 250, 250, 0.55)"
+          : "rgba(255, 255, 255, 0.65)";
+        for (let i = 0; i < 18; i++) {
+          const f = flakes[i];
+          const fx = (f.x + t * f.vx + W) % W;
+          const fy = (f.y + t * (f.vy * 0.6)) % H;
+          ctx.fillRect(fx | 0, fy | 0, 1, 1);
+        }
+        return;
+      }
+
       // 1. Sky backdrop (harmonized with portfolio's obsidian/editorial-stone palette)
       const skyGrad = ctx.createLinearGradient(0, 0, 0, 48);
       if (isDark) {
@@ -264,7 +347,28 @@ export function PixelHorizonCanvas({
       observer.disconnect();
       window.cancelAnimationFrame(rafId);
     };
-  }, [isDark, season]);
+  }, [isDark, season, variant]);
+
+  if (variant === "sky") {
+    return (
+      <div
+        ref={containerRef}
+        className={`relative rounded-xl overflow-hidden border border-border/70 ${className}`}
+      >
+        <canvas
+          ref={canvasRef}
+          width={W}
+          height={H}
+          aria-hidden="true"
+          style={{ imageRendering: "pixelated" }}
+          className="w-full h-14 sm:h-16 object-cover block"
+        />
+        <div className="relative z-10 -mt-14 sm:-mt-16 h-14 sm:h-16 px-3.5 flex items-center justify-between">
+          {children}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

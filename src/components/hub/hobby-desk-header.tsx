@@ -11,6 +11,7 @@ import {
   subscribeMusicState,
   toggleMusicLoop,
 } from "@/lib/sound";
+import { PixelHorizonCanvas } from "./pixel-horizon-canvas";
 
 interface HobbyDeskHeaderProps {
   isId: boolean;
@@ -103,23 +104,23 @@ export function HobbyDeskHeader({
         backgroundSize: "18px 18px",
       }}
     >
-      {/* Top Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border/60 text-xs font-mono">
-        <div className="flex items-center gap-2 text-muted-foreground">
+      {/* Top Pixel Sky Window (Dark = Moonlit Stars, Light = Sunny Sky) */}
+      <PixelHorizonCanvas variant="sky" className="mb-1">
+        <div className="flex items-center gap-2 text-xs font-mono">
           <span
             className={`w-2 h-2 rounded-full ${
-              isPlaying ? "bg-amber-500 animate-pulse" : "bg-foreground/70"
+              isPlaying ? "bg-amber-400 animate-pulse" : "bg-emerald-400"
             }`}
           />
-          <span className="uppercase tracking-widest font-bold text-foreground/90">
+          <span className="uppercase tracking-widest font-bold text-foreground drop-shadow-2xs">
             OFF_DUTY // DESK_STAGE
           </span>
         </div>
 
-        <span className="px-2.5 py-1 rounded-lg bg-background/95 border border-border/75 text-foreground text-[11px] tabular-nums shadow-2xs">
+        <span className="px-2.5 py-1 rounded-lg bg-background/85 border border-border/75 text-foreground text-[11px] font-mono tabular-nums shadow-2xs truncate max-w-[200px] sm:max-w-none">
           {statusNote}
         </span>
-      </div>
+      </PixelHorizonCanvas>
 
       {/* 5 Handcrafted Shaded Vector Collectibles */}
       <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
