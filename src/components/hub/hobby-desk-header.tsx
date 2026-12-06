@@ -468,7 +468,7 @@ export function HobbyDeskHeader({
         {/* 5. SUPPORTING ASSET: Sculpted 2x2 Aluminum CNC Macro-Pad */}
         <div className="col-span-2 sm:col-span-2 lg:col-span-1 flex flex-col items-center justify-between min-h-[138px] p-3.5 rounded-2xl bg-background border border-border/85 shadow-[0_4px_0_0_var(--border),0_12px_24px_-8px_rgba(0,0,0,0.2)]">
           <div className="w-full flex-1 flex items-center justify-center">
-            <div className="p-2 rounded-2xl bg-gradient-to-b from-zinc-800 to-zinc-950 border border-zinc-700/90 shadow-[0_5px_0_0_#18181b,0_10px_18px_-4px_rgba(0,0,0,0.35)] grid grid-cols-2 gap-1.5">
+            <div className="w-[104px] p-2 rounded-2xl bg-gradient-to-b from-zinc-800 to-zinc-950 border border-zinc-700/90 shadow-[0_5px_0_0_#18181b,0_10px_18px_-4px_rgba(0,0,0,0.35)] grid grid-cols-2 gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -476,7 +476,7 @@ export function HobbyDeskHeader({
                   onOpenCommand();
                 }}
                 title={isId ? "Buka Command Palette (⌘K)" : "Open Command Palette (⌘K)"}
-                className="px-2.5 py-1.5 rounded-lg bg-gradient-to-b from-zinc-50 via-zinc-100 to-zinc-300 text-zinc-950 text-[10.5px] font-mono font-black shadow-[0_3px_0_0_#71717a,inset_0_1px_0_#ffffff] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#71717a] transition-all cursor-pointer"
+                className="h-7 w-full flex items-center justify-center rounded-lg bg-gradient-to-b from-zinc-50 via-zinc-100 to-zinc-300 text-zinc-950 text-[10px] font-mono font-black shadow-[0_3px_0_0_#71717a,inset_0_1px_0_#ffffff] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#71717a] transition-all cursor-pointer"
               >
                 ⌘K
               </button>
@@ -487,7 +487,7 @@ export function HobbyDeskHeader({
                   onJumpTelemetry();
                 }}
                 title={isId ? "Lompat ke Telemetri" : "Jump to Telemetry"}
-                className="px-2.5 py-1.5 rounded-lg bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-[10.5px] font-mono font-black shadow-[0_3px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all cursor-pointer"
+                className="h-7 w-full flex items-center justify-center rounded-lg bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-[10px] font-mono font-black shadow-[0_3px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all cursor-pointer"
               >
                 &gt;_
               </button>
@@ -495,13 +495,13 @@ export function HobbyDeskHeader({
                 type="button"
                 onClick={handleToggleMusic}
                 title={isPlaying ? "Pause 8-Bit Linkin Park" : "Play 8-Bit Linkin Park"}
-                className={`px-2 py-1.5 rounded-lg text-[9.5px] font-mono font-black transition-all cursor-pointer ${
+                className={`h-7 w-full flex items-center justify-center rounded-lg text-[9.5px] font-mono font-black transition-all cursor-pointer ${
                   isPlaying
                     ? "bg-gradient-to-b from-amber-300 to-amber-500 text-zinc-950 shadow-[0_3px_0_0_#b45309,inset_0_1px_0_rgba(255,255,255,0.5)]"
                     : "bg-gradient-to-b from-zinc-700 to-zinc-800 text-amber-300 shadow-[0_3px_0_0_#27272a,inset_0_1px_0_rgba(255,255,255,0.15)]"
                 } hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none`}
               >
-                8BIT
+                ♪ LP
               </button>
               <button
                 type="button"
@@ -510,19 +510,19 @@ export function HobbyDeskHeader({
                   onToggleSimpleMode?.();
                 }}
                 title={isId ? "Mode Awam ↔ Tech" : "Plain ↔ Tech Mode"}
-                className="px-2 py-1.5 rounded-lg bg-gradient-to-b from-zinc-700 to-zinc-900 text-zinc-100 text-[9.5px] font-mono font-black shadow-[0_3px_0_0_#18181b,inset_0_1px_0_rgba(255,255,255,0.18)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#18181b] transition-all cursor-pointer"
+                className="h-7 w-full flex items-center justify-center rounded-lg bg-gradient-to-b from-zinc-700 to-zinc-900 text-zinc-100 text-[9.5px] font-mono font-black shadow-[0_3px_0_0_#18181b,inset_0_1px_0_rgba(255,255,255,0.18)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#18181b] transition-all cursor-pointer"
               >
-                {isSimpleMode ? (isId ? "AWAM" : "PLAIN") : "TECH"}
+                {isSimpleMode ? "Aa" : "{}"}
               </button>
             </div>
           </div>
 
           <div className="w-full flex items-center justify-between gap-1.5 pt-2 border-t border-border/50">
-            <span className="text-[10.5px] font-mono font-bold text-foreground truncate">
+            <span className="text-[10.5px] font-mono font-bold text-foreground">
               MACROPAD
             </span>
             <span className="text-[9.5px] font-mono text-muted-foreground shrink-0">
-              2×2 cnc
+              2×2
             </span>
           </div>
         </div>

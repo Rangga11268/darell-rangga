@@ -828,10 +828,10 @@ export function ExecutiveHub() {
       {/* ===================================================================== */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="lg:hidden fixed bottom-5 inset-x-0 mx-auto w-fit z-40 px-3 py-1.5 rounded-full bg-card/90 border border-border/80 shadow-xl flex items-center gap-1"
+        className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100vw-20px)] w-max z-40 px-2 py-1.5 rounded-full bg-card/95 border border-border/80 shadow-xl flex items-center gap-0.5 overflow-x-auto no-scrollbar"
       >
         {[
-          { id: "overview", label: "Overview", icon: Sparkle },
+          { id: "overview", label: "Home", icon: Sparkle },
           { id: "projects", label: "Works", icon: SquaresFour },
           { id: "architecture", label: "Stack", icon: Code },
           { id: "experience", label: "Career", icon: ClockCounterClockwise },
@@ -843,7 +843,7 @@ export function ExecutiveHub() {
             <button
               key={item.id}
               onClick={() => jumpToSection(item.id)}
-              className={`relative px-3 py-1.5 rounded-full text-[11px] font-medium flex items-center gap-1.5 transition-all ${
+              className={`relative shrink-0 px-2 sm:px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-medium flex items-center gap-1 transition-all ${
                 isActive
                   ? "text-background font-bold"
                   : "text-muted-foreground hover:text-foreground"
@@ -856,7 +856,7 @@ export function ExecutiveHub() {
                   transition={{ type: "spring", stiffness: 450, damping: 35 }}
                 />
               )}
-              <Icon size={13} weight={isActive ? "bold" : "regular"} />
+              <Icon size={12} weight={isActive ? "bold" : "regular"} className="shrink-0" />
               <span>{item.label}</span>
             </button>
           );
@@ -864,7 +864,7 @@ export function ExecutiveHub() {
         {/* Mobile Surprise Project Quick Button */}
         <button
           onClick={handleSurpriseProject}
-          className="p-1.5 rounded-full text-foreground hover:bg-muted transition-colors cursor-pointer"
+          className="shrink-0 p-1.5 rounded-full text-foreground hover:bg-muted transition-colors cursor-pointer"
           title="Surprise Project"
         >
           <span className="text-xs">🎲</span>
