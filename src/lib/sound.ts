@@ -230,13 +230,31 @@ function playPixelNote(step: { lead?: number; dur?: number; bass?: number } | nu
 }
 
 let bgAudio: HTMLAudioElement | null = null;
+let isMusicPlaying = false;
+const musicListeners = new Set<(playing: boolean) => void>();
+
+const notifyMusicListeners = () => {
+  musicListeners.forEach((fn) => fn(isMusicPlaying));
+};
+
+export const getMusicPlaying = () => isMusicPlaying;
+
+export const subscribeMusicState = (listener: (playing: boolean) => void) => {
+  musicListeners.add(listener);
+  return () => {
+    musicListeners.delete(listener);
+  };
+};
 
 const TRACK_URL = encodeURI(
   "/In The End [8 Bit Tribute to Chester Bennington (RIP) & Linkin Park] - 8 Bit Universe.mp3",
 );
 
 export const startLoFiLoop = () => {
-  if (typeof window === "undefined" || isMuted) return;
+  if (typeof window === "undefined") return;
+  isMusicPlaying = true;
+  notifyMusicListeners();
+  if (isMuted) return;
   try {
     if (!bgAudio) {
       bgAudio = new Audio(TRACK_URL);
@@ -245,13 +263,15 @@ export const startLoFiLoop = () => {
       bgAudio.preload = "none";
     }
     bgAudio.play().catch(() => {
-      // Fallback to Web Audio chiptune if audio file fails to play
-      stopLoFiLoop();
+      if (lofiTimer !== null) window.clearInterval(lofiTimer);
       lofiStep = 0;
       playPixelNote(PIXEL_LP_STEPS[0]);
       lofiTimer = window.setInterval(() => {
-        if (isMuted) {
-          stopLoFiLoop();
+        if (isMuted || !isMusicPlaying) {
+          if (lofiTimer !== null) {
+            window.clearInterval(lofiTimer);
+            lofiTimer = null;
+          }
           return;
         }
         lofiStep = (lofiStep + 1) % PIXEL_LP_STEPS.length;
@@ -262,6 +282,8 @@ export const startLoFiLoop = () => {
 };
 
 export const stopLoFiLoop = () => {
+  isMusicPlaying = false;
+  notifyMusicListeners();
   if (typeof window === "undefined") return;
   if (bgAudio) {
     bgAudio.pause();
@@ -270,4 +292,13 @@ export const stopLoFiLoop = () => {
     window.clearInterval(lofiTimer);
     lofiTimer = null;
   }
+};
+
+export const toggleMusicLoop = () => {
+  if (isMusicPlaying) {
+    stopLoFiLoop();
+    return false;
+  }
+  startLoFiLoop();
+  return true;
 };
