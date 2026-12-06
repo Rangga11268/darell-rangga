@@ -26,7 +26,7 @@ function BrandSvg({
   return (
     <svg
       viewBox={viewBox}
-      className="w-4 h-4 shrink-0"
+      className="w-3.5 h-3.5 shrink-0"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -261,7 +261,7 @@ export function TechStackGrid({ isId }: { isId: boolean }) {
       {categories.map((group) => (
         <div
           key={group.num}
-          className="p-4 rounded-2xl border border-border/80 bg-card/55 space-y-3"
+          className="h-full p-4 rounded-2xl border border-border/80 bg-card/55 space-y-3"
         >
           {/* Category Header with 3D Number Cube */}
           <div className="flex items-center gap-2.5 text-xs font-mono">

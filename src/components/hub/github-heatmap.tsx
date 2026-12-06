@@ -205,9 +205,9 @@ export function GithubHeatmap({ isId }: GithubHeatmapProps) {
         </div>
       </div>
 
-      {/* Scrollable Heatmap Grid */}
+      {/* Scrollable Heatmap Grid (fits 100% on desktop, scrolls cleanly on mobile) */}
       <div className="overflow-x-auto pb-1">
-        <div className="min-w-[640px] space-y-1.5">
+        <div className="min-w-[520px] md:min-w-0 w-full space-y-1.5">
           {/* Month Labels */}
           <div className="relative h-4 text-[10px] font-mono text-muted-foreground">
             {monthLabels.map((m) => (
@@ -225,14 +225,14 @@ export function GithubHeatmap({ isId }: GithubHeatmapProps) {
 
           {/* 53-week x 7-day Circular Dot Matrix Grid */}
           <div
-            className="grid gap-[3px]"
+            className="grid gap-[2px]"
             style={{
               gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
             }}
             onMouseLeave={() => setHoveredDay(null)}
           >
             {weeks.map((week, wIdx) => (
-              <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+              <div key={wIdx} className="grid grid-rows-7 gap-[2px]">
                 {week.map((day, dIdx) =>
                   day ? (
                     <button
@@ -241,12 +241,10 @@ export function GithubHeatmap({ isId }: GithubHeatmapProps) {
                       onMouseEnter={() => setHoveredDay(day)}
                       onFocus={() => setHoveredDay(day)}
                       aria-label={`${day.count} contributions on ${day.date}`}
-                      className={`w-full aspect-square rounded-full border flex items-center justify-center text-[6px] leading-none font-mono font-bold transition-transform hover:scale-150 hover:z-10 focus:outline-none focus:ring-1 focus:ring-foreground/50 ${
+                      className={`w-full aspect-square rounded-full border transition-transform hover:scale-150 hover:z-10 focus:outline-none focus:ring-1 focus:ring-foreground/50 ${
                         LEVEL_COLORS[Math.min(4, Math.max(0, day.level))]
-                      } ${day.count > 0 ? "text-foreground/85 dark:text-black/80" : "text-transparent"}`}
-                    >
-                      {day.count > 0 && day.count <= 99 ? day.count : ""}
-                    </button>
+                      }`}
+                    />
                   ) : (
                     <span
                       key={`empty-${wIdx}-${dIdx}`}

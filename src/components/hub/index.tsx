@@ -430,6 +430,13 @@ export function ExecutiveHub() {
   useEffect(() => {
     const sections = ["overview", "projects", "architecture", "experience", "contact"];
     const handleScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 100
+      ) {
+        setActiveSection("contact");
+        return;
+      }
       const scrollPosition = window.scrollY + 220;
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
@@ -853,12 +860,12 @@ export function ExecutiveHub() {
               {isActive && (
                 <motion.div
                   layoutId="mobile-nav-pill"
-                  className="absolute inset-0 bg-foreground rounded-full -z-10"
+                  className="absolute inset-0 bg-foreground rounded-full z-0"
                   transition={{ type: "spring", stiffness: 450, damping: 35 }}
                 />
               )}
-              <Icon size={12} weight={isActive ? "bold" : "regular"} className="shrink-0" />
-              <span>{item.label}</span>
+              <Icon size={12} weight={isActive ? "bold" : "regular"} className="relative z-10 shrink-0" />
+              <span className="relative z-10">{item.label}</span>
             </button>
           );
         })}
@@ -1240,7 +1247,7 @@ export function ExecutiveHub() {
                   <div className="flex items-center gap-1.5 text-foreground">
                     <Trophy size={16} weight="fill" className="text-amber-500" />
                     <span className="text-xl sm:text-2xl font-mono font-bold block tabular-nums">
-                      Juara 1
+                      {isId ? "Juara 1" : "1st Place"}
                     </span>
                   </div>
                   <span className="text-xs text-muted-foreground block font-medium">
@@ -1467,7 +1474,7 @@ export function ExecutiveHub() {
                             {project.id === "titik-aman" && (
                               <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold flex items-center gap-1">
                                 <Trophy size={11} weight="fill" className="text-amber-500" />
-                                Juara 1
+                                {isId ? "Juara 1" : "1st Place"}
                               </span>
                             )}
 
@@ -1921,7 +1928,9 @@ export function ExecutiveHub() {
                 <div className="space-y-1 relative">
                   <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-muted-foreground border-2 border-background" />
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-mono font-bold text-foreground tabular-nums">2024 &ndash; Sekarang</span>
+                    <span className="text-xs font-mono font-bold text-foreground tabular-nums">
+                      {isId ? "2024 – Sekarang" : "2024 – Present"}
+                    </span>
                     <span className="text-xs sm:text-sm font-bold text-foreground">
                       Fullstack Software Engineer & Technical Consultant
                     </span>
@@ -1942,7 +1951,7 @@ export function ExecutiveHub() {
                       S1 Sistem Informasi, Universitas Bina Sarana Informatika
                     </span>
                     <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
-                      IPK 4.00 / 4.00
+                      {isId ? "IPK 4.00 / 4.00" : "GPA 4.00 / 4.00"}
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">

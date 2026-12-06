@@ -102,9 +102,9 @@ export function StudioRails({ isId }: StudioRailsProps) {
       {/* =================================================================== */}
       <div
         style={{
-          left: "max(18px, calc((100vw - 1140px) / 2 - 192px))",
+          left: "max(18px, calc((100vw - 1140px) / 2 - 196px))",
         }}
-        className="hidden min-[1380px]:flex fixed top-24 bottom-24 w-44 flex-col justify-between items-center z-20 pointer-events-none select-none"
+        className="hidden min-[1540px]:flex fixed top-24 bottom-24 w-44 flex-col justify-between items-center z-20 pointer-events-none select-none"
       >
         {/* Collectible 1: Masking-Taped Instant Polaroid ("Juara 1 Bootcamp") */}
         <button
@@ -213,9 +213,9 @@ export function StudioRails({ isId }: StudioRailsProps) {
       {/* =================================================================== */}
       <div
         style={{
-          right: "max(18px, calc((100vw - 1140px) / 2 - 192px))",
+          right: "max(18px, calc((100vw - 1140px) / 2 - 196px))",
         }}
-        className="hidden min-[1380px]:flex fixed top-24 bottom-24 w-44 flex-col justify-between items-center z-20 pointer-events-none select-none"
+        className="hidden min-[1540px]:flex fixed top-24 bottom-24 w-44 flex-col justify-between items-center z-20 pointer-events-none select-none"
       >
         {/* Collectible 3: Die-Cut Perforated Anfield Matchday Ticket Stub */}
         <button

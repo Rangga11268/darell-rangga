@@ -455,12 +455,12 @@ export function HobbyDeskHeader({
             </svg>
           </div>
 
-          <div className="w-full flex items-center justify-between gap-1.5 pt-2 border-t border-border/50">
-            <span className="text-[10.5px] font-mono font-bold text-foreground truncate">
+          <div className="w-full flex items-center justify-between gap-1 pt-2 border-t border-border/50">
+            <span className="text-[10.5px] font-mono font-bold text-foreground">
               ESPRESSO
             </span>
             <span className="text-[9.5px] font-mono text-muted-foreground shrink-0">
-              double
+              2×
             </span>
           </div>
         </button>
