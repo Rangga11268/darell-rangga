@@ -156,6 +156,13 @@ export function PixelHorizonCanvas({
           const fy = (f.y + t * (f.vy * 0.6)) % H;
           ctx.fillRect(fx | 0, fy | 0, 1, 1);
         }
+
+        // Distant horizon ridge silhouette along bottom edge
+        ctx.fillStyle = isDark ? "#090d16" : "#cbd5e1";
+        ctx.fillRect(0, H - 8, W, 8);
+        ctx.fillRect(14, H - 12, 42, 4);
+        ctx.fillRect(92, H - 11, 56, 3);
+        ctx.fillRect(174, H - 13, 48, 5);
         return;
       }
 
@@ -361,10 +368,10 @@ export function PixelHorizonCanvas({
           height={H}
           aria-hidden="true"
           style={{ imageRendering: "pixelated" }}
-          className="w-full h-14 sm:h-16 object-cover block"
+          className="w-full h-24 sm:h-28 object-cover block"
         />
         {children && (
-          <div className="relative z-10 -mt-14 sm:-mt-16 h-14 sm:h-16 px-3.5 flex items-center justify-between">
+          <div className="relative z-10 -mt-24 sm:-mt-28 h-24 sm:h-28 px-3.5 flex items-center justify-between">
             {children}
           </div>
         )}
