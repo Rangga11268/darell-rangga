@@ -56,6 +56,7 @@ import {
 } from "./tactile-3d-icon";
 import { HobbyDeskHeader } from "./hobby-desk-header";
 import { StudioRails } from "./studio-rails";
+import { TechStackGrid } from "./tech-stack-grid";
 
 type ProjectCategory = "all" | "web" | "systems" | "mobile" | "ai";
 type ViewMode = "list" | "bento";
@@ -1879,53 +1880,8 @@ export function ExecutiveHub() {
               {/* GITHUB ACTIVITY HEATMAP */}
               <GithubHeatmap isId={isId} />
 
-              {/* 4-Column Categorized Stack (soumyachakraborty.dev Standard) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-                {[
-                  {
-                    num: "01",
-                    title: isId ? "Bahasa" : "Languages",
-                    items: ["TypeScript", "Python 3.12", "Rust", "PHP 8", "Dart"],
-                  },
-                  {
-                    num: "02",
-                    title: "Frontend & Mobile",
-                    items: ["Next.js 15", "React 19", "Vue 3", "Tailwind v4", "Flutter"],
-                  },
-                  {
-                    num: "03",
-                    title: "Backend & AI/ML",
-                    items: ["Laravel 12", "FastAPI", "LightGBM", "PyTorch", "RAG / NLP"],
-                  },
-                  {
-                    num: "04",
-                    title: isId ? "Data & Infra" : "Tools & Infra",
-                    items: ["PostgreSQL", "MySQL", "Redis", "Docker", "Git & CI"],
-                  },
-                ].map((group) => (
-                  <div
-                    key={group.num}
-                    className="p-3.5 rounded-xl border border-border/70 bg-card/40 space-y-2"
-                  >
-                    <div className="flex items-center gap-2 text-[11px] font-mono">
-                      <span className="text-muted-foreground font-bold">{group.num}</span>
-                      <span className="text-foreground font-bold uppercase tracking-wider">
-                        {group.title}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1">
-                      {group.items.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded bg-muted/60 text-foreground font-mono text-[10.5px] border border-border/60"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {/* 4-Column Categorized Stack with 3D Tactile Badges */}
+              <TechStackGrid isId={isId} />
             </section>
 
             {/* ------------------------------------------------------------------- */}
