@@ -89,6 +89,8 @@ export function ExecutiveHub() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
   const [isSimpleMode, setIsSimpleMode] = useState(true);
+  const [experienceFilter, setExperienceFilter] = useState<"all" | "work" | "edu">("all");
+  const [expandedExperienceId, setExpandedExperienceId] = useState<string | null>("titik-aman-lead");
 
   // Floating Cursor Preview Motion Values (Signature Moment)
   const mouseX = useMotionValue(-500);
@@ -1883,126 +1885,215 @@ export function ExecutiveHub() {
             </section>
 
             {/* ------------------------------------------------------------------- */}
-            {/* 04. EXPERIENCE & MILESTONES (Editorial Split Ledger)                */}
+            {/* 04. EXPERIENCE & MILESTONES (Git-Style Engineering Release Track)   */}
             {/* ------------------------------------------------------------------- */}
-            <section id="experience" className="space-y-6 scroll-mt-16">
-              <div className="space-y-1">
-                <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
-                  04 / {isId ? "Rekam Jejak" : "Career Track"}
-                </span>
-                <h2 className="text-lg sm:text-xl font-bold text-foreground font-display">
-                  {isId ? "Pengalaman & Kepemimpinan" : "Experience & Milestones"}
-                </h2>
-              </div>
+            <section id="experience" className="space-y-5 scroll-mt-16">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
+                    04 / {isId ? "Rekam Jejak" : "Career Track"}
+                  </span>
+                  <h2 className="text-lg sm:text-xl font-bold text-foreground font-display">
+                    {isId ? "Pengalaman & Kepemimpinan" : "Experience & Milestones"}
+                  </h2>
+                </div>
 
-              <div className="divide-y divide-border/60 border-y border-border/60">
-                {/* 2026 Bootcamp */}
-                <div className="py-5 sm:grid sm:grid-cols-[132px_1fr] sm:gap-6 space-y-1.5 sm:space-y-0">
-                  <div className="text-xs font-mono font-semibold text-muted-foreground tabular-nums pt-0.5">
-                    2026
-                  </div>
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-bold text-foreground">
-                        Juara 1 IT Bootcamp 2026 & Lead Developer
-                      </h3>
-                      <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold">
-                        {isId ? "Juara 1" : "1st Place"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {isId
-                        ? "Memimpin 11 engineer membangun platform keamanan warga berbasis Laravel 12, Laravel Reverb (WebSockets), dan geolokasi berkecepatan sub-50ms."
-                        : "Led 11 engineers building a citizen safety broadcasting network powered by Laravel 12, Laravel Reverb (WebSockets), and sub-50ms geolocation SOS."}
-                    </p>
-                    <div className="flex items-center gap-2 flex-wrap pt-0.5">
+                {/* Release Track Filter */}
+                <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-border/70 bg-muted/30 w-fit font-mono text-[11px]">
+                  {[
+                    { id: "all" as const, label: isId ? "Semua" : "All" },
+                    { id: "work" as const, label: isId ? "Karya" : "Work" },
+                    { id: "edu" as const, label: isId ? "Pendidikan" : "Edu" },
+                  ].map((tab) => {
+                    const active = experienceFilter === tab.id;
+                    return (
                       <button
+                        key={tab.id}
                         type="button"
                         onClick={() => {
-                          const target = projects.find((p) => p.id === "titik-aman");
-                          if (target) {
-                            playMicroTick();
-                            setSelectedModalProject(target);
-                          }
+                          playMicroTick();
+                          setExperienceFilter(tab.id);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-[11px] font-mono font-medium transition-colors cursor-pointer"
+                        className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                          active
+                            ? "bg-foreground text-background font-semibold"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
                       >
-                        <span>TitikAman Platform</span>
-                        <ArrowUpRight size={11} className="text-muted-foreground" />
+                        {tab.label}
                       </button>
-                      <span className="text-[11px] font-mono text-muted-foreground">
-                        11 Engineers · &lt;50ms SOS
-                      </span>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
+              </div>
 
-                {/* 2024 to Present */}
-                <div className="py-5 sm:grid sm:grid-cols-[132px_1fr] sm:gap-6 space-y-1.5 sm:space-y-0">
-                  <div className="text-xs font-mono font-semibold text-muted-foreground tabular-nums pt-0.5">
-                    {isId ? "2024 – Sekarang" : "2024 – Present"}
-                  </div>
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-bold text-foreground">
-                        Fullstack Software Engineer & Technical Consultant
-                      </h3>
-                      <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
-                        12+ Systems
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {isId
-                        ? "Mengembangkan lebih dari 12 sistem produksi untuk klien korporat dan logistik transportasi, mengimplementasikan antrian transaksi atomik dan payment gateway."
-                        : "Delivered 12+ production web platforms for corporate and transport logistics clients, implementing atomic transaction queues and payment gateways."}
-                    </p>
-                    <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                      {[
-                        { id: "tujago", label: "TUJAGO" },
-                        { id: "makarya", label: "Makarya" },
-                        { id: "srb-motor-v3", label: "SRB Motor" },
-                      ].map((item) => (
+              <div className="relative pl-5 border-l border-border/80 space-y-4">
+                {[
+                  {
+                    id: "titik-aman-lead",
+                    type: "work" as const,
+                    tag: "v2026.1 · lead",
+                    period: "2026",
+                    title: "Juara 1 IT Bootcamp 2026 & Lead Developer",
+                    badge: isId ? "Juara 1" : "1st Place",
+                    summary: isId
+                      ? "Memimpin 11 engineer membangun platform keamanan warga berbasis Laravel 12, Laravel Reverb (WebSockets), dan geolokasi berkecepatan sub-50ms."
+                      : "Led 11 engineers building a citizen safety broadcasting network powered by Laravel 12, Laravel Reverb (WebSockets), and sub-50ms geolocation SOS.",
+                    highlights: isId
+                      ? [
+                          "Merancang arsitektur broadcast SOS real-time dengan Laravel Reverb & antrian event terisolasi.",
+                          "Mengkoordinasikan 11 engineer lintas backend, frontend, dan QA hingga lolos uji black-box tanpa celah.",
+                        ]
+                      : [
+                          "Architected real-time SOS broadcasting with Laravel Reverb WebSockets and sub-50ms geolocation dispatch.",
+                          "Coordinated 11 cross-functional engineers through full black-box QA to win 1st Place.",
+                        ],
+                    links: [{ id: "titik-aman", label: "TitikAman Platform" }],
+                  },
+                  {
+                    id: "fullstack-consultant",
+                    type: "work" as const,
+                    tag: "v2024.x · prod",
+                    period: isId ? "2024 – Sekarang" : "2024 – Present",
+                    title: "Fullstack Software Engineer & Technical Consultant",
+                    badge: "12+ Systems",
+                    summary: isId
+                      ? "Mengembangkan lebih dari 12 sistem produksi untuk klien korporat dan logistik transportasi, mengimplementasikan antrian transaksi atomik dan payment gateway."
+                      : "Delivered 12+ production web platforms for corporate and transport logistics clients, implementing atomic transaction queues and payment gateways.",
+                    highlights: isId
+                      ? [
+                          "Membangun sistem pemesanan kursi & armada anti-double-booking dengan locking transaksi atomik.",
+                          "Mengintegrasikan escrow & payment gateway otomatis (Midtrans) untuk platform transportasi & marketplace.",
+                        ]
+                      : [
+                          "Built zero-double-booking seat & fleet reservation flows backed by atomic transaction locks.",
+                          "Integrated automated escrow and Midtrans payment pipelines across transport & marketplace clients.",
+                        ],
+                    links: [
+                      { id: "tujago", label: "TUJAGO" },
+                      { id: "makarya", label: "Makarya" },
+                      { id: "srb-motor-v3", label: "SRB Motor" },
+                    ],
+                  },
+                  {
+                    id: "ubsi-degree",
+                    type: "edu" as const,
+                    tag: "edu · 2024–2028",
+                    period: "2024 – 2028",
+                    title: "S1 Sistem Informasi, Universitas Bina Sarana Informatika",
+                    badge: isId ? "IPK 4.00 / 4.00" : "GPA 4.00 / 4.00",
+                    summary: isId
+                      ? "Fokus mendalam pada Rekayasa Perangkat Lunak, Perancangan Basis Data Terdistribusi, dan Manajemen Sistem Informasi."
+                      : "Specializing in Software Engineering, Distributed Database Architecture, and Enterprise Information Systems.",
+                    highlights: isId
+                      ? [
+                          "Fokus riset pada arsitektur basis data terdistribusi, sistem transaksi real-time, dan rekayasa sistem enterprise.",
+                        ]
+                      : [
+                          "Focused coursework in distributed database architecture, software engineering, and enterprise systems.",
+                        ],
+                    links: [] as { id: string; label: string }[],
+                  },
+                ]
+                  .filter((item) => experienceFilter === "all" || item.type === experienceFilter)
+                  .map((item) => {
+                    const isExpanded = expandedExperienceId === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        className="relative rounded-xl border border-border/70 bg-card/40 hover:border-border transition-colors"
+                      >
+                        {/* Branch Commit Node */}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-[25px] top-5 w-2.5 h-2.5 rounded-full border-2 border-background ${
+                            isExpanded ? "bg-foreground" : "bg-muted-foreground/70"
+                          }`}
+                        />
+
                         <button
-                          key={item.id}
                           type="button"
                           onClick={() => {
-                            const target = projects.find((p) => p.id === item.id);
-                            if (target) {
-                              playMicroTick();
-                              setSelectedModalProject(target);
-                            }
+                            playMicroTick();
+                            setExpandedExperienceId(isExpanded ? null : item.id);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-[11px] font-mono font-medium transition-colors cursor-pointer"
+                          aria-expanded={isExpanded}
+                          className="w-full text-left p-4 flex items-start justify-between gap-3 cursor-pointer"
                         >
-                          <span>{item.label}</span>
-                          <ArrowUpRight size={11} className="text-muted-foreground" />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                          <div className="space-y-1.5 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="px-2 py-0.5 rounded bg-muted text-muted-foreground text-[10px] font-mono font-medium tabular-nums">
+                                {item.tag}
+                              </span>
+                              <span className="text-[11px] font-mono text-muted-foreground tabular-nums">
+                                {item.period}
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
+                                {item.badge}
+                              </span>
+                            </div>
+                            <h3 className="text-sm font-bold text-foreground leading-snug">
+                              {item.title}
+                            </h3>
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                              {item.summary}
+                            </p>
+                          </div>
 
-                {/* UBSI */}
-                <div className="py-5 sm:grid sm:grid-cols-[132px_1fr] sm:gap-6 space-y-1.5 sm:space-y-0">
-                  <div className="text-xs font-mono font-semibold text-muted-foreground tabular-nums pt-0.5">
-                    2024 &ndash; 2028
-                  </div>
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-bold text-foreground">
-                        S1 Sistem Informasi, Universitas Bina Sarana Informatika
-                      </h3>
-                      <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
-                        {isId ? "IPK 4.00 / 4.00" : "GPA 4.00 / 4.00"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {isId
-                        ? "Fokus mendalam pada Rekayasa Perangkat Lunak, Perancangan Basis Data Terdistribusi, dan Manajemen Sistem Informasi."
-                        : "Specializing in Software Engineering, Distributed Database Architecture, and Enterprise Information Systems."}
-                    </p>
-                  </div>
-                </div>
+                          <span className="shrink-0 mt-1 text-muted-foreground">
+                            {isExpanded ? <CaretUp size={14} /> : <CaretDown size={14} />}
+                          </span>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.18 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="px-4 pb-4 pt-2 border-t border-border/50 space-y-3">
+                                <ul className="space-y-1.5 text-xs text-muted-foreground">
+                                  {item.highlights.map((note, idx) => (
+                                    <li key={idx} className="flex items-start gap-2">
+                                      <span className="font-mono text-[10px] text-foreground/60 mt-0.5">
+                                        +
+                                      </span>
+                                      <span>{note}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+
+                                {item.links.length > 0 && (
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    {item.links.map((link) => (
+                                      <button
+                                        key={link.id}
+                                        type="button"
+                                        onClick={() => {
+                                          const target = projects.find((p) => p.id === link.id);
+                                          if (target) {
+                                            playMicroTick();
+                                            setSelectedModalProject(target);
+                                          }
+                                        }}
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-[11px] font-mono font-medium transition-colors cursor-pointer"
+                                      >
+                                        <span>{link.label}</span>
+                                        <ArrowUpRight size={11} className="text-muted-foreground" />
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
               </div>
             </section>
 
