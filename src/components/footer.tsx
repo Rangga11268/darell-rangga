@@ -31,107 +31,153 @@ export function Footer() {
     <footer className="relative z-10 mt-12 border-t border-border/70 bg-card/40">
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 pt-12 pb-24 lg:border-x lg:border-border/60 space-y-10">
         {/* 1. Floating Sign-Off Card ("Away from the keyboard.") */}
-        <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3 max-w-lg">
-            <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-widest">
-              <span>{isId ? "Siap Kolaborasi" : "Open for Projects"}</span>
+        <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+            <div className="space-y-3 max-w-md">
+              <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-widest">
+                <span>{isId ? "Siap Kolaborasi" : "Open for Projects"}</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-display">
+                {isId ? "Di luar jam ngoding." : "Away from the keyboard."}
+              </h2>
+
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {isId
+                  ? "Biasanya lagi dengerin Linkin Park 8-bit, nonton Liverpool FC, main sama kucing, atau ngeracik kopi sambil baca arsitektur sistem baru."
+                  : "Usually spinning 8-bit Linkin Park, cheering on Liverpool FC, petting cats, or sketching resilient systems over double espresso."}
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                {/* Tactile Glossy 3D Cobalt Pill CTA */}
+                <a
+                  href="mailto:darellrangga@gmail.com"
+                  onClick={() => playMicroTick()}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-xs font-mono font-bold shadow-[0_4px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all"
+                >
+                  <span>{isId ? "Sapa Saya" : "Say hi"}</span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("contact")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-mono font-semibold transition-colors cursor-pointer"
+                >
+                  <span>{isId ? "Kirim Pesan" : "Direct Inquiry"}</span>
+                </button>
+              </div>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-display">
-              {isId ? "Di luar jam ngoding." : "Away from the keyboard."}
-            </h2>
+            {/* 3-Column Extended Footer Index */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10 text-xs font-mono shrink-0">
+              <div className="space-y-2.5">
+                <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
+                  {isId ? "Navigasi" : "Navigate"}
+                </span>
+                <ul className="space-y-1.5 text-muted-foreground">
+                  {[
+                    { id: "overview", label: isId ? "01 Ringkasan" : "01 Overview" },
+                    { id: "projects", label: isId ? "02 Karya" : "02 Works" },
+                    { id: "architecture", label: isId ? "03 Arsitektur" : "03 Stack" },
+                    { id: "experience", label: isId ? "04 Rekam Jejak" : "04 Career" },
+                    { id: "contact", label: isId ? "05 Kontak" : "05 Contact" },
+                  ].map((item) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection(item.id)}
+                        className="hover:text-foreground transition-colors cursor-pointer"
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              {isId
-                ? "Biasanya lagi dengerin Linkin Park 8-bit, nonton Liverpool FC, main sama kucing, atau ngeracik kopi sambil baca arsitektur sistem baru."
-                : "Usually spinning 8-bit Linkin Park, cheering on Liverpool FC, petting cats, or sketching resilient systems over double espresso."}
-            </p>
+              <div className="space-y-2.5">
+                <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
+                  {isId ? "Terhubung" : "Connect"}
+                </span>
+                <ul className="space-y-1.5 text-muted-foreground">
+                  <li>
+                    <a href="https://github.com/Rangga11268" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.linkedin.com/in/darellrangga/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#0a66c2] transition-colors">
+                      <LinkedinIcon className="w-3.5 h-3.5" />
+                      <span>LinkedIn</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://x.com/ranggsdarell" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                      <XTwitterIcon className="w-3.5 h-3.5" />
+                      <span>X / Twitter</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/darellrangga17/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#E4405F] transition-colors">
+                      <InstagramIcon className="w-3.5 h-3.5" />
+                      <span>Instagram</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://wa.me/628978638973" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors">
+                      <WhatsappIcon className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              {/* Tactile Glossy 3D Cobalt Pill CTA */}
-              <a
-                href="mailto:darellrangga@gmail.com"
-                onClick={() => playMicroTick()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-xs font-mono font-bold shadow-[0_4px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all"
-              >
-                <span>{isId ? "Sapa Saya" : "Say hi"}</span>
-                <ArrowUpRight size={14} weight="bold" />
-              </a>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection("contact")}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-mono font-semibold transition-colors cursor-pointer"
-              >
-                <span>{isId ? "Kirim Pesan" : "Direct Inquiry"}</span>
-              </button>
+              <div className="col-span-2 sm:col-span-1 space-y-2.5">
+                <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
+                  {isId ? "Ringkasan" : "Snapshot"}
+                </span>
+                <ul className="space-y-1.5 text-muted-foreground">
+                  <li className="text-foreground font-semibold">Fullstack &amp; AI Systems</li>
+                  <li>12+ Production Apps</li>
+                  <li>{isId ? "Juara 1 IT Bootcamp '26" : "1st Place IT Bootcamp '26"}</li>
+                  <li>{isId ? "IPK 4.00 · Sistem Informasi" : "GPA 4.00 · Info Systems"}</li>
+                  <li>Bekasi, ID (UTC+7)</li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          {/* 2-Column Compact Footer Index */}
-          <div className="grid grid-cols-2 gap-8 sm:gap-12 text-xs font-mono shrink-0">
-            <div className="space-y-2.5">
-              <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                {isId ? "Navigasi" : "Navigate"}
-              </span>
-              <ul className="space-y-1.5 text-muted-foreground">
-                {[
-                  { id: "overview", label: isId ? "01 Ringkasan" : "01 Overview" },
-                  { id: "projects", label: isId ? "02 Karya" : "02 Works" },
-                  { id: "architecture", label: isId ? "03 Arsitektur" : "03 Stack" },
-                  { id: "experience", label: isId ? "04 Rekam Jejak" : "04 Career" },
-                  { id: "contact", label: isId ? "05 Kontak" : "05 Contact" },
-                ].map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection(item.id)}
-                      className="hover:text-foreground transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-2.5">
-              <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                {isId ? "Terhubung" : "Connect"}
-              </span>
-              <ul className="space-y-1.5 text-muted-foreground">
-                <li>
-                  <a href="https://github.com/Rangga11268" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.linkedin.com/in/darellrangga/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#0a66c2] transition-colors">
-                    <LinkedinIcon className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://x.com/ranggsdarell" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <XTwitterIcon className="w-3.5 h-3.5" />
-                    <span>X / Twitter</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.instagram.com/darellrangga17/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#E4405F] transition-colors">
-                    <InstagramIcon className="w-3.5 h-3.5" />
-                    <span>Instagram</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://wa.me/628978638973" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors">
-                    <WhatsappIcon className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+          {/* Closing Signature Highlights Strip */}
+          <div className="pt-5 border-t border-border/60 grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono">
+            {[
+              {
+                label: isId ? "Fokus Utama" : "Core Craft",
+                value: "Next.js · Laravel · FastAPI",
+              },
+              {
+                label: isId ? "Skala Produksi" : "Shipped",
+                value: "12+ Client Systems",
+              },
+              {
+                label: isId ? "Kepemimpinan" : "Leadership",
+                value: isId ? "Lead 11 Engineers" : "Led 11 Engineers",
+              },
+              {
+                label: isId ? "Ketersediaan" : "Availability",
+                value: isId ? "Full-time / Konsultasi" : "Full-time / Advisory",
+              },
+            ].map((stat) => (
+              <div key={stat.label} className="space-y-0.5">
+                <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {stat.label}
+                </span>
+                <span className="block text-xs font-semibold text-foreground">
+                  {stat.value}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 

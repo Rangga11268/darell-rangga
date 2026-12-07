@@ -15,12 +15,13 @@ interface Particle {
 }
 
 const W = 240;
-const H = 68;
+const SKY_H = 68;
+const WATERFALL_H = 92;
 
 /**
- * Lightweight procedural pixel-art waterfall horizon rendered on a 240x68
- * pixelated HTML5 canvas. Pauses automatically via IntersectionObserver
- * when offscreen (0% idle CPU) and supports Winter / Spring + Day / Night.
+ * Lightweight procedural pixel-art waterfall horizon rendered on a pixelated
+ * HTML5 canvas. Pauses automatically via IntersectionObserver when offscreen
+ * (0% idle CPU) and supports Winter / Autumn + Day / Night.
  */
 export function PixelHorizonCanvas({
   children,
@@ -36,6 +37,7 @@ export function PixelHorizonCanvas({
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme !== "light";
   const [season, setSeason] = useState<Season>("winter");
+  const H = variant === "waterfall" ? WATERFALL_H : SKY_H;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -59,11 +61,11 @@ export function PixelHorizonCanvas({
       phase: i * 0.7,
     }));
 
-    const spray: Particle[] = Array.from({ length: 28 }, (_, i) => ({
-      x: 102 + ((i * 13) % 36),
-      y: 48 + (i % 8),
+    const spray: Particle[] = Array.from({ length: 34 }, (_, i) => ({
+      x: 96 + ((i * 11) % 48),
+      y: 66 + (i % 8),
       vx: ((i % 7) - 3) * 0.14,
-      vy: -(0.12 + (i % 3) * 0.07),
+      vy: -(0.14 + (i % 3) * 0.08),
       size: i % 3 === 0 ? 2 : 1,
       phase: i * 1.1,
     }));
@@ -167,158 +169,216 @@ export function PixelHorizonCanvas({
       }
 
       // 1. Sky backdrop (blended seamlessly with BackgroundController)
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, 48);
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 62);
       if (isDark) {
-        skyGrad.addColorStop(0, "#07080c");
-        skyGrad.addColorStop(0.55, "#0d1018");
-        skyGrad.addColorStop(1, "#161a24");
+        skyGrad.addColorStop(0, "#06080f");
+        skyGrad.addColorStop(0.55, "#0b1120");
+        skyGrad.addColorStop(1, "#162033");
       } else {
-        skyGrad.addColorStop(0, "#f3f4f6");
-        skyGrad.addColorStop(0.55, "#e4e4e7");
-        skyGrad.addColorStop(1, "#d4d4d8");
+        skyGrad.addColorStop(0, "#e0f2fe");
+        skyGrad.addColorStop(0.55, "#dbeafe");
+        skyGrad.addColorStop(1, "#bfdbfe");
       }
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Twinkling pixel stars (dark mode) / faint dust motes (light mode)
+      // 2. Twinkling pixel stars (dark mode) / faint sunbeams (light mode)
       for (const s of stars) {
-        const b = 0.25 + 0.65 * Math.abs(Math.sin(t * 0.04 + s.phase));
+        const b = 0.25 + 0.7 * Math.abs(Math.sin(t * 0.04 + s.phase));
         ctx.fillStyle = isDark
-          ? `rgba(228, 228, 231, ${b.toFixed(2)})`
-          : `rgba(82, 82, 91, ${(b * 0.35).toFixed(2)})`;
+          ? `rgba(224, 242, 254, ${b.toFixed(2)})`
+          : `rgba(255, 255, 255, ${(b * 0.45).toFixed(2)})`;
         ctx.fillRect(s.x, s.y, 1, 1);
       }
 
-      // 3. Glowing Pixel Moon (Dark) / Soft Sun Disc (Light)
-      const mx = 178;
-      const my = 14;
-      ctx.fillStyle = isDark ? "rgba(250, 250, 250, 0.1)" : "rgba(24, 24, 27, 0.08)";
-      ctx.fillRect(mx - 6, my - 6, 13, 13);
-      ctx.fillStyle = isDark ? "#fafafa" : "#ffffff";
-      ctx.fillRect(mx - 3, my - 3, 7, 7);
-      ctx.fillRect(mx - 4, my - 2, 9, 5);
-      ctx.fillRect(mx - 2, my - 4, 5, 9);
+      // 3. Glowing Pixel Moon (Dark) / Warm Pixel Sun (Light)
+      const mx = 186;
+      const my = 16;
+      ctx.fillStyle = isDark ? "rgba(186, 230, 253, 0.14)" : "rgba(251, 191, 36, 0.25)";
+      ctx.fillRect(mx - 7, my - 7, 15, 15);
+      ctx.fillStyle = isDark ? "#f8fafc" : "#fde047";
+      ctx.fillRect(mx - 4, my - 4, 9, 9);
+      ctx.fillRect(mx - 5, my - 2, 11, 5);
+      ctx.fillRect(mx - 2, my - 5, 5, 11);
+
+      // 3b. Distant layered mountain ridge
+      ctx.fillStyle = isDark ? "#0f172a" : "#93c5fd";
+      ctx.fillRect(0, 30, W, 18);
+      ctx.fillRect(16, 24, 34, 6);
+      ctx.fillRect(62, 22, 42, 8);
+      ctx.fillRect(138, 21, 46, 9);
+      ctx.fillRect(194, 25, 36, 5);
 
       // 4. Distant pine silhouettes along cliff tops
-      ctx.fillStyle = isDark ? "#09090b" : "#3f3f46";
-      const pineXs = [6, 15, 24, 34, 52, 166, 178, 194, 212, 226];
+      ctx.fillStyle = isDark ? "#09111e" : "#1e3a5f";
+      const pineXs = [6, 15, 24, 34, 52, 74, 162, 176, 194, 212, 226];
       for (const px of pineXs) {
-        const py = px < 100 ? 18 : 16;
-        ctx.fillRect(px, py - 6, 2, 7);
-        ctx.fillRect(px - 2, py - 4, 6, 2);
-        ctx.fillRect(px - 3, py - 2, 8, 3);
+        const py = px < 100 ? 32 : 30;
+        ctx.fillRect(px, py - 8, 2, 9);
+        ctx.fillRect(px - 2, py - 6, 6, 2);
+        ctx.fillRect(px - 3, py - 3, 8, 3);
       }
 
-      // 5. Left & Right Rocky Cliffs (Zinc / Charcoal Editorial Palette)
-      ctx.fillStyle = isDark ? "#18181b" : "#3f3f46";
-      ctx.fillRect(0, 18, 98, 36);
-      ctx.fillRect(142, 16, 98, 38);
+      // 5. Left & Right Rocky Cliffs (Deep Slate-Indigo Palette)
+      ctx.fillStyle = isDark ? "#131b2b" : "#334155";
+      ctx.fillRect(0, 32, 94, 42);
+      ctx.fillRect(146, 30, 94, 44);
 
       // Cliff rock ledges & highlights
-      ctx.fillStyle = isDark ? "#27272a" : "#52525b";
-      ctx.fillRect(8, 22, 78, 4);
-      ctx.fillRect(14, 32, 66, 3);
-      ctx.fillRect(150, 21, 80, 4);
-      ctx.fillRect(160, 34, 68, 3);
+      ctx.fillStyle = isDark ? "#1e293b" : "#475569";
+      ctx.fillRect(8, 38, 76, 5);
+      ctx.fillRect(14, 52, 66, 4);
+      ctx.fillRect(154, 36, 78, 5);
+      ctx.fillRect(162, 52, 68, 4);
 
-      // Snow (Winter) or Muted Emerald Moss (Spring) cap on cliff edges
+      // Snow (Winter) or Emerald Moss (Autumn/Spring) cap on cliff edges
       ctx.fillStyle =
         season === "spring"
           ? isDark
             ? "#059669"
             : "#10b981"
           : isDark
-            ? "#a1a1aa"
-            : "#fafafa";
-      ctx.fillRect(0, 17, 98, 2);
-      ctx.fillRect(142, 15, 98, 2);
+            ? "#cbd5e1"
+            : "#f8fafc";
+      ctx.fillRect(0, 31, 94, 2);
+      ctx.fillRect(146, 29, 94, 2);
 
-      // 6. Cascading Silver-Slate Pixel Waterfall (Center x: 98..142)
-      const wfGrad = ctx.createLinearGradient(0, 16, 0, 56);
-      if (isDark) {
-        wfGrad.addColorStop(0, "#3f3f46");
-        wfGrad.addColorStop(0.5, "#71717a");
-        wfGrad.addColorStop(1, "#d4d4d8");
+      // 6. Colored Cascading Pixel Waterfall (Center x: 94..146, y: 30..74)
+      const wfGrad = ctx.createLinearGradient(0, 30, 0, 74);
+      if (season === "spring") {
+        // Turquoise / Emerald Alpine Waterfall
+        wfGrad.addColorStop(0, isDark ? "#0f766e" : "#0d9488");
+        wfGrad.addColorStop(0.5, isDark ? "#14b8a6" : "#2dd4bf");
+        wfGrad.addColorStop(0.85, "#5eead4");
+        wfGrad.addColorStop(1, "#ccfbf1");
       } else {
-        wfGrad.addColorStop(0, "#71717a");
-        wfGrad.addColorStop(0.5, "#a1a1aa");
-        wfGrad.addColorStop(1, "#fafafa");
+        // Cobalt / Cyan / Ice-Blue Waterfall
+        wfGrad.addColorStop(0, isDark ? "#1d4ed8" : "#0284c7");
+        wfGrad.addColorStop(0.45, isDark ? "#0284c7" : "#0ea5e9");
+        wfGrad.addColorStop(0.85, "#38bdf8");
+        wfGrad.addColorStop(1, "#e0f2fe");
       }
       ctx.fillStyle = wfGrad;
-      ctx.fillRect(98, 16, 44, 40);
+      ctx.fillRect(94, 30, 52, 44);
 
-      // Animated falling water streaks
-      for (let i = 0; i < 16; i++) {
-        const sx = 100 + ((i * 7) % 40);
-        const sy = 16 + ((Math.floor(t * 1.4) + i * 9) % 36);
-        const sh = 4 + (i % 4);
-        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.6)" : "rgba(228,228,231,0.4)";
-        ctx.fillRect(sx, sy, 1, Math.min(sh, 56 - sy));
+      // Secondary narrow side cascade on right cliff
+      ctx.fillStyle = season === "spring" ? "#2dd4bf" : "#38bdf8";
+      ctx.fillRect(150, 31, 5, 41);
+
+      // Animated falling water streaks & foam
+      for (let i = 0; i < 20; i++) {
+        const sx = 96 + ((i * 7) % 48);
+        const sy = 30 + ((Math.floor(t * 1.4) + i * 9) % 40);
+        const sh = 5 + (i % 5);
+        ctx.fillStyle =
+          i % 3 === 0
+            ? "rgba(255,255,255,0.85)"
+            : season === "spring"
+              ? "rgba(153,246,228,0.55)"
+              : "rgba(186,230,253,0.6)";
+        ctx.fillRect(sx, sy, 1, Math.min(sh, 74 - sy));
       }
 
-      // 7. River & Ground Bank
-      ctx.fillStyle = isDark ? "#09090b" : "#27272a";
-      ctx.fillRect(0, 52, W, 16);
+      // 7. Colored River Pool & Ground Bank
+      ctx.fillStyle = isDark ? "#090d16" : "#1e293b";
+      ctx.fillRect(0, 70, W, 22);
 
-      // Shimmering slate-silver river stream
-      ctx.fillStyle = isDark ? "#18181b" : "#3f3f46";
-      ctx.fillRect(72, 54, 96, 14);
-      ctx.fillStyle = isDark ? "#27272a" : "#52525b";
-      ctx.fillRect(84, 56, 72, 10);
-      for (let i = 0; i < 10; i++) {
-        const rx = 86 + ((i * 11 + Math.floor(t * 0.4)) % 64);
-        const ry = 56 + (i % 4) * 3;
-        ctx.fillStyle = "rgba(244, 244, 245, 0.45)";
-        ctx.fillRect(rx, ry, 5, 1);
+      // Shimmering colored river stream
+      ctx.fillStyle =
+        season === "spring"
+          ? isDark
+            ? "#134e4a"
+            : "#0f766e"
+          : isDark
+            ? "#0c4a6e"
+            : "#0369a1";
+      ctx.fillRect(58, 72, 124, 20);
+      ctx.fillStyle =
+        season === "spring"
+          ? isDark
+            ? "#0d9488"
+            : "#14b8a6"
+          : isDark
+            ? "#0284c7"
+            : "#0ea5e9";
+      ctx.fillRect(74, 74, 92, 14);
+
+      for (let i = 0; i < 14; i++) {
+        const rx = 74 + ((i * 11 + Math.floor(t * 0.45)) % 88);
+        const ry = 74 + (i % 5) * 3;
+        ctx.fillStyle =
+          season === "spring"
+            ? "rgba(204, 251, 241, 0.65)"
+            : "rgba(224, 242, 254, 0.7)";
+        ctx.fillRect(rx, ry, 6, 1);
       }
 
-      // 8. Left Bank Pixel Tree + Wooden Bench
+      // 8. Left Bank Pixel Tree + Wooden Bench + Warm Lantern
       ctx.fillStyle = isDark ? "#27272a" : "#18181b";
-      ctx.fillRect(36, 36, 3, 18);
-      ctx.fillRect(34, 40, 2, 2);
-      ctx.fillRect(39, 39, 2, 2);
+      ctx.fillRect(34, 52, 3, 20);
+      ctx.fillRect(32, 56, 2, 2);
+      ctx.fillRect(37, 55, 2, 2);
 
-      // Canopy (Silver Frost in Winter, Muted Amber/Crimson in Spring)
+      // Canopy (Silver-Blue Frost in Winter, Amber/Gold in Autumn)
       ctx.fillStyle =
         season === "spring"
           ? isDark
             ? "#b45309"
             : "#d97706"
           : isDark
-            ? "#71717a"
-            : "#a1a1aa";
-      ctx.fillRect(28, 25, 19, 12);
-      ctx.fillRect(31, 22, 13, 16);
+            ? "#64748b"
+            : "#94a3b8";
+      ctx.fillRect(26, 40, 19, 13);
+      ctx.fillRect(29, 37, 13, 17);
       ctx.fillStyle =
         season === "spring"
           ? isDark
             ? "#f59e0b"
             : "#fbbf24"
           : isDark
-            ? "#e4e4e7"
-            : "#fafafa";
-      ctx.fillRect(30, 24, 12, 7);
-      ctx.fillRect(34, 22, 7, 4);
+            ? "#e2e8f0"
+            : "#f8fafc";
+      ctx.fillRect(28, 39, 12, 7);
+      ctx.fillRect(32, 37, 7, 4);
 
-      // Tiny bench next to tree
-      ctx.fillStyle = isDark ? "#52525b" : "#71717a";
-      ctx.fillRect(52, 48, 12, 2);
-      ctx.fillRect(53, 50, 1, 3);
-      ctx.fillRect(62, 50, 1, 3);
+      // Tiny bench next to tree + warm glowing pixel lantern
+      ctx.fillStyle = isDark ? "#475569" : "#64748b";
+      ctx.fillRect(50, 66, 12, 2);
+      ctx.fillRect(51, 68, 1, 3);
+      ctx.fillRect(60, 68, 1, 3);
+      // Lantern glow
+      const lanternPulse = Math.sin(t * 0.12) > 0 ? 0.32 : 0.22;
+      ctx.fillStyle = `rgba(251, 191, 36, ${lanternPulse})`;
+      ctx.fillRect(44, 62, 5, 5);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(46, 64, 1, 2);
 
-      // 9. Mist / Spray particles at waterfall base
+      // Right Cliff Cozy Pixel Cabin with warm lit window
+      ctx.fillStyle = isDark ? "#1e293b" : "#334155";
+      ctx.fillRect(184, 58, 16, 12);
+      ctx.fillStyle = isDark ? "#334155" : "#475569";
+      ctx.fillRect(182, 56, 20, 3);
+      ctx.fillRect(185, 54, 14, 2);
+      ctx.fillStyle = "#fde047";
+      ctx.fillRect(188, 62, 3, 3);
+      ctx.fillRect(194, 62, 3, 3);
+
+      // 9. Colored Mist / Spray particles at waterfall base
       for (const sp of spray) {
-        const px = (sp.x + Math.sin(t * 0.08 + sp.phase) * 4) | 0;
-        const py = (50 - ((t * 0.25 + sp.phase * 3) % 7)) | 0;
-        ctx.fillStyle = "rgba(250, 250, 250, 0.55)";
+        const px = (sp.x + Math.sin(t * 0.08 + sp.phase) * 5) | 0;
+        const py = (72 - ((t * 0.25 + sp.phase * 3) % 9)) | 0;
+        ctx.fillStyle =
+          season === "spring"
+            ? "rgba(204, 251, 241, 0.72)"
+            : "rgba(224, 242, 254, 0.75)";
         ctx.fillRect(px, py, sp.size, 1);
       }
 
-      // 10. Drifting Snowflakes (Winter) / Warm Amber Fireflies (Spring)
+      // 10. Drifting Snowflakes (Winter) / Warm Amber Fireflies (Autumn)
       ctx.fillStyle =
         season === "spring"
           ? "rgba(251, 191, 36, 0.85)"
-          : "rgba(250, 250, 250, 0.8)";
+          : "rgba(224, 242, 254, 0.85)";
       for (const f of flakes) {
         const fx = (f.x + t * f.vx + Math.sin(t * 0.05 + f.phase) * 2.5 + W) % W;
         const fy = (f.y + t * f.vy) % H;
@@ -354,7 +414,7 @@ export function PixelHorizonCanvas({
       observer.disconnect();
       window.cancelAnimationFrame(rafId);
     };
-  }, [isDark, season, variant]);
+  }, [isDark, season, variant, H]);
 
   if (variant === "sky") {
     return (
@@ -399,11 +459,11 @@ export function PixelHorizonCanvas({
         style={{
           imageRendering: "pixelated",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 18%, black 90%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 18%, black 90%, transparent 100%)",
         }}
-        className="w-full h-32 sm:h-36 lg:h-40 object-cover block opacity-95"
+        className="w-full h-48 sm:h-56 lg:h-64 object-cover block opacity-95"
       />
 
       {/* Top-Right Interactive Season Pill (Winter ↔ Autumn) */}
