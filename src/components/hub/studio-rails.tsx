@@ -74,10 +74,10 @@ export function StudioRails({ isId }: StudioRailsProps) {
         />
       </div>
 
-      {/* 0b. Subtle Top-to-Bottom Drifting Pixel Motes (Mobile & Desktop, GPU-only) */}
+      {/* 0b. Subtle Top-to-Bottom Drifting Pixel Motes (passes over all sections, pointer-events-none) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
       >
         {[
           { left: "8%", dur: 14, delay: 0, size: 2 },
