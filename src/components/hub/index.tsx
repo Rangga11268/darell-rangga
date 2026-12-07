@@ -891,8 +891,10 @@ export function ExecutiveHub() {
         <span aria-hidden="true" className="hidden lg:block absolute -bottom-2 -left-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
         <span aria-hidden="true" className="hidden lg:block absolute -bottom-2 -right-[5px] text-xs font-mono text-muted-foreground/60 select-none">+</span>
 
-        {/* Full-Width Pixel Sky Banner (matches exact Footer width) */}
-        <PixelHorizonCanvas variant="sky" className="mb-8 lg:mb-10" />
+        {/* Full-Bleed Pixel Sky Banner (flush top & full width on mobile and desktop) */}
+        <div className="-mx-5 -mt-10 sm:-mx-8 lg:-mx-10 lg:-mt-16 mb-6 lg:mb-10">
+          <PixelHorizonCanvas variant="sky" />
+        </div>
 
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           

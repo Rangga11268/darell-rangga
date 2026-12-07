@@ -360,7 +360,7 @@ export function PixelHorizonCanvas({
     return (
       <div
         ref={containerRef}
-        className={`relative overflow-hidden bg-transparent ${className}`}
+        className={`relative w-full overflow-hidden bg-transparent ${className}`}
       >
         <canvas
           ref={canvasRef}
@@ -370,16 +370,14 @@ export function PixelHorizonCanvas({
           style={{
             imageRendering: "pixelated",
             maskImage:
-              "linear-gradient(to bottom, transparent 0%, black 18%, black 65%, transparent 100%), linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+              "linear-gradient(to bottom, black 0%, black 62%, transparent 100%)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, black 18%, black 65%, transparent 100%), linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-            maskComposite: "intersect",
-            WebkitMaskComposite: "source-in",
+              "linear-gradient(to bottom, black 0%, black 62%, transparent 100%)",
           }}
-          className="w-full h-24 sm:h-28 object-cover block"
+          className="w-full h-28 sm:h-32 lg:h-36 object-cover block"
         />
         {children && (
-          <div className="relative z-10 -mt-24 sm:-mt-28 h-24 sm:h-28 px-3.5 flex items-center justify-between">
+          <div className="relative z-10 -mt-28 sm:-mt-32 lg:-mt-36 h-28 sm:h-32 lg:h-36 px-4 sm:px-6 flex items-center justify-between">
             {children}
           </div>
         )}
@@ -390,9 +388,9 @@ export function PixelHorizonCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden bg-transparent"
+      className="relative w-full overflow-hidden bg-transparent"
     >
-      {/* Procedural Pixel-Art Waterfall Canvas feathered into background */}
+      {/* Procedural Pixel-Art Waterfall Canvas full-bleed & feathered into background */}
       <canvas
         ref={canvasRef}
         width={W}
@@ -401,13 +399,11 @@ export function PixelHorizonCanvas({
         style={{
           imageRendering: "pixelated",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%), linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%), linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
-          maskComposite: "intersect",
-          WebkitMaskComposite: "source-in",
+            "linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%)",
         }}
-        className="w-full h-28 sm:h-32 object-cover block opacity-90"
+        className="w-full h-32 sm:h-36 lg:h-40 object-cover block opacity-95"
       />
 
       {/* Top-Right Interactive Season Pill (Winter ↔ Autumn) */}
@@ -416,14 +412,14 @@ export function PixelHorizonCanvas({
         onClick={() =>
           setSeason((prev) => (prev === "winter" ? "spring" : "winter"))
         }
-        className="absolute top-2.5 right-3 z-20 px-2.5 py-0.5 rounded-full bg-card/85 hover:bg-card border border-border/80 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase transition-colors cursor-pointer"
+        className="absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/85 hover:bg-card border border-border/80 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase transition-colors cursor-pointer"
         title="Switch pixel-art season"
       >
         {season === "winter" ? "❄ WINTER" : "✦ AUTUMN"} • 25 FPS
       </button>
 
       {/* Foreground Content Slot */}
-      <div className="relative z-10 px-4 sm:px-5 py-3 -mt-14">{children}</div>
+      <div className="relative z-10 px-5 sm:px-8 lg:px-10 py-3.5 -mt-16">{children}</div>
     </div>
   );
 }
