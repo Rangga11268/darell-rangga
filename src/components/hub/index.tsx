@@ -867,14 +867,6 @@ export function ExecutiveHub() {
             </button>
           );
         })}
-        {/* Mobile Surprise Project Quick Button */}
-        <button
-          onClick={handleSurpriseProject}
-          className="shrink-0 p-1.5 rounded-full text-foreground hover:bg-muted transition-colors cursor-pointer"
-          title="Surprise Project"
-        >
-          <span className="text-xs">🎲</span>
-        </button>
       </nav>
 
       {/* Outer Blueprint Gutters & 2xl Margin Notes */}
