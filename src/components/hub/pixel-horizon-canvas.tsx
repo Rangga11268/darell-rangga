@@ -473,9 +473,9 @@ export function PixelHorizonCanvas({
         style={{
           imageRendering: "pixelated",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 90%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 90%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
         }}
         className="w-full h-48 sm:h-56 lg:h-64 object-cover block opacity-95"
       />

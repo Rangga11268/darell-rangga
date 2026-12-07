@@ -29,7 +29,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 mt-12 border-t border-border/70 bg-card/40">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 pt-12 pb-24 lg:border-x lg:border-border/60 space-y-10">
+      <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 pt-12 pb-0 lg:border-x lg:border-border/60 space-y-10">
         {/* 1. Floating Sign-Off Card ("Away from the keyboard.") */}
         <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
@@ -181,29 +181,26 @@ export function Footer() {
           </div>
         </div>
 
-        {/* 2. Editorial Quote */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1 text-xs">
-          <p className="italic text-muted-foreground font-serif sm:text-[13px]">
-            &ldquo;Simplicity is prerequisite for reliability.&rdquo;{" "}
-            <span className="not-italic font-mono text-[11px] text-muted-foreground/70">
-              — Edsger W. Dijkstra
-            </span>
-          </p>
-          <button
-            type="button"
-            onClick={() => scrollToSection("top")}
-            className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer self-start sm:self-auto"
-          >
-            <span>{isId ? "Kembali ke atas" : "Back to top"}</span>
-            <ArrowUp size={12} weight="bold" />
-          </button>
-        </div>
+        {/* 2. Editorial Quote + Copyright & Location Strip */}
+        <div className="space-y-4 px-1 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="italic text-muted-foreground font-serif sm:text-[13px]">
+              &ldquo;Simplicity is prerequisite for reliability.&rdquo;{" "}
+              <span className="not-italic font-mono text-[11px] text-muted-foreground/70">
+                — Edsger W. Dijkstra
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => scrollToSection("top")}
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer self-start sm:self-auto"
+            >
+              <span>{isId ? "Kembali ke atas" : "Back to top"}</span>
+              <ArrowUp size={12} weight="bold" />
+            </button>
+          </div>
 
-        {/* 3. Full-Bleed Unobstructed Procedural Pixel-Art Waterfall Horizon */}
-        <div className="-mx-5 sm:-mx-8 lg:-mx-10 space-y-4">
-          <PixelHorizonCanvas />
-
-          <div className="px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
             <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-card/85 border border-border/75 shadow-xs">
               <div className="w-5 h-5 rounded-md bg-foreground text-background flex items-center justify-center font-mono font-black text-[9.5px]">
                 DR
@@ -218,6 +215,11 @@ export function Footer() {
               <span>BEKASI, ID • NEXT.JS 15</span>
             </div>
           </div>
+        </div>
+
+        {/* 3. Full-Bleed Unobstructed Procedural Pixel-Art Waterfall Horizon (flush to bottom) */}
+        <div className="-mx-5 sm:-mx-8 lg:-mx-10">
+          <PixelHorizonCanvas />
         </div>
       </div>
     </footer>
