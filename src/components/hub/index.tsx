@@ -1883,7 +1883,7 @@ export function ExecutiveHub() {
             </section>
 
             {/* ------------------------------------------------------------------- */}
-            {/* 04. EXPERIENCE & MILESTONES (Lee Robinson Minimal Timeline)         */}
+            {/* 04. EXPERIENCE & MILESTONES (Editorial Split Ledger)                */}
             {/* ------------------------------------------------------------------- */}
             <section id="experience" className="space-y-6 scroll-mt-16">
               <div className="space-y-1">
@@ -1895,61 +1895,113 @@ export function ExecutiveHub() {
                 </h2>
               </div>
 
-              <div className="space-y-6 pl-4 border-l-2 border-border/80">
+              <div className="divide-y divide-border/60 border-y border-border/60">
                 {/* 2026 Bootcamp */}
-                <div className="space-y-1 relative">
-                  <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-foreground border-2 border-background" />
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-mono font-bold text-foreground tabular-nums">2026</span>
-                    <span className="text-xs sm:text-sm font-bold text-foreground">
-                      Juara 1 IT Bootcamp 2026 & Lead Developer
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold">
-                      TitikAman Platform
-                    </span>
+                <div className="py-5 sm:grid sm:grid-cols-[132px_1fr] sm:gap-6 space-y-1.5 sm:space-y-0">
+                  <div className="text-xs font-mono font-semibold text-muted-foreground tabular-nums pt-0.5">
+                    2026
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {isId
-                      ? "Memimpin 11 engineer membangun platform keamanan warga berbasis Laravel 12, Laravel Reverb (WebSockets), dan geolokasi berkecepatan sub-50ms. Meraih Juara 1 Nasional."
-                      : "Led 11 engineers building a citizen safety broadcasting network powered by Laravel 12, Laravel Reverb (WebSockets), and sub-50ms geolocation SOS. Awarded 1st Place."}
-                  </p>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold text-foreground">
+                        Juara 1 IT Bootcamp 2026 & Lead Developer
+                      </h3>
+                      <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold">
+                        {isId ? "Juara 1" : "1st Place"}
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {isId
+                        ? "Memimpin 11 engineer membangun platform keamanan warga berbasis Laravel 12, Laravel Reverb (WebSockets), dan geolokasi berkecepatan sub-50ms."
+                        : "Led 11 engineers building a citizen safety broadcasting network powered by Laravel 12, Laravel Reverb (WebSockets), and sub-50ms geolocation SOS."}
+                    </p>
+                    <div className="flex items-center gap-2 flex-wrap pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const target = projects.find((p) => p.id === "titik-aman");
+                          if (target) {
+                            playMicroTick();
+                            setSelectedModalProject(target);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-[11px] font-mono font-medium transition-colors cursor-pointer"
+                      >
+                        <span>TitikAman Platform</span>
+                        <ArrowUpRight size={11} className="text-muted-foreground" />
+                      </button>
+                      <span className="text-[11px] font-mono text-muted-foreground">
+                        11 Engineers · &lt;50ms SOS
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 {/* 2024 to Present */}
-                <div className="space-y-1 relative">
-                  <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-muted-foreground border-2 border-background" />
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-mono font-bold text-foreground tabular-nums">
-                      {isId ? "2024 – Sekarang" : "2024 – Present"}
-                    </span>
-                    <span className="text-xs sm:text-sm font-bold text-foreground">
-                      Fullstack Software Engineer & Technical Consultant
-                    </span>
+                <div className="py-5 sm:grid sm:grid-cols-[132px_1fr] sm:gap-6 space-y-1.5 sm:space-y-0">
+                  <div className="text-xs font-mono font-semibold text-muted-foreground tabular-nums pt-0.5">
+                    {isId ? "2024 – Sekarang" : "2024 – Present"}
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {isId
-                      ? "Mengembangkan lebih dari 12 sistem produksi untuk klien korporat dan logistik transportasi (TUJAGO, PHD Trans, SRB Motor, Makarya), mengimplementasikan antrian transaksi atomik dan payment gateway."
-                      : "Delivered 12+ production web platforms for corporate and transport logistics clients (TUJAGO, PHD Trans, SRB Motor, Makarya), implementing atomic transaction queues and payment gateways."}
-                  </p>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold text-foreground">
+                        Fullstack Software Engineer & Technical Consultant
+                      </h3>
+                      <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
+                        12+ Systems
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {isId
+                        ? "Mengembangkan lebih dari 12 sistem produksi untuk klien korporat dan logistik transportasi, mengimplementasikan antrian transaksi atomik dan payment gateway."
+                        : "Delivered 12+ production web platforms for corporate and transport logistics clients, implementing atomic transaction queues and payment gateways."}
+                    </p>
+                    <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                      {[
+                        { id: "tujago", label: "TUJAGO" },
+                        { id: "makarya", label: "Makarya" },
+                        { id: "srb-motor-v3", label: "SRB Motor" },
+                      ].map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            const target = projects.find((p) => p.id === item.id);
+                            if (target) {
+                              playMicroTick();
+                              setSelectedModalProject(target);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-[11px] font-mono font-medium transition-colors cursor-pointer"
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRight size={11} className="text-muted-foreground" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* UBSI */}
-                <div className="space-y-1 relative">
-                  <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-muted-foreground border-2 border-background" />
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-mono font-bold text-foreground tabular-nums">2024 &ndash; 2028 (Expected)</span>
-                    <span className="text-xs sm:text-sm font-bold text-foreground">
-                      S1 Sistem Informasi, Universitas Bina Sarana Informatika
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
-                      {isId ? "IPK 4.00 / 4.00" : "GPA 4.00 / 4.00"}
-                    </span>
+                <div className="py-5 sm:grid sm:grid-cols-[132px_1fr] sm:gap-6 space-y-1.5 sm:space-y-0">
+                  <div className="text-xs font-mono font-semibold text-muted-foreground tabular-nums pt-0.5">
+                    2024 &ndash; 2028
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {isId
-                      ? "Fokus mendalam pada Rekayasa Perangkat Lunak, Perancangan Basis Data Terdistribusi, dan Manajemen Sistem Informasi."
-                      : "Specializing in Software Engineering, Distributed Database Architecture, and Enterprise Information Systems."}
-                  </p>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold text-foreground">
+                        S1 Sistem Informasi, Universitas Bina Sarana Informatika
+                      </h3>
+                      <span className="px-2 py-0.5 rounded bg-foreground/10 text-foreground text-[10px] font-mono font-bold tabular-nums">
+                        {isId ? "IPK 4.00 / 4.00" : "GPA 4.00 / 4.00"}
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {isId
+                        ? "Fokus mendalam pada Rekayasa Perangkat Lunak, Perancangan Basis Data Terdistribusi, dan Manajemen Sistem Informasi."
+                        : "Specializing in Software Engineering, Distributed Database Architecture, and Enterprise Information Systems."}
+                    </p>
+                  </div>
                 </div>
               </div>
             </section>
