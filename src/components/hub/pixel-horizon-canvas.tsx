@@ -418,8 +418,12 @@ export function PixelHorizonCanvas({
         {season === "winter" ? "❄ WINTER" : "✦ AUTUMN"} • 25 FPS
       </button>
 
-      {/* Foreground Content Slot */}
-      <div className="relative z-10 px-5 sm:px-8 lg:px-10 py-3.5 -mt-16">{children}</div>
+      {/* Optional Foreground Content Slot */}
+      {children && (
+        <div className="relative z-10 px-5 sm:px-8 lg:px-10 py-3.5 -mt-16">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

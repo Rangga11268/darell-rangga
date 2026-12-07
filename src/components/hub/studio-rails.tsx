@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   getMusicPlaying,
   playLiverpoolChime,
@@ -25,6 +26,9 @@ export function StudioRails({ isId }: StudioRailsProps) {
   const [ticketStamped, setTicketStamped] = useState(false);
   const [polaroidPopped, setPolaroidPopped] = useState(false);
   const [nodePing, setNodePing] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const railBeamY = useTransform(scrollYProgress, [0, 1], ["0vh", "84vh"]);
 
   useEffect(() => {
     setIsPlaying(getMusicPlaying());
@@ -55,6 +59,59 @@ export function StudioRails({ isId }: StudioRailsProps) {
 
   return (
     <>
+      {/* 0. Top-to-Bottom Scroll-Synced Guide Rail Light Beams (Desktop) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1140px] z-20"
+      >
+        <motion.div
+          style={{ y: railBeamY }}
+          className="absolute top-0 -left-[1px] w-[2px] h-24 bg-gradient-to-b from-transparent via-foreground/70 to-transparent"
+        />
+        <motion.div
+          style={{ y: railBeamY }}
+          className="absolute top-0 -right-[1px] w-[2px] h-24 bg-gradient-to-b from-transparent via-foreground/70 to-transparent"
+        />
+      </div>
+
+      {/* 0b. Subtle Top-to-Bottom Drifting Pixel Motes (Mobile & Desktop, GPU-only) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        {[
+          { left: "8%", dur: 14, delay: 0, size: 2 },
+          { left: "18%", dur: 19, delay: 2, size: 2 },
+          { left: "29%", dur: 16, delay: 5, size: 3 },
+          { left: "42%", dur: 22, delay: 1, size: 2 },
+          { left: "58%", dur: 17, delay: 4, size: 2 },
+          { left: "71%", dur: 20, delay: 3, size: 3 },
+          { left: "84%", dur: 15, delay: 6, size: 2 },
+          { left: "93%", dur: 18, delay: 2.5, size: 2 },
+        ].map((mote, i) => (
+          <motion.span
+            key={i}
+            initial={{ y: "-5vh", opacity: 0 }}
+            animate={{
+              y: "105vh",
+              opacity: [0, 0.35, 0.35, 0],
+            }}
+            transition={{
+              duration: mote.dur,
+              delay: mote.delay,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            style={{
+              left: mote.left,
+              width: mote.size,
+              height: mote.size,
+            }}
+            className="absolute top-0 bg-foreground/45 dark:bg-zinc-200/45"
+          />
+        ))}
+      </div>
+
       {/* 1. Architectural Cutting-Mat Grid in Left & Right Outer Gutters (z-0, above -z-10 canvas) */}
       <div
         aria-hidden="true"
