@@ -41,7 +41,7 @@ export const projects: Project[] = [
       id: "Platform pemesanan tiket bus end-to-end yang mentransformasi operasional bus konvensional menjadi digital modern. Menggabungkan kemudahan booking tiket dengan manajemen armada yang efisien.",
     },
     tags: ["Laravel 12", "Vue 3", "Inertia"],
-    imageUrl: "/img/phd.webp",
+    imageUrl: "/img/tujago.webp",
     githubUrl: "https://github.com/Rangga11268/TunggalJayaTransport",
     liveUrl: "https://tunggal-jaya-trans.vercel.app",
     colSpan: "md:col-span-2 md:row-span-2", // HERO ITEM (2x2)
