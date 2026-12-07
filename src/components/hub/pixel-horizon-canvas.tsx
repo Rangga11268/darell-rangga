@@ -83,38 +83,52 @@ export function PixelHorizonCanvas({
 
     const drawFrame = (t: number) => {
       if (variant === "sky") {
-        // Sky gradient matched seamlessly to page background
+        // Sky gradient with atmospheric color, feathered into page background at bottom
         const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
         if (isDark) {
-          skyGrad.addColorStop(0, "#0b0c10");
-          skyGrad.addColorStop(0.6, "#090b12");
-          skyGrad.addColorStop(1, "#050508");
+          skyGrad.addColorStop(0, "#090f24");
+          skyGrad.addColorStop(0.55, "#0e1a36");
+          skyGrad.addColorStop(1, "#070b16");
         } else {
-          skyGrad.addColorStop(0, "#dbeafe");
-          skyGrad.addColorStop(0.55, "#eef2f6");
-          skyGrad.addColorStop(1, "#f5f6f8");
+          skyGrad.addColorStop(0, "#7dd3fc");
+          skyGrad.addColorStop(0.55, "#bae6fd");
+          skyGrad.addColorStop(1, "#eef2f6");
         }
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, W, H);
 
+        // Subtle pixel aurora band in Dark Mode / warm horizon glow in Light Mode
         if (isDark) {
-          // Twinkling stars
-          for (const s of stars) {
-            const b = 0.25 + 0.75 * Math.abs(Math.sin(t * 0.04 + s.phase));
-            ctx.fillStyle = `rgba(244, 244, 245, ${b.toFixed(2)})`;
+          const aurora = ctx.createLinearGradient(0, 12, W, 38);
+          aurora.addColorStop(0, "rgba(56, 189, 248, 0.08)");
+          aurora.addColorStop(0.5, "rgba(45, 212, 191, 0.12)");
+          aurora.addColorStop(1, "rgba(99, 102, 241, 0.08)");
+          ctx.fillStyle = aurora;
+          ctx.fillRect(0, 10, W, 30);
+        }
+
+        if (isDark) {
+          // Twinkling stars (ice-blue & warm starlight)
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const b = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.04 + s.phase));
+            ctx.fillStyle =
+              i % 4 === 0
+                ? `rgba(253, 224, 71, ${b.toFixed(2)})`
+                : `rgba(186, 230, 253, ${b.toFixed(2)})`;
             ctx.fillRect(s.x, (s.y * 2.1) % (H - 8), 1, 1);
           }
 
-          // Pixel Moon + Crescent Halo
+          // Pixel Moon + Soft Sky-Blue Halo
           const mx = 192;
           const my = 20;
-          ctx.fillStyle = "rgba(250, 250, 250, 0.12)";
+          ctx.fillStyle = "rgba(125, 211, 252, 0.16)";
           ctx.fillRect(mx - 8, my - 8, 17, 17);
-          ctx.fillStyle = "#fafafa";
+          ctx.fillStyle = "#fef9c3";
           ctx.fillRect(mx - 4, my - 4, 9, 9);
           ctx.fillRect(mx - 5, my - 2, 11, 5);
           ctx.fillRect(mx - 2, my - 5, 5, 11);
-          ctx.fillStyle = "#d4d4d8";
+          ctx.fillStyle = "#fde68a";
           ctx.fillRect(mx + 1, my - 2, 2, 2);
           ctx.fillRect(mx - 2, my + 1, 1, 2);
         } else {
@@ -122,7 +136,7 @@ export function PixelHorizonCanvas({
           const sx = 192;
           const sy = 20;
           const pulse = Math.sin(t * 0.05) > 0 ? 1 : 0;
-          ctx.fillStyle = "rgba(251, 191, 36, 0.22)";
+          ctx.fillStyle = "rgba(251, 191, 36, 0.28)";
           ctx.fillRect(sx - 9 - pulse, sy - 9 - pulse, 19 + pulse * 2, 19 + pulse * 2);
           ctx.fillStyle = "#f59e0b";
           ctx.fillRect(sx - 5, sy - 5, 11, 11);
@@ -141,17 +155,17 @@ export function PixelHorizonCanvas({
         for (const c of clouds) {
           const cx = ((c.x + t * c.speed) % (W + 40)) - 20;
           ctx.fillStyle = isDark
-            ? "rgba(148, 163, 184, 0.16)"
-            : "rgba(255, 255, 255, 0.85)";
+            ? "rgba(125, 211, 252, 0.18)"
+            : "rgba(255, 255, 255, 0.92)";
           ctx.fillRect(cx | 0, c.y, c.w, 6);
           ctx.fillRect((cx + 4) | 0, c.y - 3, c.w - 8, 4);
           ctx.fillRect((cx + 8) | 0, c.y - 5, c.w - 16, 3);
         }
 
-        // Subtle drifting snow / sparkles
+        // Subtle drifting sparkles / snow
         ctx.fillStyle = isDark
-          ? "rgba(250, 250, 250, 0.55)"
-          : "rgba(255, 255, 255, 0.65)";
+          ? "rgba(186, 230, 253, 0.65)"
+          : "rgba(255, 255, 255, 0.75)";
         for (let i = 0; i < 18; i++) {
           const f = flakes[i];
           const fx = (f.x + t * f.vx + W) % W;
@@ -159,8 +173,8 @@ export function PixelHorizonCanvas({
           ctx.fillRect(fx | 0, fy | 0, 1, 1);
         }
 
-        // Soft horizon ridge blended into background
-        ctx.fillStyle = isDark ? "#08090e" : "#e2e8f0";
+        // Colored distant mountain horizon ridge
+        ctx.fillStyle = isDark ? "#0f1c36" : "#93c5fd";
         ctx.fillRect(0, H - 8, W, 8);
         ctx.fillRect(14, H - 12, 42, 4);
         ctx.fillRect(92, H - 11, 56, 3);
