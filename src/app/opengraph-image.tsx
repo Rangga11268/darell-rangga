@@ -61,16 +61,7 @@ export default async function Image() {
             color: "#e4e4e7",
           }}
         >
-          <span
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "9999px",
-              backgroundColor: "#10b981",
-              display: "flex",
-            }}
-          />
-          <span>Portfolio // 2026</span>
+          <span>Portfolio · 2026</span>
         </div>
         <span>Indonesia</span>
       </div>

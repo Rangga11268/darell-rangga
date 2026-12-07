@@ -542,6 +542,9 @@ export function ExecutiveHub() {
 
             {/* Modal Dialog */}
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedModalProject.title}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
@@ -560,8 +563,7 @@ export function ExecutiveHub() {
                       {selectedModalProject.role}
                     </span>
                     {selectedModalProject.isLive && (
-                      <span className="px-2 py-0.5 rounded-full bg-muted text-[10px] font-mono text-foreground border border-border/60 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="px-2 py-0.5 rounded-full bg-muted text-[10px] font-mono text-foreground border border-border/60">
                         Live
                       </span>
                     )}
@@ -741,8 +743,7 @@ export function ExecutiveHub() {
                   className="object-cover object-center"
                 />
                 {activePreviewProject.isLive && (
-                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-background/90 backdrop-blur-md text-[10px] font-mono font-bold text-foreground border border-border/60 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-background/95 text-[10px] font-mono font-bold text-foreground border border-border/60">
                     Live
                   </span>
                 )}
@@ -780,12 +781,8 @@ export function ExecutiveHub() {
       {/* DESKTOP TACTILE FLOATING DOCK (directoryyy.com Standard)              */}
       {/* ===================================================================== */}
       <div className="hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-2xl items-center gap-3 font-mono text-xs transform-gpu select-none">
-        {/* Live Availability Status */}
+        {/* Availability Status */}
         <div className="flex items-center gap-2 pr-2.5 border-r border-border/70">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
           <span className="text-[11px] text-foreground font-semibold">
             {isId ? "Tersedia untuk Rekrutmen" : "Available for Work"}
           </span>
@@ -914,7 +911,6 @@ export function ExecutiveHub() {
                   className="w-full h-full object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
-                <span className="absolute bottom-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
               </div>
 
               <div>
@@ -926,8 +922,7 @@ export function ExecutiveHub() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <div className="text-xs font-mono text-muted-foreground">
                 <span>{isId ? "Tersedia untuk Rekrutmen" : "Available for select roles"}</span>
               </div>
             </div>
@@ -1498,8 +1493,7 @@ export function ExecutiveHub() {
                             )}
 
                             {project.isLive && (
-                              <span className="px-2 py-0.5 rounded bg-muted text-foreground text-[10px] font-mono font-medium flex items-center gap-1 border border-border/60">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              <span className="px-2 py-0.5 rounded bg-muted text-foreground text-[10px] font-mono font-medium border border-border/60">
                                 Live
                               </span>
                             )}
@@ -1668,8 +1662,7 @@ export function ExecutiveHub() {
                             className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                           />
                           {project.isLive && (
-                            <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-card/90 backdrop-blur-md text-foreground text-[10px] font-mono font-medium flex items-center gap-1 border border-border/70">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-card/95 text-foreground text-[10px] font-mono font-medium border border-border/70">
                               Live
                             </span>
                           )}
@@ -1827,7 +1820,7 @@ export function ExecutiveHub() {
               <div className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/30 space-y-3.5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
                   <span className="flex items-center gap-2 text-foreground font-bold">
-                    <Pulse size={14} className="text-emerald-500 animate-pulse" />
+                    <Pulse size={14} className="text-foreground/80" />
                     <span>{isId ? "Telemetri Sistem & Integritas Arsitektur" : "Live Architectural Telemetry & Signals"}</span>
                   </span>
                   
@@ -1842,8 +1835,8 @@ export function ExecutiveHub() {
                       {simState === "running"
                         ? (isId ? `Stress-Testing (${simRequests}/1000)...` : `Testing (${simRequests}/1000)...`)
                         : simState === "done"
-                        ? (isId ? "✓ Uji Sukses (0 Overbooked)" : "✓ 100% Atomic Pass")
-                        : (isId ? "Uji Beban 1.000 Request ⚡" : "Run 1,000 Stress Test ⚡")}
+                        ? (isId ? "Uji Sukses (0 Overbooked)" : "100% Atomic Pass")
+                        : (isId ? "Uji Beban 1.000 Request" : "Run 1,000 Stress Test")}
                     </span>
                   </button>
                 </div>
@@ -1853,8 +1846,7 @@ export function ExecutiveHub() {
                     <span className="text-[10px] font-mono text-muted-foreground block">
                       WebSocket Reverb
                     </span>
-                    <span className="text-xs font-mono font-bold text-emerald-500 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                    <span className="text-xs font-mono font-bold text-foreground block tabular-nums">
                       18ms broadcast
                     </span>
                   </div>

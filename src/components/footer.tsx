@@ -33,9 +33,8 @@ export function Footer() {
         {/* 1. Floating Sign-Off Card ("Away from the keyboard.") */}
         <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-lg">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground uppercase tracking-widest">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{isId ? "Status // Siap Kolaborasi" : "Status // Open for Projects"}</span>
+            <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-widest">
+              <span>{isId ? "Siap Kolaborasi" : "Open for Projects"}</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-display">
@@ -170,7 +169,6 @@ export function Footer() {
             </div>
 
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/85 border border-border/75 text-[10.5px] font-mono font-bold text-foreground tracking-wider uppercase shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>BEKASI, ID • NEXT.JS 15</span>
             </div>
           </div>

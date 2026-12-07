@@ -209,9 +209,8 @@ export function StudioRails({ isId }: StudioRailsProps) {
           className="pointer-events-auto group relative w-42 p-3 rounded-2xl bg-card/90 border border-border/85 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.2)] rotate-2 hover:rotate-0 hover:-translate-y-1 transition-all duration-300 cursor-pointer text-left"
         >
           <div className="flex items-center justify-between text-[9px] font-mono text-muted-foreground pb-1">
-            <span className="font-bold text-foreground">NODE // SG-01</span>
-            <span className="inline-flex items-center gap-1 text-emerald-500 font-bold">
-              <span className={`w-1.5 h-1.5 rounded-full bg-emerald-500 ${nodePing ? "animate-ping" : ""}`} />
+            <span className="font-bold text-foreground">NODE · SG-01</span>
+            <span className="text-foreground/80 font-bold tabular-nums">
               3µs
             </span>
           </div>

@@ -106,13 +106,8 @@ export function HobbyDeskHeader({
       {/* Compact Status Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border/60 text-xs font-mono">
         <div className="flex items-center gap-2 text-muted-foreground">
-          <span
-            className={`w-2 h-2 rounded-full ${
-              isPlaying ? "bg-amber-400 animate-pulse" : "bg-emerald-400"
-            }`}
-          />
           <span className="uppercase tracking-widest font-bold text-foreground/90">
-            OFF_DUTY // DESK_STAGE
+            Off-Duty · Desk Stage
           </span>
         </div>
 

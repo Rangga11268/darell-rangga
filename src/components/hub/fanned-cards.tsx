@@ -105,8 +105,7 @@ export function FannedCardDeck({
                     </span>
                   )}
                   {project.isLive && (
-                    <span className="px-1.5 py-0.5 rounded bg-background/90 text-[9px] font-mono font-bold text-foreground border border-border/80 flex items-center gap-1 shadow-xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="px-1.5 py-0.5 rounded bg-background/95 text-[9px] font-mono font-bold text-foreground border border-border/80 shadow-xs">
                       Live
                     </span>
                   )}

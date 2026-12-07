@@ -141,7 +141,7 @@ export function TopLoader() {
                     Darell Rangga
                   </span>
                   <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest block">
-                    Portfolio // 2026
+                    Portfolio · 2026
                   </span>
                 </div>
               </div>
