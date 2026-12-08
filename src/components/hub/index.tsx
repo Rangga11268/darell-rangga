@@ -91,6 +91,19 @@ export function ExecutiveHub() {
   const [isSimpleMode, setIsSimpleMode] = useState(true);
   const [experienceFilter, setExperienceFilter] = useState<"all" | "work" | "edu">("all");
   const [expandedExperienceId, setExpandedExperienceId] = useState<string | null>("titik-aman-lead");
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
+
+  // Auto-hide bottom navs when footer is visible so the pixel waterfall stays unobstructed
+  useEffect(() => {
+    const footerEl = document.querySelector("footer");
+    if (!footerEl) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsFooterVisible(entry.isIntersecting),
+      { threshold: 0.08 }
+    );
+    observer.observe(footerEl);
+    return () => observer.disconnect();
+  }, []);
 
   // Floating Cursor Preview Motion Values (Signature Moment)
   const mouseX = useMotionValue(-500);
@@ -782,7 +795,11 @@ export function ExecutiveHub() {
       {/* ===================================================================== */}
       {/* DESKTOP TACTILE FLOATING DOCK (directoryyy.com Standard)              */}
       {/* ===================================================================== */}
-      <div className="hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-2xl items-center gap-3 font-mono text-xs transform-gpu select-none">
+      <div
+        className={`hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-2xl items-center gap-3 font-mono text-xs transform-gpu select-none transition-all duration-300 ease-out ${
+          isFooterVisible ? "opacity-0 translate-y-8 pointer-events-none" : "opacity-100 translate-y-0"
+        }`}
+      >
         {/* Availability Status */}
         <div className="flex items-center gap-2 pr-2.5 border-r border-border/70">
           <span className="text-[11px] text-foreground font-semibold">
@@ -836,7 +853,9 @@ export function ExecutiveHub() {
       {/* ===================================================================== */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100vw-20px)] w-max z-40 px-2 py-1.5 rounded-full bg-card/95 border border-border/80 shadow-xl flex items-center gap-0.5 overflow-x-auto no-scrollbar"
+        className={`lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100vw-20px)] w-max z-40 px-2 py-1.5 rounded-full bg-card/95 border border-border/80 shadow-xl flex items-center gap-0.5 overflow-x-auto no-scrollbar transition-all duration-300 ease-out ${
+          isFooterVisible ? "opacity-0 translate-y-8 pointer-events-none" : "opacity-100 translate-y-0"
+        }`}
       >
         {[
           { id: "overview", label: "Home", icon: Sparkle },

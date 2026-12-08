@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
+import { useLanguage } from "@/app/providers/language-provider";
 
 type Season = "winter" | "spring";
 
@@ -16,7 +17,7 @@ interface Particle {
 
 const W = 240;
 const SKY_H = 68;
-const WATERFALL_H = 92;
+const WATERFALL_H = 112;
 
 /**
  * Lightweight procedural pixel-art waterfall horizon rendered on a pixelated
@@ -35,9 +36,34 @@ export function PixelHorizonCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
+  const { language } = useLanguage();
+  const isId = language === "id";
   const isDark = resolvedTheme !== "light";
   const [season, setSeason] = useState<Season>("winter");
+  const [chatIndex, setChatIndex] = useState(0);
   const H = variant === "waterfall" ? WATERFALL_H : SKY_H;
+
+  const dialogues = isId
+    ? [
+        { speaker: "him" as const, text: "Ngodingnya udah beres nih." },
+        { speaker: "her" as const, text: "Akhirnya! Sini main ayunan dulu." },
+        { speaker: "him" as const, text: "Air terjunnya tenang banget ya." },
+        { speaker: "her" as const, text: "Iya, betah duduk di sini lama-lama." },
+      ]
+    : [
+        { speaker: "him" as const, text: "All shipped for today." },
+        { speaker: "her" as const, text: "Finally! Come swing for a bit." },
+        { speaker: "him" as const, text: "The waterfall looks so calm." },
+        { speaker: "her" as const, text: "Yeah, could stay here all evening." },
+      ];
+
+  useEffect(() => {
+    if (variant !== "waterfall") return;
+    const id = window.setInterval(() => {
+      setChatIndex((prev) => (prev + 1) % 4);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [variant]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -235,15 +261,15 @@ export function PixelHorizonCanvas({
 
       // 5. Left & Right Rocky Cliffs (Deep Slate-Indigo Palette)
       ctx.fillStyle = isDark ? "#131b2b" : "#334155";
-      ctx.fillRect(0, 32, 94, 42);
-      ctx.fillRect(146, 30, 94, 44);
+      ctx.fillRect(0, 32, 94, 56);
+      ctx.fillRect(146, 30, 94, 58);
 
       // Cliff rock ledges & highlights
       ctx.fillStyle = isDark ? "#1e293b" : "#475569";
-      ctx.fillRect(8, 38, 76, 5);
-      ctx.fillRect(14, 52, 66, 4);
-      ctx.fillRect(154, 36, 78, 5);
-      ctx.fillRect(162, 52, 68, 4);
+      ctx.fillRect(8, 40, 76, 5);
+      ctx.fillRect(14, 56, 66, 4);
+      ctx.fillRect(154, 38, 78, 5);
+      ctx.fillRect(162, 56, 68, 4);
 
       // Snow (Winter) or Emerald Moss (Autumn/Spring) cap on cliff edges
       ctx.fillStyle =
@@ -257,8 +283,8 @@ export function PixelHorizonCanvas({
       ctx.fillRect(0, 31, 94, 2);
       ctx.fillRect(146, 29, 94, 2);
 
-      // 6. Colored Cascading Pixel Waterfall (Center x: 94..146, y: 30..74)
-      const wfGrad = ctx.createLinearGradient(0, 30, 0, 74);
+      // 6. Colored Cascading Pixel Waterfall (Center x: 94..146, y: 30..88)
+      const wfGrad = ctx.createLinearGradient(0, 30, 0, 88);
       if (season === "spring") {
         // Turquoise / Emerald Alpine Waterfall
         wfGrad.addColorStop(0, isDark ? "#0f766e" : "#0d9488");
@@ -273,29 +299,29 @@ export function PixelHorizonCanvas({
         wfGrad.addColorStop(1, "#e0f2fe");
       }
       ctx.fillStyle = wfGrad;
-      ctx.fillRect(94, 30, 52, 44);
+      ctx.fillRect(94, 30, 52, 58);
 
       // Secondary narrow side cascade on right cliff
       ctx.fillStyle = season === "spring" ? "#2dd4bf" : "#38bdf8";
-      ctx.fillRect(150, 31, 5, 41);
+      ctx.fillRect(150, 31, 5, 55);
 
       // Animated falling water streaks & foam
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 22; i++) {
         const sx = 96 + ((i * 7) % 48);
-        const sy = 30 + ((Math.floor(t * 1.4) + i * 9) % 40);
-        const sh = 5 + (i % 5);
+        const sy = 30 + ((Math.floor(t * 1.4) + i * 9) % 54);
+        const sh = 6 + (i % 5);
         ctx.fillStyle =
           i % 3 === 0
             ? "rgba(255,255,255,0.85)"
             : season === "spring"
               ? "rgba(153,246,228,0.55)"
               : "rgba(186,230,253,0.6)";
-        ctx.fillRect(sx, sy, 1, Math.min(sh, 74 - sy));
+        ctx.fillRect(sx, sy, 1, Math.min(sh, 88 - sy));
       }
 
-      // 7. Colored River Pool & Ground Bank
+      // 7. Colored River Pool & Ground Bank (extends flush to bottom H=112)
       ctx.fillStyle = isDark ? "#090d16" : "#1e293b";
-      ctx.fillRect(0, 70, W, 22);
+      ctx.fillRect(0, 86, W, H - 86);
 
       // Shimmering colored river stream
       ctx.fillStyle =
@@ -306,7 +332,7 @@ export function PixelHorizonCanvas({
           : isDark
             ? "#0c4a6e"
             : "#0369a1";
-      ctx.fillRect(58, 72, 124, 20);
+      ctx.fillRect(58, 88, 124, H - 88);
       ctx.fillStyle =
         season === "spring"
           ? isDark
@@ -315,11 +341,11 @@ export function PixelHorizonCanvas({
           : isDark
             ? "#0284c7"
             : "#0ea5e9";
-      ctx.fillRect(74, 74, 92, 14);
+      ctx.fillRect(74, 90, 92, H - 92);
 
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 16; i++) {
         const rx = 74 + ((i * 11 + Math.floor(t * 0.45)) % 88);
-        const ry = 74 + (i % 5) * 3;
+        const ry = 90 + (i % 6) * 3;
         ctx.fillStyle =
           season === "spring"
             ? "rgba(204, 251, 241, 0.65)"
@@ -327,13 +353,15 @@ export function PixelHorizonCanvas({
         ctx.fillRect(rx, ry, 6, 1);
       }
 
-      // 8. Left Bank Pixel Tree + Wooden Bench + Warm Lantern
+      // 8. Left Bank Big Pixel Tree + Hanging Swing + Two Characters
+      // Tree trunk & wide overhanging branch for the swing
       ctx.fillStyle = isDark ? "#27272a" : "#18181b";
-      ctx.fillRect(34, 52, 3, 20);
-      ctx.fillRect(32, 56, 2, 2);
-      ctx.fillRect(37, 55, 2, 2);
+      ctx.fillRect(22, 52, 4, 35);
+      ctx.fillRect(19, 58, 3, 2);
+      ctx.fillRect(26, 54, 26, 3); // Overhanging branch to x=52
+      ctx.fillRect(26, 57, 4, 2);
 
-      // Canopy (Silver-Blue Frost in Winter, Amber/Gold in Autumn)
+      // Lush Canopy (Silver-Blue Frost in Winter, Amber/Gold in Autumn)
       ctx.fillStyle =
         season === "spring"
           ? isDark
@@ -342,8 +370,9 @@ export function PixelHorizonCanvas({
           : isDark
             ? "#64748b"
             : "#94a3b8";
-      ctx.fillRect(26, 40, 19, 13);
-      ctx.fillRect(29, 37, 13, 17);
+      ctx.fillRect(10, 36, 28, 18);
+      ctx.fillRect(14, 32, 20, 22);
+      ctx.fillRect(30, 42, 16, 11);
       ctx.fillStyle =
         season === "spring"
           ? isDark
@@ -352,35 +381,88 @@ export function PixelHorizonCanvas({
           : isDark
             ? "#e2e8f0"
             : "#f8fafc";
-      ctx.fillRect(28, 39, 12, 7);
-      ctx.fillRect(32, 37, 7, 4);
+      ctx.fillRect(13, 35, 18, 9);
+      ctx.fillRect(18, 32, 10, 5);
+      ctx.fillRect(32, 44, 10, 5);
 
-      // Tiny bench next to tree + warm glowing pixel lantern
-      ctx.fillStyle = isDark ? "#475569" : "#64748b";
-      ctx.fillRect(50, 66, 12, 2);
-      ctx.fillRect(51, 68, 1, 3);
-      ctx.fillRect(60, 68, 1, 3);
-      // Lantern glow
+      // Gentle swing oscillation
+      const swingDx = Math.round(Math.sin(t * 0.065) * 3);
+      const seatX = 41 + swingDx;
+      const seatY = 77 - Math.abs(swingDx) * 0.4;
+
+      // Swing ropes (two pixel lines from branch x=41 & x=47 down to seat)
+      ctx.fillStyle = isDark ? "#cbd5e1" : "#94a3b8";
+      for (let ry = 57; ry < seatY; ry++) {
+        const progress = (ry - 57) / (seatY - 57);
+        const rxOffset = Math.round(swingDx * progress);
+        ctx.fillRect(41 + rxOffset, ry, 1, 1);
+        ctx.fillRect(47 + rxOffset, ry, 1, 1);
+      }
+      // Wooden swing seat
+      ctx.fillStyle = "#92400e";
+      ctx.fillRect(seatX - 1, seatY | 0, 9, 2);
+
+      // Character 1: Woman sitting & swinging on the swing
+      const herX = seatX + 1;
+      const herY = (seatY | 0) - 9;
+      // Legs kicking gently forward
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(herX + 3, herY + 9, 3, 2);
+      ctx.fillRect(herX + 5, herY + 10, 2, 2);
+      // Warm rose sweater / torso
+      ctx.fillStyle = season === "spring" ? "#f59e0b" : "#f43f5e";
+      ctx.fillRect(herX + 1, herY + 4, 4, 5);
+      // Face
+      ctx.fillStyle = "#fed7aa";
+      ctx.fillRect(herX + 1, herY + 1, 3, 3);
+      // Long chestnut hair
+      ctx.fillStyle = "#451a03";
+      ctx.fillRect(herX, herY, 4, 2);
+      ctx.fillRect(herX, herY + 1, 1, 6);
+
+      // Character 2: Male (You) standing right beside the swing
+      const himX = 60;
+      const breathY = Math.sin(t * 0.08) > 0.5 ? 1 : 0;
+      const himY = 72 + breathY;
+      // Dark jeans / legs
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(himX + 1, himY + 10, 2, 5 - breathY);
+      ctx.fillRect(himX + 4, himY + 10, 2, 5 - breathY);
+      // Cobalt hoodie torso
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(himX, himY + 4, 7, 6);
+      // Arm gently reaching toward the swing
+      ctx.fillStyle = "#1d4ed8";
+      ctx.fillRect(himX - 2, himY + 5 - (swingDx < 0 ? 1 : 0), 2, 2);
+      // Face
+      ctx.fillStyle = "#fed7aa";
+      ctx.fillRect(himX + 1, himY + 1, 4, 3);
+      // Dark hair
+      ctx.fillStyle = "#09090b";
+      ctx.fillRect(himX + 1, himY, 5, 2);
+      ctx.fillRect(himX + 4, himY + 1, 1, 2);
+
+      // Warm glowing pixel lantern near the tree base
       const lanternPulse = Math.sin(t * 0.12) > 0 ? 0.32 : 0.22;
       ctx.fillStyle = `rgba(251, 191, 36, ${lanternPulse})`;
-      ctx.fillRect(44, 62, 5, 5);
+      ctx.fillRect(30, 79, 5, 5);
       ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(46, 64, 1, 2);
+      ctx.fillRect(32, 81, 1, 2);
 
       // Right Cliff Cozy Pixel Cabin with warm lit window
       ctx.fillStyle = isDark ? "#1e293b" : "#334155";
-      ctx.fillRect(184, 58, 16, 12);
+      ctx.fillRect(184, 72, 16, 14);
       ctx.fillStyle = isDark ? "#334155" : "#475569";
-      ctx.fillRect(182, 56, 20, 3);
-      ctx.fillRect(185, 54, 14, 2);
+      ctx.fillRect(182, 70, 20, 3);
+      ctx.fillRect(185, 68, 14, 2);
       ctx.fillStyle = "#fde047";
-      ctx.fillRect(188, 62, 3, 3);
-      ctx.fillRect(194, 62, 3, 3);
+      ctx.fillRect(188, 76, 3, 3);
+      ctx.fillRect(194, 76, 3, 3);
 
       // 9. Colored Mist / Spray particles at waterfall base
       for (const sp of spray) {
         const px = (sp.x + Math.sin(t * 0.08 + sp.phase) * 5) | 0;
-        const py = (72 - ((t * 0.25 + sp.phase * 3) % 9)) | 0;
+        const py = (87 - ((t * 0.25 + sp.phase * 3) % 10)) | 0;
         ctx.fillStyle =
           season === "spring"
             ? "rgba(204, 251, 241, 0.72)"
@@ -459,10 +541,14 @@ export function PixelHorizonCanvas({
     );
   }
 
+  const currentChat = dialogues[chatIndex];
+
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden bg-transparent"
+      onClick={() => setChatIndex((prev) => (prev + 1) % dialogues.length)}
+      className="relative w-full overflow-hidden bg-transparent cursor-pointer select-none group"
+      title={isId ? "Klik untuk ganti obrolan" : "Click to cycle chat"}
     >
       {/* Procedural Pixel-Art Waterfall Canvas full-bleed & feathered into background */}
       <canvas
@@ -473,19 +559,38 @@ export function PixelHorizonCanvas({
         style={{
           imageRendering: "pixelated",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 16%, black 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 16%, black 100%)",
         }}
-        className="w-full h-48 sm:h-56 lg:h-64 object-cover block opacity-95"
+        className="w-full h-64 sm:h-72 lg:h-80 object-cover block opacity-95"
       />
+
+      {/* Crisp Pixel-Styled Floating Speech Bubble above the Two Characters */}
+      <div
+        key={chatIndex}
+        className={`pointer-events-none absolute bottom-[40%] z-20 transition-all duration-300 ${
+          currentChat.speaker === "her"
+            ? "left-[10%] sm:left-[15%]"
+            : "left-[20%] sm:left-[24%]"
+        }`}
+      >
+        <div className="relative px-2.5 py-1 rounded-lg bg-card/95 border border-border shadow-md text-[10px] sm:text-[11px] font-mono font-medium text-foreground whitespace-nowrap animate-in fade-in slide-in-from-bottom-1 duration-200">
+          {currentChat.text}
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-1.5 left-4 w-2.5 h-2.5 rotate-45 bg-card border-r border-b border-border"
+          />
+        </div>
+      </div>
 
       {/* Top-Right Interactive Season Pill (Winter ↔ Autumn) */}
       <button
         type="button"
-        onClick={() =>
-          setSeason((prev) => (prev === "winter" ? "spring" : "winter"))
-        }
+        onClick={(e) => {
+          e.stopPropagation();
+          setSeason((prev) => (prev === "winter" ? "spring" : "winter"));
+        }}
         className="absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/85 hover:bg-card border border-border/80 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase transition-colors cursor-pointer"
         title="Switch pixel-art season"
       >

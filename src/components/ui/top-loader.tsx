@@ -2,18 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 
 /**
- * Editorial initial-load Preloader + lightweight route-change top progress bar.
- * Styled to match the portfolio's monochrome studio aesthetic (zero blur, GPU-only exit).
+ * Editorial initial-load Preloader (smooth typographic reveal, zero progress bar)
+ * + lightweight route-change top indicator.
  */
 export function TopLoader() {
   const pathname = usePathname();
 
   // Initial page-load preloader state
   const [showPreloader, setShowPreloader] = useState(true);
-  const [exiting, setExiting] = useState(false);
-  const [bootProgress, setBootProgress] = useState(12);
 
   // Route-change top bar state
   const [routeLoading, setRouteLoading] = useState(false);
@@ -25,7 +24,7 @@ export function TopLoader() {
     routeTimersRef.current = [];
   };
 
-  // 1. Initial Page Load Preloader (guaranteed completion, never hangs)
+  // 1. Initial Page Load Preloader (longer hold, silky Framer Motion exit)
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -40,17 +39,13 @@ export function TopLoader() {
     const finishPreloader = () => {
       if (finished) return;
       finished = true;
-      setBootProgress(100);
-      window.setTimeout(() => setExiting(true), 140);
-      window.setTimeout(() => setShowPreloader(false), 460);
+      setShowPreloader(false);
     };
 
-    const t1 = window.setTimeout(() => setBootProgress(48), 110);
-    const t2 = window.setTimeout(() => setBootProgress(82), 260);
-    const hardCap = window.setTimeout(finishPreloader, 900);
+    const hardCap = window.setTimeout(finishPreloader, 2200);
 
     const onReady = () => {
-      window.setTimeout(finishPreloader, 360);
+      window.setTimeout(finishPreloader, 1450);
     };
 
     if (document.readyState === "complete") {
@@ -60,8 +55,6 @@ export function TopLoader() {
     }
 
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
       window.clearTimeout(hardCap);
       window.removeEventListener("load", onReady);
     };
@@ -120,47 +113,71 @@ export function TopLoader() {
 
   return (
     <>
-      {/* Initial Editorial Preloader */}
-      {showPreloader && (
-        <div
-          aria-hidden="true"
-          className={`fixed inset-0 z-[99998] flex items-center justify-center bg-background text-foreground transition-all duration-300 ease-out ${
-            exiting
-              ? "opacity-0 -translate-y-2 pointer-events-none"
-              : "opacity-100 translate-y-0"
-          }`}
-        >
-          <div className="w-full max-w-xs px-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-lg bg-foreground text-background flex items-center justify-center font-mono font-bold text-[11px] tracking-tighter shadow-xs">
+      {/* Initial Editorial Preloader (Smooth Typographic Reveal, No Progress Bar) */}
+      <AnimatePresence>
+        {showPreloader && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            exit={{
+              opacity: 0,
+              y: -16,
+              transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+            }}
+            className="fixed inset-0 z-[99998] flex items-center justify-center bg-background text-foreground"
+          >
+            <div className="flex flex-col items-center gap-4 px-6 text-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex items-center justify-center"
+              >
+                <motion.span
+                  animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.1, 0.35] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 rounded-2xl border border-foreground/30"
+                />
+                <span className="w-11 h-11 rounded-2xl bg-foreground text-background flex items-center justify-center font-mono font-bold text-sm tracking-tighter shadow-sm">
                   DR
                 </span>
-                <div className="leading-tight">
-                  <span className="text-xs font-bold font-display block tracking-tight">
+              </motion.div>
+
+              <div className="space-y-1">
+                <div className="overflow-hidden">
+                  <motion.span
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block text-base sm:text-lg font-extrabold font-display tracking-tight"
+                  >
                     Darell Rangga
-                  </span>
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest block">
-                    Portfolio · 2026
-                  </span>
+                  </motion.span>
+                </div>
+
+                <div className="overflow-hidden">
+                  <motion.span
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.28,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block text-[11px] font-mono text-muted-foreground uppercase tracking-[0.22em]"
+                  >
+                    Software Engineer · 2026
+                  </motion.span>
                 </div>
               </div>
-
-              <span className="text-xs font-mono font-bold tabular-nums text-foreground">
-                {String(bootProgress).padStart(2, "0")}%
-              </span>
             </div>
-
-            {/* Hairline 1px Editorial Progress Track */}
-            <div className="w-full h-[2px] rounded-full bg-border overflow-hidden">
-              <div
-                className="h-full bg-foreground transition-[width] duration-200 ease-out"
-                style={{ width: `${bootProgress}%` }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Route-Change Top Bar */}
       {(routeLoading || routeProgress > 0) && (
