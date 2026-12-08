@@ -132,16 +132,17 @@ export function TopLoader() {
               exit={{
                 y: "-100%",
                 transition: {
-                  duration: 0.85,
-                  delay: 0.14,
+                  duration: 0.78,
+                  delay: 0.1,
                   ease: [0.76, 0, 0.24, 1],
                 },
               }}
-              className="absolute inset-x-0 top-0 h-1/2 bg-background overflow-hidden border-b border-sky-400/25"
-            >
-              <div className="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-blue-500/20 blur-3xl" />
-              <div className="absolute -bottom-20 right-1/4 w-64 h-64 rounded-full bg-cyan-400/20 blur-3xl" />
-            </motion.div>
+              className="absolute inset-x-0 top-0 h-1/2 bg-background overflow-hidden border-b border-sky-400/25 will-change-transform"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 28% 100%, rgba(37,99,235,0.22), transparent 55%), radial-gradient(circle at 75% 100%, rgba(14,165,233,0.18), transparent 50%)",
+              }}
+            />
 
             {/* Bottom Split Curtain */}
             <motion.div
@@ -149,31 +150,32 @@ export function TopLoader() {
               exit={{
                 y: "100%",
                 transition: {
-                  duration: 0.85,
-                  delay: 0.14,
+                  duration: 0.78,
+                  delay: 0.1,
                   ease: [0.76, 0, 0.24, 1],
                 },
               }}
-              className="absolute inset-x-0 bottom-0 h-1/2 bg-background overflow-hidden border-t border-teal-400/25"
-            >
-              <div className="absolute -top-24 left-1/3 w-72 h-72 rounded-full bg-teal-400/18 blur-3xl" />
-              <div className="absolute -top-16 right-1/3 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl" />
-            </motion.div>
+              className="absolute inset-x-0 bottom-0 h-1/2 bg-background overflow-hidden border-t border-teal-400/25 will-change-transform"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 32% 0%, rgba(20,184,166,0.2), transparent 55%), radial-gradient(circle at 72% 0%, rgba(245,158,11,0.14), transparent 50%)",
+              }}
+            />
 
             {/* Centerpiece Stage (Fades & scales cleanly right as curtains part) */}
             <motion.div
               initial={{ opacity: 1, scale: 1 }}
               exit={{
                 opacity: 0,
-                scale: 0.92,
-                y: -20,
-                transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                scale: 0.94,
+                y: -16,
+                transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
               }}
-              className="relative z-10 flex h-full w-full items-center justify-center px-6"
+              className="relative z-10 flex h-full w-full items-center justify-center px-6 will-change-transform"
             >
               {/* Subtle Architectural Grid */}
               <div
-                className="pointer-events-none absolute inset-0 opacity-[0.06]"
+                className="pointer-events-none absolute inset-0 opacity-[0.05]"
                 style={{
                   backgroundImage:
                     "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
@@ -181,62 +183,45 @@ export function TopLoader() {
                 }}
               />
 
-              {/* Lively Floating Colored Pixel Blocks & Stars */}
+              {/* Lightweight Floating Colored Pixel Blocks (GPU transform-only) */}
               {[
-                { x: "-140px", y: "-78px", color: "bg-sky-400", size: "w-2 h-2", delay: 0 },
-                { x: "145px", y: "-70px", color: "bg-amber-400", size: "w-2.5 h-2.5", delay: 0.12 },
-                { x: "-120px", y: "74px", color: "bg-teal-400", size: "w-2 h-2", delay: 0.22 },
-                { x: "132px", y: "72px", color: "bg-blue-500", size: "w-2.5 h-2.5", delay: 0.08 },
-                { x: "0px", y: "-112px", color: "bg-rose-400", size: "w-2 h-2", delay: 0.18 },
-                { x: "-180px", y: "10px", color: "bg-cyan-300", size: "w-1.5 h-1.5", delay: 0.28 },
-                { x: "180px", y: "-12px", color: "bg-indigo-400", size: "w-2 h-2", delay: 0.16 },
-                { x: "-76px", y: "-115px", color: "bg-emerald-400", size: "w-1.5 h-1.5", delay: 0.34 },
-                { x: "82px", y: "-108px", color: "bg-violet-400", size: "w-2 h-2", delay: 0.26 },
-                { x: "-175px", y: "-52px", color: "bg-amber-300", size: "w-1.5 h-1.5", delay: 0.4 },
-                { x: "172px", y: "48px", color: "bg-sky-300", size: "w-1.5 h-1.5", delay: 0.32 },
-                { x: "-58px", y: "105px", color: "bg-pink-400", size: "w-2 h-2", delay: 0.36 },
-                { x: "68px", y: "102px", color: "bg-teal-300", size: "w-1.5 h-1.5", delay: 0.2 },
-                { x: "-210px", y: "48px", color: "bg-blue-400", size: "w-2 h-2", delay: 0.44 },
-                { x: "205px", y: "-46px", color: "bg-emerald-300", size: "w-1.5 h-1.5", delay: 0.38 },
-                { x: "0px", y: "118px", color: "bg-cyan-400", size: "w-2 h-2", delay: 0.3 },
+                { x: "-120px", y: "-72px", color: "bg-sky-400", size: "w-2 h-2", delay: 0 },
+                { x: "125px", y: "-66px", color: "bg-amber-400", size: "w-2.5 h-2.5", delay: 0.1 },
+                { x: "-105px", y: "68px", color: "bg-teal-400", size: "w-2 h-2", delay: 0.2 },
+                { x: "115px", y: "66px", color: "bg-blue-500", size: "w-2.5 h-2.5", delay: 0.08 },
+                { x: "0px", y: "-104px", color: "bg-rose-400", size: "w-2 h-2", delay: 0.16 },
+                { x: "-152px", y: "8px", color: "bg-cyan-300", size: "w-1.5 h-1.5", delay: 0.24 },
+                { x: "152px", y: "-10px", color: "bg-indigo-400", size: "w-2 h-2", delay: 0.14 },
+                { x: "0px", y: "108px", color: "bg-emerald-400", size: "w-2 h-2", delay: 0.22 },
               ].map((dot, idx) => (
                 <motion.span
                   key={idx}
                   initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
                   animate={{
-                    opacity: [0, 0.95, 0.55, 0.95],
-                    scale: [0, 1.25, 0.9, 1.1],
+                    opacity: 0.9,
+                    scale: 1,
                     x: dot.x,
                     y: dot.y,
                   }}
                   transition={{
-                    duration: 2.1,
+                    duration: 0.9,
                     delay: dot.delay,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`pointer-events-none absolute ${dot.size} rounded-[2px] ${dot.color}`}
+                  className={`pointer-events-none absolute ${dot.size} rounded-[2px] ${dot.color} will-change-transform`}
                 />
               ))}
 
               <div className="flex flex-col items-center gap-5 text-center">
-                {/* Pixel-Art Logo Crest + Rotating Orbital Pixel Frame */}
+                {/* Pixel-Art Logo Crest */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.82 }}
+                  initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex items-center justify-center"
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative flex items-center justify-center will-change-transform"
                 >
-                  <motion.span
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
-                    className="absolute -inset-3 rounded-2xl border border-dashed border-sky-400/55"
-                  />
-                  <motion.span
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.45, 0.15, 0.45] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-blue-500/35 via-cyan-400/35 to-teal-400/35 blur-sm"
-                  />
-                  <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#0ea5e9] to-[#14b8a6] p-2.5 flex items-center justify-center shadow-lg shadow-blue-500/30 border border-white/20">
+                  <span className="absolute -inset-2.5 rounded-2xl border border-dashed border-sky-400/45" />
+                  <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#0ea5e9] to-[#14b8a6] p-2.5 flex items-center justify-center shadow-lg shadow-blue-500/25 border border-white/20">
                     {/* Crisp 12x12 Pixel-Art Spark & Monogram Crest */}
                     <svg
                       viewBox="0 0 12 12"

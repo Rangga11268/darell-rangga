@@ -442,34 +442,26 @@ export function ExecutiveHub() {
     showToast,
   ]);
 
-  // Active section scroll spy
+  // Active section scroll spy (IntersectionObserver — zero layout thrashing on scroll)
   useEffect(() => {
     const sections = ["overview", "projects", "architecture", "experience", "contact"];
-    const handleScroll = () => {
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 100
-      ) {
-        setActiveSection("contact");
-        return;
-      }
-      const scrollPosition = window.scrollY + 220;
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
           }
         }
-      }
-    };
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
+    );
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -796,7 +788,7 @@ export function ExecutiveHub() {
       {/* DESKTOP TACTILE FLOATING DOCK (directoryyy.com Standard)              */}
       {/* ===================================================================== */}
       <div
-        className={`hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-2xl items-center gap-3 font-mono text-xs transform-gpu select-none transition-all duration-300 ease-out ${
+        className={`hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-2xl items-center gap-3 font-mono text-xs transform-gpu will-change-transform select-none transition-all duration-300 ease-out ${
           isFooterVisible ? "opacity-0 translate-y-8 pointer-events-none" : "opacity-100 translate-y-0"
         }`}
       >
@@ -853,7 +845,7 @@ export function ExecutiveHub() {
       {/* ===================================================================== */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className={`lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100vw-20px)] w-max z-40 px-2 py-1.5 rounded-full bg-card/95 border border-border/80 shadow-xl flex items-center gap-0.5 overflow-x-auto no-scrollbar transition-all duration-300 ease-out ${
+        className={`lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100vw-20px)] w-max z-40 px-2 py-1.5 rounded-full bg-card/95 border border-border/80 shadow-xl flex items-center gap-0.5 overflow-x-auto no-scrollbar transform-gpu will-change-transform transition-all duration-300 ease-out ${
           isFooterVisible ? "opacity-0 translate-y-8 pointer-events-none" : "opacity-100 translate-y-0"
         }`}
       >

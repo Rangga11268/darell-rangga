@@ -107,29 +107,54 @@ export function PixelHorizonCanvas({
     let tick = 0;
     let lastFrame = 0;
 
+    // Pre-cache gradients once per effect lifecycle (avoids 20+ allocations/sec)
+    const skyBannerGrad = ctx.createLinearGradient(0, 0, 0, H);
+    if (isDark) {
+      skyBannerGrad.addColorStop(0, "#090f24");
+      skyBannerGrad.addColorStop(0.55, "#0e1a36");
+      skyBannerGrad.addColorStop(1, "#070b16");
+    } else {
+      skyBannerGrad.addColorStop(0, "#7dd3fc");
+      skyBannerGrad.addColorStop(0.55, "#bae6fd");
+      skyBannerGrad.addColorStop(1, "#eef2f6");
+    }
+
+    const auroraGrad = ctx.createLinearGradient(0, 12, W, 38);
+    auroraGrad.addColorStop(0, "rgba(56, 189, 248, 0.08)");
+    auroraGrad.addColorStop(0.5, "rgba(45, 212, 191, 0.12)");
+    auroraGrad.addColorStop(1, "rgba(99, 102, 241, 0.08)");
+
+    const wfSkyGrad = ctx.createLinearGradient(0, 0, 0, 62);
+    if (isDark) {
+      wfSkyGrad.addColorStop(0, "#06080f");
+      wfSkyGrad.addColorStop(0.55, "#0b1120");
+      wfSkyGrad.addColorStop(1, "#162033");
+    } else {
+      wfSkyGrad.addColorStop(0, "#e0f2fe");
+      wfSkyGrad.addColorStop(0.55, "#dbeafe");
+      wfSkyGrad.addColorStop(1, "#bfdbfe");
+    }
+
+    const wfGrad = ctx.createLinearGradient(0, 30, 0, 88);
+    if (season === "spring") {
+      wfGrad.addColorStop(0, isDark ? "#0f766e" : "#0d9488");
+      wfGrad.addColorStop(0.5, isDark ? "#14b8a6" : "#2dd4bf");
+      wfGrad.addColorStop(0.85, "#5eead4");
+      wfGrad.addColorStop(1, "#ccfbf1");
+    } else {
+      wfGrad.addColorStop(0, isDark ? "#1d4ed8" : "#0284c7");
+      wfGrad.addColorStop(0.45, isDark ? "#0284c7" : "#0ea5e9");
+      wfGrad.addColorStop(0.85, "#38bdf8");
+      wfGrad.addColorStop(1, "#e0f2fe");
+    }
+
     const drawFrame = (t: number) => {
       if (variant === "sky") {
-        // Sky gradient with atmospheric color, feathered into page background at bottom
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-        if (isDark) {
-          skyGrad.addColorStop(0, "#090f24");
-          skyGrad.addColorStop(0.55, "#0e1a36");
-          skyGrad.addColorStop(1, "#070b16");
-        } else {
-          skyGrad.addColorStop(0, "#7dd3fc");
-          skyGrad.addColorStop(0.55, "#bae6fd");
-          skyGrad.addColorStop(1, "#eef2f6");
-        }
-        ctx.fillStyle = skyGrad;
+        ctx.fillStyle = skyBannerGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Subtle pixel aurora band in Dark Mode / warm horizon glow in Light Mode
         if (isDark) {
-          const aurora = ctx.createLinearGradient(0, 12, W, 38);
-          aurora.addColorStop(0, "rgba(56, 189, 248, 0.08)");
-          aurora.addColorStop(0.5, "rgba(45, 212, 191, 0.12)");
-          aurora.addColorStop(1, "rgba(99, 102, 241, 0.08)");
-          ctx.fillStyle = aurora;
+          ctx.fillStyle = auroraGrad;
           ctx.fillRect(0, 10, W, 30);
         }
 
@@ -208,18 +233,8 @@ export function PixelHorizonCanvas({
         return;
       }
 
-      // 1. Sky backdrop (blended seamlessly with BackgroundController)
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, 62);
-      if (isDark) {
-        skyGrad.addColorStop(0, "#06080f");
-        skyGrad.addColorStop(0.55, "#0b1120");
-        skyGrad.addColorStop(1, "#162033");
-      } else {
-        skyGrad.addColorStop(0, "#e0f2fe");
-        skyGrad.addColorStop(0.55, "#dbeafe");
-        skyGrad.addColorStop(1, "#bfdbfe");
-      }
-      ctx.fillStyle = skyGrad;
+      // 1. Sky backdrop (cached gradient)
+      ctx.fillStyle = wfSkyGrad;
       ctx.fillRect(0, 0, W, H);
 
       // 2. Twinkling pixel stars (dark mode) / faint sunbeams (light mode)
@@ -284,20 +299,6 @@ export function PixelHorizonCanvas({
       ctx.fillRect(146, 29, 94, 2);
 
       // 6. Colored Cascading Pixel Waterfall (Center x: 94..146, y: 30..88)
-      const wfGrad = ctx.createLinearGradient(0, 30, 0, 88);
-      if (season === "spring") {
-        // Turquoise / Emerald Alpine Waterfall
-        wfGrad.addColorStop(0, isDark ? "#0f766e" : "#0d9488");
-        wfGrad.addColorStop(0.5, isDark ? "#14b8a6" : "#2dd4bf");
-        wfGrad.addColorStop(0.85, "#5eead4");
-        wfGrad.addColorStop(1, "#ccfbf1");
-      } else {
-        // Cobalt / Cyan / Ice-Blue Waterfall
-        wfGrad.addColorStop(0, isDark ? "#1d4ed8" : "#0284c7");
-        wfGrad.addColorStop(0.45, isDark ? "#0284c7" : "#0ea5e9");
-        wfGrad.addColorStop(0.85, "#38bdf8");
-        wfGrad.addColorStop(1, "#e0f2fe");
-      }
       ctx.fillStyle = wfGrad;
       ctx.fillRect(94, 30, 52, 58);
 
@@ -498,7 +499,7 @@ export function PixelHorizonCanvas({
     const loop = (now: number) => {
       rafId = window.requestAnimationFrame(loop);
       if (!isVisible) return;
-      if (now - lastFrame < 40) return; // ~25 FPS crisp retro cadence
+      if (now - lastFrame < 50) return; // ~20 FPS crisp retro cadence (mobile-friendly)
       lastFrame = now;
       tick += 1;
       drawFrame(tick);
@@ -523,14 +524,12 @@ export function PixelHorizonCanvas({
           width={W}
           height={H}
           aria-hidden="true"
-          style={{
-            imageRendering: "pixelated",
-            maskImage:
-              "linear-gradient(to bottom, black 0%, black 62%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 0%, black 62%, transparent 100%)",
-          }}
+          style={{ imageRendering: "pixelated" }}
           className="w-full h-28 sm:h-32 lg:h-36 object-cover block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent"
         />
         {children && (
           <div className="relative z-10 -mt-28 sm:-mt-32 lg:-mt-36 h-28 sm:h-32 lg:h-36 px-4 sm:px-6 flex items-center justify-between">
@@ -550,20 +549,19 @@ export function PixelHorizonCanvas({
       className="relative w-full overflow-hidden bg-transparent cursor-pointer select-none group"
       title={isId ? "Klik untuk ganti obrolan" : "Click to cycle chat"}
     >
-      {/* Procedural Pixel-Art Waterfall Canvas full-bleed & feathered into background */}
+      {/* Procedural Pixel-Art Waterfall Canvas full-bleed */}
       <canvas
         ref={canvasRef}
         width={W}
         height={H}
         aria-hidden="true"
-        style={{
-          imageRendering: "pixelated",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 16%, black 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 16%, black 100%)",
-        }}
+        style={{ imageRendering: "pixelated" }}
         className="w-full h-60 sm:h-72 lg:h-80 object-cover object-[42%_center] sm:object-center block opacity-95"
+      />
+      {/* Lightweight CSS top feather overlay (avoids per-frame canvas mask compositing on mobile) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent"
       />
 
       {/* Crisp Pixel-Styled Floating Speech Bubble above the Two Characters */}
