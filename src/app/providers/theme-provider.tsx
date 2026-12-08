@@ -1,7 +1,28 @@
 "use client"
 
 import * as React from "react"
-import { ThemeProvider as NextThemesProvider } from "next-themes"
+import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
+
+function getTimeBasedTheme(): "light" | "dark" {
+  const hour = new Date().getHours();
+  return hour >= 6 && hour < 18 ? "light" : "dark";
+}
+
+function AutoTimeThemeSync() {
+  const { setTheme } = useTheme();
+
+  React.useEffect(() => {
+    const syncTheme = () => {
+      if (sessionStorage.getItem("theme-manual") === "1") return;
+      setTheme(getTimeBasedTheme());
+    };
+    syncTheme();
+    const interval = window.setInterval(syncTheme, 60_000);
+    return () => window.clearInterval(interval);
+  }, [setTheme]);
+
+  return null;
+}
 
 export function ThemeProvider({
   children,
@@ -17,5 +38,16 @@ export function ThemeProvider({
     return <>{children}</>;
   }
 
-  return <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange {...props}>{children}</NextThemesProvider>
+  return (
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme={getTimeBasedTheme()}
+      enableSystem={false}
+      disableTransitionOnChange
+      {...props}
+    >
+      <AutoTimeThemeSync />
+      {children}
+    </NextThemesProvider>
+  );
 }

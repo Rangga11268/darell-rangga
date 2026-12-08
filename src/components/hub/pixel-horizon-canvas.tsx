@@ -16,8 +16,200 @@ interface Particle {
 }
 
 const W = 240;
-const SKY_H = 68;
+const SKY_H = 104;
 const WATERFALL_H = 112;
+
+interface SkyState {
+  phaseLabel: string;
+  timeStr: string;
+  isNightSky: boolean;
+  starAlpha: number;
+  sunX: number;
+  sunY: number;
+  moonX: number;
+  moonY: number;
+  top: string;
+  mid: string;
+  bot: string;
+  ridgeBack: string;
+  ridgeFront: string;
+  cloud: string;
+  showBirds: boolean;
+}
+
+function getSolarSkyState(now: Date, isDark: boolean, isId: boolean): SkyState {
+  const h = now.getHours();
+  const m = now.getMinutes();
+  const hourFloat = h + m / 60;
+  const timeStr = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+
+  // Parabolic sun arc: 05:30 (left) -> 12:00 (top) -> 18:30 (right)
+  const dayProg = Math.min(1, Math.max(0, (hourFloat - 5.5) / 13));
+  const sunX = Math.round(24 + dayProg * 192);
+  const sunY = Math.round(74 - Math.sin(dayProg * Math.PI) * 56);
+
+  // Parabolic moon arc: 18:00 (left) -> 00:00 (top) -> 06:00 (right)
+  const nightHour = hourFloat >= 18 ? hourFloat - 18 : hourFloat + 6;
+  const nightProg = Math.min(1, Math.max(0, nightHour / 12));
+  const moonX = Math.round(28 + nightProg * 184);
+  const moonY = Math.round(68 - Math.sin(nightProg * Math.PI) * 48);
+
+  // Respect manual theme override if user toggled opposite of real clock
+  const clockIsNight = hourFloat >= 18 || hourFloat < 5.5;
+  if (isDark && !clockIsNight) {
+    return {
+      phaseLabel: isId ? "Malam (Manual)" : "Night (Manual)",
+      timeStr,
+      isNightSky: true,
+      starAlpha: 1,
+      sunX,
+      sunY,
+      moonX: 186,
+      moonY: 22,
+      top: "#090f24",
+      mid: "#0e1a36",
+      bot: "#070b16",
+      ridgeBack: "#0f1c36",
+      ridgeFront: "#091122",
+      cloud: "rgba(125, 211, 252, 0.16)",
+      showBirds: false,
+    };
+  }
+  if (!isDark && clockIsNight) {
+    return {
+      phaseLabel: isId ? "Pagi (Manual)" : "Morning (Manual)",
+      timeStr,
+      isNightSky: false,
+      starAlpha: 0,
+      sunX: 84,
+      sunY: 28,
+      moonX,
+      moonY,
+      top: "#38bdf8",
+      mid: "#bae6fd",
+      bot: "#eef2f6",
+      ridgeBack: "#93c5fd",
+      ridgeFront: "#64748b",
+      cloud: "rgba(255, 255, 255, 0.92)",
+      showBirds: true,
+    };
+  }
+
+  // Real-time 6 atmospheric phases
+  if (hourFloat >= 5.5 && hourFloat < 7.5) {
+    return {
+      phaseLabel: isId ? "Subuh" : "Dawn",
+      timeStr,
+      isNightSky: false,
+      starAlpha: 0.3,
+      sunX,
+      sunY,
+      moonX,
+      moonY,
+      top: "#312e81",
+      mid: "#f472b6",
+      bot: "#fed7aa",
+      ridgeBack: "#7c3aed",
+      ridgeFront: "#334155",
+      cloud: "rgba(254, 215, 170, 0.75)",
+      showBirds: true,
+    };
+  }
+  if (hourFloat >= 7.5 && hourFloat < 11) {
+    return {
+      phaseLabel: isId ? "Pagi" : "Morning",
+      timeStr,
+      isNightSky: false,
+      starAlpha: 0,
+      sunX,
+      sunY,
+      moonX,
+      moonY,
+      top: "#38bdf8",
+      mid: "#bae6fd",
+      bot: "#eef2f6",
+      ridgeBack: "#93c5fd",
+      ridgeFront: "#64748b",
+      cloud: "rgba(255, 255, 255, 0.92)",
+      showBirds: true,
+    };
+  }
+  if (hourFloat >= 11 && hourFloat < 15) {
+    return {
+      phaseLabel: isId ? "Siang" : "Noon",
+      timeStr,
+      isNightSky: false,
+      starAlpha: 0,
+      sunX,
+      sunY,
+      moonX,
+      moonY,
+      top: "#0284c7",
+      mid: "#7dd3fc",
+      bot: "#eef2f6",
+      ridgeBack: "#60a5fa",
+      ridgeFront: "#475569",
+      cloud: "rgba(255, 255, 255, 0.95)",
+      showBirds: true,
+    };
+  }
+  if (hourFloat >= 15 && hourFloat < 17.25) {
+    return {
+      phaseLabel: isId ? "Sore" : "Afternoon",
+      timeStr,
+      isNightSky: false,
+      starAlpha: 0,
+      sunX,
+      sunY,
+      moonX,
+      moonY,
+      top: "#2563eb",
+      mid: "#93c5fd",
+      bot: "#fde68a",
+      ridgeBack: "#64748b",
+      ridgeFront: "#334155",
+      cloud: "rgba(254, 243, 199, 0.88)",
+      showBirds: true,
+    };
+  }
+  if (hourFloat >= 17.25 && hourFloat < 18.75) {
+    return {
+      phaseLabel: isId ? "Senja" : "Dusk",
+      timeStr,
+      isNightSky: true,
+      starAlpha: 0.45,
+      sunX,
+      sunY,
+      moonX,
+      moonY,
+      top: "#1e1b4b",
+      mid: "#be185d",
+      bot: "#ea580c",
+      ridgeBack: "#4c1d95",
+      ridgeFront: "#1e293b",
+      cloud: "rgba(251, 146, 60, 0.42)",
+      showBirds: false,
+    };
+  }
+
+  return {
+    phaseLabel: isId ? "Malam" : "Night",
+    timeStr,
+    isNightSky: true,
+    starAlpha: 1,
+    sunX,
+    sunY,
+    moonX,
+    moonY,
+    top: "#090f24",
+    mid: "#0e1a36",
+    bot: "#070b16",
+    ridgeBack: "#0f1c36",
+    ridgeFront: "#091122",
+    cloud: "rgba(125, 211, 252, 0.16)",
+    showBirds: false,
+  };
+}
 
 /**
  * Lightweight procedural pixel-art waterfall horizon rendered on a pixelated
@@ -41,7 +233,15 @@ export function PixelHorizonCanvas({
   const isDark = resolvedTheme !== "light";
   const [season, setSeason] = useState<Season>("winter");
   const [chatIndex, setChatIndex] = useState(0);
+  const [now, setNow] = useState<Date>(() => new Date());
   const H = variant === "waterfall" ? WATERFALL_H : SKY_H;
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const skyState = getSolarSkyState(now, isDark, isId);
 
   const dialogues = isId
     ? [
@@ -109,31 +309,19 @@ export function PixelHorizonCanvas({
 
     // Pre-cache gradients once per effect lifecycle (avoids 20+ allocations/sec)
     const skyBannerGrad = ctx.createLinearGradient(0, 0, 0, H);
-    if (isDark) {
-      skyBannerGrad.addColorStop(0, "#090f24");
-      skyBannerGrad.addColorStop(0.55, "#0e1a36");
-      skyBannerGrad.addColorStop(1, "#070b16");
-    } else {
-      skyBannerGrad.addColorStop(0, "#7dd3fc");
-      skyBannerGrad.addColorStop(0.55, "#bae6fd");
-      skyBannerGrad.addColorStop(1, "#eef2f6");
-    }
+    skyBannerGrad.addColorStop(0, skyState.top);
+    skyBannerGrad.addColorStop(0.55, skyState.mid);
+    skyBannerGrad.addColorStop(1, skyState.bot);
 
-    const auroraGrad = ctx.createLinearGradient(0, 12, W, 38);
+    const auroraGrad = ctx.createLinearGradient(0, 14, W, 52);
     auroraGrad.addColorStop(0, "rgba(56, 189, 248, 0.08)");
-    auroraGrad.addColorStop(0.5, "rgba(45, 212, 191, 0.12)");
+    auroraGrad.addColorStop(0.5, "rgba(45, 212, 191, 0.13)");
     auroraGrad.addColorStop(1, "rgba(99, 102, 241, 0.08)");
 
     const wfSkyGrad = ctx.createLinearGradient(0, 0, 0, 62);
-    if (isDark) {
-      wfSkyGrad.addColorStop(0, "#06080f");
-      wfSkyGrad.addColorStop(0.55, "#0b1120");
-      wfSkyGrad.addColorStop(1, "#162033");
-    } else {
-      wfSkyGrad.addColorStop(0, "#e0f2fe");
-      wfSkyGrad.addColorStop(0.55, "#dbeafe");
-      wfSkyGrad.addColorStop(1, "#bfdbfe");
-    }
+    wfSkyGrad.addColorStop(0, skyState.top);
+    wfSkyGrad.addColorStop(0.55, skyState.mid);
+    wfSkyGrad.addColorStop(1, skyState.bot);
 
     const wfGrad = ctx.createLinearGradient(0, 30, 0, 88);
     if (season === "spring") {
@@ -153,26 +341,28 @@ export function PixelHorizonCanvas({
         ctx.fillStyle = skyBannerGrad;
         ctx.fillRect(0, 0, W, H);
 
-        if (isDark) {
+        if (skyState.isNightSky) {
           ctx.fillStyle = auroraGrad;
-          ctx.fillRect(0, 10, W, 30);
+          ctx.fillRect(0, 12, W, 42);
         }
 
-        if (isDark) {
+        if (skyState.starAlpha > 0) {
           // Twinkling stars (ice-blue & warm starlight)
           for (let i = 0; i < stars.length; i++) {
             const s = stars[i];
-            const b = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.04 + s.phase));
+            const b = (0.3 + 0.7 * Math.abs(Math.sin(t * 0.04 + s.phase))) * skyState.starAlpha;
             ctx.fillStyle =
               i % 4 === 0
                 ? `rgba(253, 224, 71, ${b.toFixed(2)})`
                 : `rgba(186, 230, 253, ${b.toFixed(2)})`;
-            ctx.fillRect(s.x, (s.y * 2.1) % (H - 8), 1, 1);
+            ctx.fillRect(s.x, (s.y * 2.7) % (H - 28), 1, 1);
           }
+        }
 
-          // Pixel Moon + Soft Sky-Blue Halo
-          const mx = 192;
-          const my = 20;
+        if (skyState.isNightSky) {
+          // Moving Pixel Moon along real-time night arc
+          const mx = skyState.moonX;
+          const my = skyState.moonY;
           ctx.fillStyle = "rgba(125, 211, 252, 0.16)";
           ctx.fillRect(mx - 8, my - 8, 17, 17);
           ctx.fillStyle = "#fef9c3";
@@ -183,9 +373,9 @@ export function PixelHorizonCanvas({
           ctx.fillRect(mx + 1, my - 2, 2, 2);
           ctx.fillRect(mx - 2, my + 1, 1, 2);
         } else {
-          // Warm Pixel Sun + Rays
-          const sx = 192;
-          const sy = 20;
+          // Moving Pixel Sun along real-time day arc (East -> Noon -> West)
+          const sx = skyState.sunX;
+          const sy = skyState.sunY;
           const pulse = Math.sin(t * 0.05) > 0 ? 1 : 0;
           ctx.fillStyle = "rgba(251, 191, 36, 0.28)";
           ctx.fillRect(sx - 9 - pulse, sy - 9 - pulse, 19 + pulse * 2, 19 + pulse * 2);
@@ -197,39 +387,65 @@ export function PixelHorizonCanvas({
           ctx.fillRect(sx - 2, sy - 6, 5, 13);
         }
 
-        // Drifting Pixel Clouds
+        // Drifting Multi-Layer Pixel Clouds
         const clouds = [
-          { x: 26, y: 18, w: 26, speed: 0.09 },
-          { x: 96, y: 28, w: 34, speed: 0.06 },
-          { x: 148, y: 12, w: 22, speed: 0.11 },
+          { x: 20, y: 24, w: 28, speed: 0.08 },
+          { x: 88, y: 40, w: 36, speed: 0.05 },
+          { x: 146, y: 18, w: 24, speed: 0.1 },
+          { x: 196, y: 34, w: 26, speed: 0.07 },
         ];
         for (const c of clouds) {
-          const cx = ((c.x + t * c.speed) % (W + 40)) - 20;
-          ctx.fillStyle = isDark
-            ? "rgba(125, 211, 252, 0.18)"
-            : "rgba(255, 255, 255, 0.92)";
+          const cx = ((c.x + t * c.speed) % (W + 44)) - 22;
+          ctx.fillStyle = skyState.cloud;
           ctx.fillRect(cx | 0, c.y, c.w, 6);
           ctx.fillRect((cx + 4) | 0, c.y - 3, c.w - 8, 4);
           ctx.fillRect((cx + 8) | 0, c.y - 5, c.w - 16, 3);
         }
 
+        // Daytime gliding pixel birds
+        if (skyState.showBirds) {
+          const wing = Math.floor(t / 6) % 2;
+          ctx.fillStyle = isDark ? "#cbd5e1" : "#334155";
+          for (let b = 0; b < 3; b++) {
+            const bx = ((34 + b * 48 + t * 0.18) % (W + 20)) - 10;
+            const by = 28 + b * 9 + wing;
+            ctx.fillRect(bx | 0, by, 1, 1);
+            ctx.fillRect((bx + 2) | 0, by, 1, 1);
+            ctx.fillRect((bx + 1) | 0, by + (wing ? -1 : 1), 1, 1);
+          }
+        }
+
         // Subtle drifting sparkles / snow
-        ctx.fillStyle = isDark
-          ? "rgba(186, 230, 253, 0.65)"
-          : "rgba(255, 255, 255, 0.75)";
-        for (let i = 0; i < 18; i++) {
+        ctx.fillStyle = skyState.isNightSky
+          ? "rgba(186, 230, 253, 0.6)"
+          : "rgba(255, 255, 255, 0.65)";
+        for (let i = 0; i < 16; i++) {
           const f = flakes[i];
           const fx = (f.x + t * f.vx + W) % W;
-          const fy = (f.y + t * (f.vy * 0.6)) % H;
+          const fy = (f.y + t * (f.vy * 0.6)) % (H - 12);
           ctx.fillRect(fx | 0, fy | 0, 1, 1);
         }
 
-        // Colored distant mountain horizon ridge
-        ctx.fillStyle = isDark ? "#0f1c36" : "#93c5fd";
-        ctx.fillRect(0, H - 8, W, 8);
-        ctx.fillRect(14, H - 12, 42, 4);
-        ctx.fillRect(92, H - 11, 56, 3);
-        ctx.fillRect(174, H - 13, 48, 5);
+        // Extended Layered Mountain Ridge + Pine Silhouettes at Bottom
+        ctx.fillStyle = skyState.ridgeBack;
+        ctx.fillRect(0, H - 16, W, 16);
+        ctx.fillRect(10, H - 24, 48, 8);
+        ctx.fillRect(82, H - 22, 62, 6);
+        ctx.fillRect(166, H - 26, 56, 10);
+
+        ctx.fillStyle = skyState.ridgeFront;
+        ctx.fillRect(0, H - 9, W, 9);
+        ctx.fillRect(28, H - 14, 34, 5);
+        ctx.fillRect(114, H - 13, 44, 4);
+        ctx.fillRect(184, H - 15, 38, 6);
+
+        const skyPines = [14, 24, 46, 72, 128, 152, 192, 214, 228];
+        for (const px of skyPines) {
+          const py = H - 9;
+          ctx.fillRect(px, py - 7, 2, 7);
+          ctx.fillRect(px - 2, py - 5, 6, 2);
+          ctx.fillRect(px - 3, py - 3, 8, 3);
+        }
         return;
       }
 
@@ -237,27 +453,27 @@ export function PixelHorizonCanvas({
       ctx.fillStyle = wfSkyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Twinkling pixel stars (dark mode) / faint sunbeams (light mode)
-      for (const s of stars) {
-        const b = 0.25 + 0.7 * Math.abs(Math.sin(t * 0.04 + s.phase));
-        ctx.fillStyle = isDark
-          ? `rgba(224, 242, 254, ${b.toFixed(2)})`
-          : `rgba(255, 255, 255, ${(b * 0.45).toFixed(2)})`;
-        ctx.fillRect(s.x, s.y, 1, 1);
+      // 2. Twinkling pixel stars (night/dusk) / faint sunbeams (day)
+      if (skyState.starAlpha > 0) {
+        for (const s of stars) {
+          const b = (0.25 + 0.7 * Math.abs(Math.sin(t * 0.04 + s.phase))) * skyState.starAlpha;
+          ctx.fillStyle = `rgba(224, 242, 254, ${b.toFixed(2)})`;
+          ctx.fillRect(s.x, s.y, 1, 1);
+        }
       }
 
-      // 3. Glowing Pixel Moon (Dark) / Warm Pixel Sun (Light)
-      const mx = 186;
-      const my = 16;
-      ctx.fillStyle = isDark ? "rgba(186, 230, 253, 0.14)" : "rgba(251, 191, 36, 0.25)";
+      // 3. Glowing Pixel Moon / Sun synced with real-time arc
+      const mx = skyState.isNightSky ? skyState.moonX : skyState.sunX;
+      const my = Math.min(24, Math.max(10, Math.round((skyState.isNightSky ? skyState.moonY : skyState.sunY) * 0.45)));
+      ctx.fillStyle = skyState.isNightSky ? "rgba(186, 230, 253, 0.14)" : "rgba(251, 191, 36, 0.28)";
       ctx.fillRect(mx - 7, my - 7, 15, 15);
-      ctx.fillStyle = isDark ? "#f8fafc" : "#fde047";
+      ctx.fillStyle = skyState.isNightSky ? "#f8fafc" : "#fde047";
       ctx.fillRect(mx - 4, my - 4, 9, 9);
       ctx.fillRect(mx - 5, my - 2, 11, 5);
       ctx.fillRect(mx - 2, my - 5, 5, 11);
 
       // 3b. Distant layered mountain ridge
-      ctx.fillStyle = isDark ? "#0f172a" : "#93c5fd";
+      ctx.fillStyle = skyState.ridgeBack;
       ctx.fillRect(0, 30, W, 18);
       ctx.fillRect(16, 24, 34, 6);
       ctx.fillRect(62, 22, 42, 8);
@@ -511,7 +727,25 @@ export function PixelHorizonCanvas({
       observer.disconnect();
       window.cancelAnimationFrame(rafId);
     };
-  }, [isDark, season, variant, H]);
+  }, [
+    isDark,
+    season,
+    variant,
+    H,
+    skyState.top,
+    skyState.mid,
+    skyState.bot,
+    skyState.isNightSky,
+    skyState.starAlpha,
+    skyState.sunX,
+    skyState.sunY,
+    skyState.moonX,
+    skyState.moonY,
+    skyState.cloud,
+    skyState.ridgeBack,
+    skyState.ridgeFront,
+    skyState.showBirds,
+  ]);
 
   if (variant === "sky") {
     return (
@@ -525,14 +759,17 @@ export function PixelHorizonCanvas({
           height={H}
           aria-hidden="true"
           style={{ imageRendering: "pixelated" }}
-          className="w-full h-28 sm:h-32 lg:h-36 object-cover block"
+          className="w-full h-44 sm:h-52 lg:h-60 object-cover block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-background to-transparent"
         />
+        <span className="pointer-events-none absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/80 border border-border/75 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase">
+          {skyState.timeStr} · {skyState.phaseLabel}
+        </span>
         {children && (
-          <div className="relative z-10 -mt-28 sm:-mt-32 lg:-mt-36 h-28 sm:h-32 lg:h-36 px-4 sm:px-6 flex items-center justify-between">
+          <div className="relative z-10 -mt-44 sm:-mt-52 lg:-mt-60 h-44 sm:h-52 lg:h-60 px-4 sm:px-6 flex items-center justify-between">
             {children}
           </div>
         )}

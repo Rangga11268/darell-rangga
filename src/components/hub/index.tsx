@@ -271,6 +271,7 @@ export function ExecutiveHub() {
         group: isId ? "Aksi Cepat" : "Quick Actions",
         title: isId ? "Ganti Tema (Gelap / Terang)" : "Toggle Theme (Dark / Light)",
         action: () => {
+          sessionStorage.setItem("theme-manual", "1");
           setTheme(isDark ? "light" : "dark");
           showToast(isDark ? "Light Mode" : "Dark Mode");
         },
@@ -393,6 +394,7 @@ export function ExecutiveHub() {
       if (key === "t" && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         playMicroTick();
+        sessionStorage.setItem("theme-manual", "1");
         setTheme(isDark ? "light" : "dark");
         showToast(
           isDark
@@ -1021,6 +1023,7 @@ export function ExecutiveHub() {
                   <button
                     onClick={() => {
                       playMicroTick();
+                      sessionStorage.setItem("theme-manual", "1");
                       setTheme(isDark ? "light" : "dark");
                     }}
                     className="p-1 rounded hover:bg-muted text-foreground transition-colors cursor-pointer"
