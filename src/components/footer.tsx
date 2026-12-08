@@ -44,8 +44,8 @@ export function Footer() {
 
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 {isId
-                  ? "Biasanya lagi dengerin Linkin Park 8-bit, nonton Liverpool FC, main sama kucing, atau ngeracik kopi sambil baca arsitektur sistem baru."
-                  : "Usually spinning 8-bit Linkin Park, cheering on Liverpool FC, petting cats, or sketching resilient systems over double espresso."}
+                  ? "Kalau lagi jauh dari layar, biasanya saya nyeduh kopi, muter lagu Linkin Park, nonton Liverpool, atau main bareng kucing sebelum balik ngulik sistem lagi."
+                  : "Off the clock, you’ll usually find me brewing a fresh cup, spinning Linkin Park, catching a Liverpool match, or hanging out with my cats before diving back into system design."}
               </p>
 
               <div className="pt-2 flex items-center gap-2.5 sm:gap-3">
