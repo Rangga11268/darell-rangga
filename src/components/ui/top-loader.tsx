@@ -42,10 +42,10 @@ export function TopLoader() {
       setShowPreloader(false);
     };
 
-    const hardCap = window.setTimeout(finishPreloader, 2200);
+    const hardCap = window.setTimeout(finishPreloader, 3000);
 
     const onReady = () => {
-      window.setTimeout(finishPreloader, 1450);
+      window.setTimeout(finishPreloader, 2200);
     };
 
     if (document.readyState === "complete") {
@@ -181,66 +181,96 @@ export function TopLoader() {
                 }}
               />
 
-              {/* Lively Floating Colored Pixel Sparkles */}
+              {/* Lively Floating Colored Pixel Blocks & Stars */}
               {[
-                { x: "-130px", y: "-70px", color: "bg-sky-400", delay: 0 },
-                { x: "135px", y: "-62px", color: "bg-amber-400", delay: 0.15 },
-                { x: "-115px", y: "68px", color: "bg-teal-400", delay: 0.25 },
-                { x: "125px", y: "64px", color: "bg-blue-500", delay: 0.1 },
-                { x: "0px", y: "-98px", color: "bg-rose-400", delay: 0.2 },
-                { x: "-165px", y: "8px", color: "bg-cyan-300", delay: 0.3 },
-                { x: "165px", y: "-8px", color: "bg-indigo-400", delay: 0.18 },
+                { x: "-140px", y: "-78px", color: "bg-sky-400", size: "w-2 h-2", delay: 0 },
+                { x: "145px", y: "-70px", color: "bg-amber-400", size: "w-2.5 h-2.5", delay: 0.12 },
+                { x: "-120px", y: "74px", color: "bg-teal-400", size: "w-2 h-2", delay: 0.22 },
+                { x: "132px", y: "72px", color: "bg-blue-500", size: "w-2.5 h-2.5", delay: 0.08 },
+                { x: "0px", y: "-112px", color: "bg-rose-400", size: "w-2 h-2", delay: 0.18 },
+                { x: "-180px", y: "10px", color: "bg-cyan-300", size: "w-1.5 h-1.5", delay: 0.28 },
+                { x: "180px", y: "-12px", color: "bg-indigo-400", size: "w-2 h-2", delay: 0.16 },
+                { x: "-76px", y: "-115px", color: "bg-emerald-400", size: "w-1.5 h-1.5", delay: 0.34 },
+                { x: "82px", y: "-108px", color: "bg-violet-400", size: "w-2 h-2", delay: 0.26 },
+                { x: "-175px", y: "-52px", color: "bg-amber-300", size: "w-1.5 h-1.5", delay: 0.4 },
+                { x: "172px", y: "48px", color: "bg-sky-300", size: "w-1.5 h-1.5", delay: 0.32 },
+                { x: "-58px", y: "105px", color: "bg-pink-400", size: "w-2 h-2", delay: 0.36 },
+                { x: "68px", y: "102px", color: "bg-teal-300", size: "w-1.5 h-1.5", delay: 0.2 },
+                { x: "-210px", y: "48px", color: "bg-blue-400", size: "w-2 h-2", delay: 0.44 },
+                { x: "205px", y: "-46px", color: "bg-emerald-300", size: "w-1.5 h-1.5", delay: 0.38 },
+                { x: "0px", y: "118px", color: "bg-cyan-400", size: "w-2 h-2", delay: 0.3 },
               ].map((dot, idx) => (
                 <motion.span
                   key={idx}
                   initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
                   animate={{
-                    opacity: [0, 0.95, 0.65, 0.95],
-                    scale: [0, 1.2, 0.9, 1.1],
+                    opacity: [0, 0.95, 0.55, 0.95],
+                    scale: [0, 1.25, 0.9, 1.1],
                     x: dot.x,
                     y: dot.y,
                   }}
                   transition={{
-                    duration: 1.6,
+                    duration: 2.1,
                     delay: dot.delay,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`pointer-events-none absolute w-2 h-2 rounded-[2px] ${dot.color}`}
+                  className={`pointer-events-none absolute ${dot.size} rounded-[2px] ${dot.color}`}
                 />
               ))}
 
               <div className="flex flex-col items-center gap-5 text-center">
-                {/* Colorful Gradient DR Badge + Rotating Orbital Ring */}
+                {/* Pixel-Art Logo Crest + Rotating Orbital Pixel Frame */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.82 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   className="relative flex items-center justify-center"
                 >
                   <motion.span
                     animate={{ rotate: 360 }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                    className="absolute -inset-2.5 rounded-2xl border border-dashed border-sky-400/50"
+                    transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+                    className="absolute -inset-3 rounded-2xl border border-dashed border-sky-400/55"
                   />
                   <motion.span
-                    animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0.15, 0.45] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-blue-500/30 via-cyan-400/30 to-teal-400/30 blur-sm"
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.45, 0.15, 0.45] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-blue-500/35 via-cyan-400/35 to-teal-400/35 blur-sm"
                   />
-                  <span className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#0ea5e9] to-[#14b8a6] text-white flex items-center justify-center font-mono font-extrabold text-sm tracking-tighter shadow-lg shadow-blue-500/25">
-                    DR
-                  </span>
+                  <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#0ea5e9] to-[#14b8a6] p-2.5 flex items-center justify-center shadow-lg shadow-blue-500/30 border border-white/20">
+                    {/* Crisp 12x12 Pixel-Art Spark & Monogram Crest */}
+                    <svg
+                      viewBox="0 0 12 12"
+                      className="w-full h-full"
+                      shapeRendering="crispEdges"
+                      aria-hidden="true"
+                    >
+                      {/* Pixel "D" */}
+                      <rect x="1" y="2" width="1" height="8" fill="#ffffff" />
+                      <rect x="2" y="2" width="2" height="1" fill="#ffffff" />
+                      <rect x="2" y="9" width="2" height="1" fill="#ffffff" />
+                      <rect x="4" y="3" width="1" height="6" fill="#e0f2fe" />
+                      {/* Pixel "R" */}
+                      <rect x="6" y="2" width="1" height="8" fill="#ffffff" />
+                      <rect x="7" y="2" width="3" height="1" fill="#ffffff" />
+                      <rect x="7" y="5" width="3" height="1" fill="#e0f2fe" />
+                      <rect x="10" y="3" width="1" height="2" fill="#e0f2fe" />
+                      <rect x="9" y="6" width="1" height="2" fill="#fde047" />
+                      <rect x="10" y="8" width="1" height="2" fill="#fde047" />
+                      {/* Corner Pixel Sparkle */}
+                      <rect x="10" y="1" width="1" height="1" fill="#fde047" />
+                    </svg>
+                  </div>
                 </motion.div>
 
-                {/* Staggered Name + Colorful Role Pills */}
-                <div className="space-y-2.5">
+                {/* Staggered Name + Colorful Role Pills + Bouncing Pixel Dots */}
+                <div className="space-y-3">
                   <div className="overflow-hidden">
                     <motion.span
                       initial={{ y: "100%", opacity: 0 }}
                       animate={{ y: "0%", opacity: 1 }}
                       transition={{
                         duration: 0.65,
-                        delay: 0.12,
+                        delay: 0.14,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className="block text-xl sm:text-2xl font-extrabold font-display tracking-tight bg-gradient-to-r from-foreground via-sky-400 to-teal-400 bg-clip-text text-transparent"
@@ -254,7 +284,7 @@ export function TopLoader() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
                       duration: 0.55,
-                      delay: 0.28,
+                      delay: 0.3,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className="flex flex-wrap items-center justify-center gap-1.5 font-mono text-[10px] font-semibold"
@@ -269,6 +299,25 @@ export function TopLoader() {
                       2026
                     </span>
                   </motion.div>
+
+                  {/* Bouncing Pixel Squares Indicator (replaces progress bar) */}
+                  <div className="flex items-center justify-center gap-1.5 pt-1">
+                    {["bg-blue-400", "bg-sky-400", "bg-teal-400", "bg-amber-400"].map(
+                      (color, idx) => (
+                        <motion.span
+                          key={idx}
+                          animate={{ y: [0, -5, 0], opacity: [0.5, 1, 0.5] }}
+                          transition={{
+                            duration: 0.9,
+                            repeat: Infinity,
+                            delay: idx * 0.14,
+                            ease: "easeInOut",
+                          }}
+                          className={`w-1.5 h-1.5 rounded-[1px] ${color}`}
+                        />
+                      ),
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>
