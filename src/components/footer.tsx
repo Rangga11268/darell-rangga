@@ -28,17 +28,17 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 mt-12 border-t border-border/70 bg-card/40">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10 pt-12 pb-0 lg:border-x lg:border-border/60 space-y-10">
+    <footer className="relative z-10 mt-10 sm:mt-12 border-t border-border/70 bg-card/40">
+      <div className="mx-auto max-w-[1140px] px-4 sm:px-8 lg:px-10 pt-8 sm:pt-12 pb-0 lg:border-x lg:border-border/60 space-y-6 sm:space-y-10">
         {/* 1. Floating Sign-Off Card ("Away from the keyboard.") */}
-        <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+        <div className="rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-5 sm:p-8 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] space-y-6 sm:space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 sm:gap-8">
             <div className="space-y-3 max-w-md">
               <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-widest">
                 <span>{isId ? "Siap Kolaborasi" : "Open for Projects"}</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-display">
+              <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-foreground font-display">
                 {isId ? "Di luar jam ngoding." : "Away from the keyboard."}
               </h2>
 
@@ -48,12 +48,12 @@ export function Footer() {
                   : "Usually spinning 8-bit Linkin Park, cheering on Liverpool FC, petting cats, or sketching resilient systems over double espresso."}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-2 flex items-center gap-2.5 sm:gap-3">
                 {/* Tactile Glossy 3D Cobalt Pill CTA */}
                 <a
                   href="mailto:darellrangga@gmail.com"
                   onClick={() => playMicroTick()}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-xs font-mono font-bold shadow-[0_4px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all"
+                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-2.5 sm:py-2 rounded-full bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-xs font-mono font-bold shadow-[0_4px_0_0_#1e3a8a,inset_0_1px_0_rgba(255,255,255,0.35)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_1px_0_0_#1e3a8a] transition-all"
                 >
                   <span>{isId ? "Sapa Saya" : "Say hi"}</span>
                   <ArrowUpRight size={14} weight="bold" />
@@ -62,7 +62,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("contact")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-mono font-semibold transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-full border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-mono font-semibold transition-colors cursor-pointer"
                 >
                   <span>{isId ? "Kirim Pesan" : "Direct Inquiry"}</span>
                 </button>
@@ -70,7 +70,7 @@ export function Footer() {
             </div>
 
             {/* 3-Column Extended Footer Index */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10 text-xs font-mono shrink-0">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-10 text-xs font-mono shrink-0">
               <div className="space-y-2.5">
                 <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
                   {isId ? "Navigasi" : "Navigate"}
@@ -134,16 +134,16 @@ export function Footer() {
                 </ul>
               </div>
 
-              <div className="col-span-2 sm:col-span-1 space-y-2.5">
+              <div className="col-span-2 sm:col-span-1 space-y-2.5 pt-2 sm:pt-0 border-t border-border/50 sm:border-t-0">
                 <span className="block text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
                   {isId ? "Ringkasan" : "Snapshot"}
                 </span>
-                <ul className="space-y-1.5 text-muted-foreground">
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:block sm:space-y-1.5 text-muted-foreground">
                   <li className="text-foreground font-semibold">Fullstack &amp; AI Systems</li>
                   <li>12+ Production Apps</li>
                   <li>{isId ? "Juara 1 IT Bootcamp '26" : "1st Place IT Bootcamp '26"}</li>
                   <li>{isId ? "IPK 4.00 · Sistem Informasi" : "GPA 4.00 · Info Systems"}</li>
-                  <li>Bekasi, ID (UTC+7)</li>
+                  <li className="col-span-2 sm:col-span-1">Bekasi, ID (UTC+7)</li>
                 </ul>
               </div>
             </div>
@@ -218,7 +218,7 @@ export function Footer() {
         </div>
 
         {/* 3. Full-Bleed Unobstructed Procedural Pixel-Art Waterfall Horizon (flush to bottom) */}
-        <div className="-mx-5 sm:-mx-8 lg:-mx-10">
+        <div className="-mx-4 sm:-mx-8 lg:-mx-10">
           <PixelHorizonCanvas />
         </div>
       </div>

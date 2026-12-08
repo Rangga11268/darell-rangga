@@ -353,13 +353,13 @@ export function PixelHorizonCanvas({
         ctx.fillRect(rx, ry, 6, 1);
       }
 
-      // 8. Left Bank Big Pixel Tree + Hanging Swing + Two Characters
+      // 8. Left Bank Big Pixel Tree + Hanging Swing + Two Characters (positioned inside mobile-safe center x: 24..92)
       // Tree trunk & wide overhanging branch for the swing
       ctx.fillStyle = isDark ? "#27272a" : "#18181b";
-      ctx.fillRect(22, 52, 4, 35);
-      ctx.fillRect(19, 58, 3, 2);
-      ctx.fillRect(26, 54, 26, 3); // Overhanging branch to x=52
-      ctx.fillRect(26, 57, 4, 2);
+      ctx.fillRect(36, 52, 4, 35);
+      ctx.fillRect(33, 58, 3, 2);
+      ctx.fillRect(40, 54, 24, 3); // Overhanging branch to x=64
+      ctx.fillRect(40, 57, 4, 2);
 
       // Lush Canopy (Silver-Blue Frost in Winter, Amber/Gold in Autumn)
       ctx.fillStyle =
@@ -370,9 +370,9 @@ export function PixelHorizonCanvas({
           : isDark
             ? "#64748b"
             : "#94a3b8";
-      ctx.fillRect(10, 36, 28, 18);
-      ctx.fillRect(14, 32, 20, 22);
-      ctx.fillRect(30, 42, 16, 11);
+      ctx.fillRect(24, 36, 28, 18);
+      ctx.fillRect(28, 32, 20, 22);
+      ctx.fillRect(44, 42, 16, 11);
       ctx.fillStyle =
         season === "spring"
           ? isDark
@@ -381,22 +381,22 @@ export function PixelHorizonCanvas({
           : isDark
             ? "#e2e8f0"
             : "#f8fafc";
-      ctx.fillRect(13, 35, 18, 9);
-      ctx.fillRect(18, 32, 10, 5);
-      ctx.fillRect(32, 44, 10, 5);
+      ctx.fillRect(27, 35, 18, 9);
+      ctx.fillRect(32, 32, 10, 5);
+      ctx.fillRect(46, 44, 10, 5);
 
       // Gentle swing oscillation
       const swingDx = Math.round(Math.sin(t * 0.065) * 3);
-      const seatX = 41 + swingDx;
+      const seatX = 54 + swingDx;
       const seatY = 77 - Math.abs(swingDx) * 0.4;
 
-      // Swing ropes (two pixel lines from branch x=41 & x=47 down to seat)
+      // Swing ropes (two pixel lines from branch x=54 & x=60 down to seat)
       ctx.fillStyle = isDark ? "#cbd5e1" : "#94a3b8";
       for (let ry = 57; ry < seatY; ry++) {
         const progress = (ry - 57) / (seatY - 57);
         const rxOffset = Math.round(swingDx * progress);
-        ctx.fillRect(41 + rxOffset, ry, 1, 1);
-        ctx.fillRect(47 + rxOffset, ry, 1, 1);
+        ctx.fillRect(54 + rxOffset, ry, 1, 1);
+        ctx.fillRect(60 + rxOffset, ry, 1, 1);
       }
       // Wooden swing seat
       ctx.fillStyle = "#92400e";
@@ -421,7 +421,7 @@ export function PixelHorizonCanvas({
       ctx.fillRect(herX, herY + 1, 1, 6);
 
       // Character 2: Male (You) standing right beside the swing
-      const himX = 60;
+      const himX = 73;
       const breathY = Math.sin(t * 0.08) > 0.5 ? 1 : 0;
       const himY = 72 + breathY;
       // Dark jeans / legs
@@ -445,19 +445,19 @@ export function PixelHorizonCanvas({
       // Warm glowing pixel lantern near the tree base
       const lanternPulse = Math.sin(t * 0.12) > 0 ? 0.32 : 0.22;
       ctx.fillStyle = `rgba(251, 191, 36, ${lanternPulse})`;
-      ctx.fillRect(30, 79, 5, 5);
+      ctx.fillRect(43, 79, 5, 5);
       ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(32, 81, 1, 2);
+      ctx.fillRect(45, 81, 1, 2);
 
-      // Right Cliff Cozy Pixel Cabin with warm lit window
+      // Right Cliff Cozy Pixel Cabin with warm lit window (mobile-safe x: 168..188)
       ctx.fillStyle = isDark ? "#1e293b" : "#334155";
-      ctx.fillRect(184, 72, 16, 14);
+      ctx.fillRect(170, 72, 16, 14);
       ctx.fillStyle = isDark ? "#334155" : "#475569";
-      ctx.fillRect(182, 70, 20, 3);
-      ctx.fillRect(185, 68, 14, 2);
+      ctx.fillRect(168, 70, 20, 3);
+      ctx.fillRect(171, 68, 14, 2);
       ctx.fillStyle = "#fde047";
-      ctx.fillRect(188, 76, 3, 3);
-      ctx.fillRect(194, 76, 3, 3);
+      ctx.fillRect(174, 76, 3, 3);
+      ctx.fillRect(180, 76, 3, 3);
 
       // 9. Colored Mist / Spray particles at waterfall base
       for (const sp of spray) {
@@ -563,16 +563,16 @@ export function PixelHorizonCanvas({
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0%, black 16%, black 100%)",
         }}
-        className="w-full h-64 sm:h-72 lg:h-80 object-cover block opacity-95"
+        className="w-full h-60 sm:h-72 lg:h-80 object-cover object-[42%_center] sm:object-center block opacity-95"
       />
 
       {/* Crisp Pixel-Styled Floating Speech Bubble above the Two Characters */}
       <div
         key={chatIndex}
-        className={`pointer-events-none absolute bottom-[40%] z-20 transition-all duration-300 ${
+        className={`pointer-events-none absolute bottom-[42%] z-20 transition-all duration-300 ${
           currentChat.speaker === "her"
-            ? "left-[10%] sm:left-[15%]"
-            : "left-[20%] sm:left-[24%]"
+            ? "left-[14%] sm:left-[20%]"
+            : "left-[24%] sm:left-[28%]"
         }`}
       >
         <div className="relative px-2.5 py-1 rounded-lg bg-card/95 border border-border shadow-md text-[10px] sm:text-[11px] font-mono font-medium text-foreground whitespace-nowrap animate-in fade-in slide-in-from-bottom-1 duration-200">
