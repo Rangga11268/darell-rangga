@@ -664,8 +664,13 @@ export function PixelHorizonCanvas({
       ctx.fillRect(32, 32, 10, 5);
       ctx.fillRect(46, 44, 10, 5);
 
-      // Gentle swing oscillation
-      const swingDx = Math.round(Math.sin(t * 0.065) * 3);
+      const cycle = t % 140;
+      const isBattleAlert = cycle >= 22 && cycle < 128;
+
+      // Swing oscillation (gentle empty sway when she hops off during Doom's arrival)
+      const swingDx = isBattleAlert
+        ? Math.round(Math.sin(t * 0.04) * 1)
+        : Math.round(Math.sin(t * 0.065) * 3);
       const seatX = 54 + swingDx;
       const seatY = 77 - Math.abs(swingDx) * 0.4;
 
@@ -681,26 +686,52 @@ export function PixelHorizonCanvas({
       ctx.fillStyle = "#92400e";
       ctx.fillRect(seatX - 1, seatY | 0, 9, 2);
 
-      // Character 1: Woman sitting & swinging on the swing
-      const herX = seatX + 1;
-      const herY = (seatY | 0) - 9;
-      // Legs kicking gently forward
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(herX + 3, herY + 9, 3, 2);
-      ctx.fillRect(herX + 5, herY + 10, 2, 2);
-      // Warm rose sweater / torso
-      ctx.fillStyle = season === "spring" ? "#f59e0b" : "#f43f5e";
-      ctx.fillRect(herX + 1, herY + 4, 4, 5);
-      // Face
-      ctx.fillStyle = "#fed7aa";
-      ctx.fillRect(herX + 1, herY + 1, 3, 3);
-      // Long chestnut hair
-      ctx.fillStyle = "#451a03";
-      ctx.fillRect(herX, herY, 4, 2);
-      ctx.fillRect(herX, herY + 1, 1, 6);
+      // Character 1: Woman — swinging peacefully before Doom arrives, then hops off behind you cheering/guarding!
+      if (!isBattleAlert) {
+        const herX = seatX + 1;
+        const herY = (seatY | 0) - 9;
+        // Legs kicking gently forward
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(herX + 3, herY + 9, 3, 2);
+        ctx.fillRect(herX + 5, herY + 10, 2, 2);
+        // Warm rose sweater / torso
+        ctx.fillStyle = season === "spring" ? "#f59e0b" : "#f43f5e";
+        ctx.fillRect(herX + 1, herY + 4, 4, 5);
+        // Face
+        ctx.fillStyle = "#fed7aa";
+        ctx.fillRect(herX + 1, herY + 1, 3, 3);
+        // Long chestnut hair
+        ctx.fillStyle = "#451a03";
+        ctx.fillRect(herX, herY, 4, 2);
+        ctx.fillRect(herX, herY + 1, 1, 6);
+      } else {
+        const hop = Math.sin(t * 0.28) > 0.3 ? -1 : 0;
+        const herX = 63;
+        const herY = 73 + hop;
+        // Standing legs
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(herX + 1, herY + 9, 1, 5 - hop);
+        ctx.fillRect(herX + 3, herY + 9, 1, 5 - hop);
+        // Warm rose sweater / torso
+        ctx.fillStyle = season === "spring" ? "#f59e0b" : "#f43f5e";
+        ctx.fillRect(herX + 1, herY + 4, 4, 5);
+        // Raised cheering / protective arms + subtle rose spark
+        ctx.fillRect(herX, herY + 3 + hop, 1, 2);
+        ctx.fillRect(herX + 5, herY + 3 + hop, 1, 2);
+        if (cycle >= 54 && cycle < 120) {
+          ctx.fillStyle = "rgba(251, 113, 133, 0.7)";
+          ctx.fillRect(herX + 6, herY + 2, 1, 2);
+        }
+        // Face
+        ctx.fillStyle = "#fed7aa";
+        ctx.fillRect(herX + 1, herY + 1, 3, 3);
+        // Long chestnut hair
+        ctx.fillStyle = "#451a03";
+        ctx.fillRect(herX, herY, 4, 2);
+        ctx.fillRect(herX, herY + 1, 1, 6);
+      }
 
       // Character 2: Male (You) + Doctor Doom Portal Entrance & Energy Clash (140-tick cycle)
-      const cycle = t % 140;
       // Portal scale: opens 0..22, stays open 22..46, closes 46..58, reopens 120..140
       let portalScale = 0;
       if (cycle < 22) {
