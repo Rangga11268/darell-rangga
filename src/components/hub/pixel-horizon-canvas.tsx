@@ -699,22 +699,52 @@ export function PixelHorizonCanvas({
       ctx.fillRect(herX, herY, 4, 2);
       ctx.fillRect(herX, herY + 1, 1, 6);
 
-      // Character 2: Male (You) in battle stance firing cyan energy blast toward Doctor Doom
+      // Character 2: Male (You) + Doctor Doom Portal Entrance & Energy Clash (140-tick cycle)
+      const cycle = t % 140;
+      // Portal scale: opens 0..22, stays open 22..46, closes 46..58, reopens 120..140
+      let portalScale = 0;
+      if (cycle < 22) {
+        portalScale = cycle / 22;
+      } else if (cycle < 46) {
+        portalScale = 1;
+      } else if (cycle < 58) {
+        portalScale = 1 - (cycle - 46) / 12;
+      } else if (cycle >= 122 && cycle < 132) {
+        portalScale = (cycle - 122) / 10;
+      } else if (cycle >= 132) {
+        portalScale = 1 - (cycle - 132) / 8;
+      }
+
+      // Doom visibility & horizontal step-out from portal (x: 165 -> 158)
+      const showDoom = cycle >= 20 && cycle <= 135;
+      let doomX = 158;
+      if (cycle >= 20 && cycle < 42) {
+        const stepProg = (cycle - 20) / 22;
+        doomX = Math.round(166 - stepProg * 8);
+      } else if (cycle >= 124) {
+        const backProg = Math.min(1, (cycle - 124) / 10);
+        doomX = Math.round(158 + backProg * 8);
+      }
+      const isClashing = cycle >= 54 && cycle < 120;
+
+      // Character 2: Male (You)
       const himX = 74;
       const breathY = Math.sin(t * 0.14) > 0.4 ? 1 : 0;
       const himY = 72 + breathY;
-      // Dark jeans / legs (wide battle stance)
+      // Dark jeans / legs
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(himX, himY + 10, 2, 5 - breathY);
       ctx.fillRect(himX + 4, himY + 10, 2, 5 - breathY);
       // Cobalt hoodie torso
       ctx.fillStyle = "#2563eb";
       ctx.fillRect(himX, himY + 4, 6, 6);
-      // Forward casting arm
+      // Forward casting arm (raised during clash, ready stance before)
       ctx.fillStyle = "#1d4ed8";
-      ctx.fillRect(himX + 6, himY + 5, 3, 2);
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(himX + 9, himY + 5, 2, 2);
+      ctx.fillRect(himX + 6, himY + (isClashing ? 5 : 6), 3, 2);
+      if (isClashing) {
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(himX + 9, himY + 5, 2, 2);
+      }
       // Face
       ctx.fillStyle = "#fed7aa";
       ctx.fillRect(himX + 1, himY + 1, 4, 3);
@@ -722,58 +752,89 @@ export function PixelHorizonCanvas({
       ctx.fillStyle = "#09090b";
       ctx.fillRect(himX + 1, himY, 5, 2);
 
-      // Character 3: Doctor Doom on the right bank casting green arcane energy!
-      const doomX = 158;
-      const doomBob = Math.sin(t * 0.14 + 1.2) > 0.4 ? 1 : 0;
-      const doomY = 71 + doomBob;
-      // Flowing dark-green cape behind Doom
-      ctx.fillStyle = "#14532d";
-      ctx.fillRect(doomX + 5, doomY + 3, 4, 12 - doomBob);
-      ctx.fillRect(doomX + 7, doomY + 6, 3, 9 - doomBob);
-      // Dark armored legs & chestplate
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(doomX + 1, doomY + 10, 2, 6 - doomBob);
-      ctx.fillRect(doomX + 4, doomY + 10, 2, 6 - doomBob);
-      ctx.fillStyle = "#334155";
-      ctx.fillRect(doomX + 1, doomY + 4, 5, 6);
-      // Signature gold cape clasps on shoulders
-      ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(doomX + 1, doomY + 4, 1, 1);
-      ctx.fillRect(doomX + 5, doomY + 4, 1, 1);
-      // Emerald green hood + metallic silver mask
-      ctx.fillStyle = "#166534";
-      ctx.fillRect(doomX, doomY, 7, 4);
-      ctx.fillRect(doomX + 5, doomY + 1, 2, 3);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.fillRect(doomX + 1, doomY + 1, 4, 3);
-      ctx.fillStyle = "#09090b";
-      ctx.fillRect(doomX + 1, doomY + 2, 1, 1);
-      ctx.fillRect(doomX + 3, doomY + 2, 1, 1);
-      // Doom's forward gauntlet casting green magic
-      ctx.fillStyle = "#475569";
-      ctx.fillRect(doomX - 3, doomY + 5, 4, 2);
-      ctx.fillStyle = "#22c55e";
-      ctx.fillRect(doomX - 5, doomY + 5, 2, 2);
+      // Arcane Swirling Green-Gold Portal on Right Bank (behind Doom at x=166, y=77)
+      if (portalScale > 0.05) {
+        const px = 166;
+        const py = 77;
+        const pw = Math.max(2, Math.round(11 * portalScale));
+        const ph = Math.max(4, Math.round(20 * portalScale));
+        const swirl = Math.floor(t / 2) % 4;
 
-      // Mid-air Energy Beam Clash across the Waterfall (x: 85..153, y: 77)
-      const clashX = 119 + Math.round(Math.sin(t * 0.25) * 3);
-      const beamY = 77;
-      // Your cyan-blue beam (left -> clash)
-      ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
-      ctx.fillRect(85, beamY - 1, clashX - 85, 3);
-      ctx.fillStyle = "#e0f2fe";
-      ctx.fillRect(85, beamY, clashX - 85, 1);
-      // Doctor Doom's green arcane beam (right -> clash)
-      ctx.fillStyle = "rgba(34, 197, 94, 0.45)";
-      ctx.fillRect(clashX, beamY - 1, 153 - clashX, 3);
-      ctx.fillStyle = "#bbf7d0";
-      ctx.fillRect(clashX, beamY, 153 - clashX, 1);
-      // Central clash explosion sparks
-      const sparkSize = Math.sin(t * 0.4) > 0 ? 5 : 3;
-      ctx.fillStyle = "#fef08a";
-      ctx.fillRect(clashX - 2, beamY - 2, sparkSize, sparkSize);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(clashX - 1, beamY - 1, 3, 3);
+        // Outer emerald glow & golden-green rim
+        ctx.fillStyle = "rgba(34, 197, 94, 0.35)";
+        ctx.fillRect(px - ((pw / 2) | 0) - 2, py - ((ph / 2) | 0) - 1, pw + 4, ph + 2);
+        ctx.fillStyle = "#22c55e";
+        ctx.fillRect(px - ((pw / 2) | 0), py - ((ph / 2) | 0), pw, ph);
+        // Dark dimensional core
+        if (pw > 4 && ph > 6) {
+          ctx.fillStyle = "#052e16";
+          ctx.fillRect(px - ((pw / 2) | 0) + 2, py - ((ph / 2) | 0) + 2, pw - 4, ph - 4);
+        }
+        // Swirling golden-lime sparks around portal rim
+        ctx.fillStyle = "#fde047";
+        ctx.fillRect(px - ((pw / 2) | 0) + swirl, py - ((ph / 2) | 0), 2, 1);
+        ctx.fillRect(px + ((pw / 2) | 0) - swirl, py + ((ph / 2) | 0) - 1, 2, 1);
+        ctx.fillStyle = "#86efac";
+        ctx.fillRect(px - ((pw / 2) | 0), py - 2 + (swirl % 4), 1, 2);
+      }
+
+      // Character 3: Doctor Doom emerging from the portal & casting green arcane energy!
+      if (showDoom) {
+        const doomBob = Math.sin(t * 0.14 + 1.2) > 0.4 ? 1 : 0;
+        const doomY = 71 + doomBob;
+        // Flowing dark-green cape behind Doom
+        ctx.fillStyle = "#14532d";
+        ctx.fillRect(doomX + 5, doomY + 3, 4, 12 - doomBob);
+        ctx.fillRect(doomX + 7, doomY + 6, 3, 9 - doomBob);
+        // Dark armored legs & chestplate
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(doomX + 1, doomY + 10, 2, 6 - doomBob);
+        ctx.fillRect(doomX + 4, doomY + 10, 2, 6 - doomBob);
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(doomX + 1, doomY + 4, 5, 6);
+        // Signature gold cape clasps on shoulders
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(doomX + 1, doomY + 4, 1, 1);
+        ctx.fillRect(doomX + 5, doomY + 4, 1, 1);
+        // Emerald green hood + metallic silver mask
+        ctx.fillStyle = "#166534";
+        ctx.fillRect(doomX, doomY, 7, 4);
+        ctx.fillRect(doomX + 5, doomY + 1, 2, 3);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillRect(doomX + 1, doomY + 1, 4, 3);
+        ctx.fillStyle = "#09090b";
+        ctx.fillRect(doomX + 1, doomY + 2, 1, 1);
+        ctx.fillRect(doomX + 3, doomY + 2, 1, 1);
+        // Doom's forward gauntlet casting green magic during clash
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(doomX - 3, doomY + 5, 4, 2);
+        if (isClashing) {
+          ctx.fillStyle = "#22c55e";
+          ctx.fillRect(doomX - 5, doomY + 5, 2, 2);
+        }
+      }
+
+      // Mid-air Energy Beam Clash across the Waterfall (active after Doom steps out)
+      if (isClashing) {
+        const clashX = 119 + Math.round(Math.sin(t * 0.25) * 3);
+        const beamY = 77;
+        // Your cyan-blue beam (left -> clash)
+        ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.fillRect(85, beamY - 1, clashX - 85, 3);
+        ctx.fillStyle = "#e0f2fe";
+        ctx.fillRect(85, beamY, clashX - 85, 1);
+        // Doctor Doom's green arcane beam (right -> clash)
+        ctx.fillStyle = "rgba(34, 197, 94, 0.45)";
+        ctx.fillRect(clashX, beamY - 1, 153 - clashX, 3);
+        ctx.fillStyle = "#bbf7d0";
+        ctx.fillRect(clashX, beamY, 153 - clashX, 1);
+        // Central clash explosion sparks
+        const sparkSize = Math.sin(t * 0.4) > 0 ? 5 : 3;
+        ctx.fillStyle = "#fef08a";
+        ctx.fillRect(clashX - 2, beamY - 2, sparkSize, sparkSize);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(clashX - 1, beamY - 1, 3, 3);
+      }
 
       // Warm glowing pixel lantern near the tree base
       const lanternPulse = Math.sin(t * 0.12) > 0 ? 0.32 : 0.22;
