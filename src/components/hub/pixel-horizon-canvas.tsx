@@ -245,16 +245,16 @@ export function PixelHorizonCanvas({
 
   const dialogues = isId
     ? [
-        { speaker: "him" as const, text: "Ngodingnya udah beres nih." },
-        { speaker: "her" as const, text: "Akhirnya! Sini main ayunan dulu." },
-        { speaker: "him" as const, text: "Air terjunnya tenang banget ya." },
-        { speaker: "her" as const, text: "Iya, betah duduk di sini lama-lama." },
+        { speaker: "him" as const, text: "Doom! Jangan ganggu semesta ini!" },
+        { speaker: "doom" as const, text: "Incursion tak terhindarkan!" },
+        { speaker: "her" as const, text: "Hati-hati! Langitnya mulai retak!" },
+        { speaker: "him" as const, text: "Tenang, masih bisa kutahan!" },
       ]
     : [
-        { speaker: "him" as const, text: "All shipped for today." },
-        { speaker: "her" as const, text: "Finally! Come swing for a bit." },
-        { speaker: "him" as const, text: "The waterfall looks so calm." },
-        { speaker: "her" as const, text: "Yeah, could stay here all evening." },
+        { speaker: "him" as const, text: "Doom! Back off this universe!" },
+        { speaker: "doom" as const, text: "The Incursion is inevitable!" },
+        { speaker: "her" as const, text: "Careful! The sky is fracturing!" },
+        { speaker: "him" as const, text: "Holding the line—watch me!" },
       ];
 
   useEffect(() => {
@@ -386,6 +386,68 @@ export function PixelHorizonCanvas({
           ctx.fillRect(sx - 6, sy - 2, 13, 5);
           ctx.fillRect(sx - 2, sy - 6, 5, 13);
         }
+
+        // Marvel Incursion Event: Two Earths colliding in the upper sky with golden shockwave rings
+        const incX = 76;
+        const incY = 36;
+        const incPulse = Math.sin(t * 0.08);
+        const collideShift = Math.round(incPulse * 1);
+
+        // Outer golden-amber shockwave glow & concentric rings
+        ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
+        ctx.fillRect(incX - 24, incY - 22, 54, 44);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.28)";
+        ctx.fillRect(incX - 18, incY - 17, 42, 34);
+
+        // Concentric shockwave ring pixels (top/bottom/left/right arcs)
+        ctx.fillStyle = "rgba(254, 240, 138, 0.78)";
+        ctx.fillRect(incX - 14, incY - 19, 34, 1);
+        ctx.fillRect(incX - 14, incY + 18, 34, 1);
+        ctx.fillRect(incX - 20, incY - 13, 1, 26);
+        ctx.fillRect(incX + 25, incY - 13, 1, 26);
+        // Radiating golden beams
+        ctx.fillStyle = "rgba(253, 224, 71, 0.35)";
+        ctx.fillRect(incX - 27, incY, 7, 1);
+        ctx.fillRect(incX + 26, incY, 8, 1);
+        ctx.fillRect(incX + 2, incY - 25, 1, 6);
+        ctx.fillRect(incX + 2, incY + 19, 1, 6);
+
+        // Second Earth (scorched amber/crimson planet colliding from the right)
+        const e2x = incX + 11 - collideShift;
+        const e2y = incY;
+        ctx.fillStyle = "#9a3412";
+        ctx.fillRect(e2x - 8, e2y - 9, 16, 18);
+        ctx.fillRect(e2x - 10, e2y - 6, 20, 12);
+        ctx.fillStyle = "#c2410c";
+        ctx.fillRect(e2x - 6, e2y - 7, 11, 14);
+        // Glowing tectonic cracks on 2nd Earth
+        ctx.fillStyle = "#fde047";
+        ctx.fillRect(e2x - 3, e2y - 4, 4, 1);
+        ctx.fillRect(e2x + 1, e2y - 2, 1, 5);
+        ctx.fillRect(e2x - 4, e2y + 3, 5, 1);
+
+        // Main Earth (blue oceans + green/gold continents + fracture cracks)
+        const e1x = incX - 4 + collideShift;
+        const e1y = incY;
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(e1x - 10, e1y - 11, 20, 22);
+        ctx.fillRect(e1x - 12, e1y - 8, 24, 16);
+        ctx.fillRect(e1x - 7, e1y - 12, 14, 24);
+        // Continents & clouds
+        ctx.fillStyle = "#65a30d";
+        ctx.fillRect(e1x - 7, e1y - 6, 6, 5);
+        ctx.fillRect(e1x - 4, e1y + 1, 5, 6);
+        ctx.fillStyle = "#d97706";
+        ctx.fillRect(e1x + 2, e1y - 7, 5, 9);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.fillRect(e1x - 9, e1y - 2, 5, 2);
+        ctx.fillRect(e1x - 2, e1y - 9, 6, 1);
+
+        // Glowing white-gold collision rift between both Earths
+        ctx.fillStyle = incPulse > 0 ? "#ffffff" : "#fef08a";
+        ctx.fillRect(incX + 5, incY - 10, 2, 20);
+        ctx.fillRect(incX + 4, incY - 6, 1, 4);
+        ctx.fillRect(incX + 7, incY + 1, 1, 5);
 
         // Drifting Multi-Layer Pixel Clouds
         const clouds = [
@@ -637,27 +699,81 @@ export function PixelHorizonCanvas({
       ctx.fillRect(herX, herY, 4, 2);
       ctx.fillRect(herX, herY + 1, 1, 6);
 
-      // Character 2: Male (You) standing right beside the swing
-      const himX = 73;
-      const breathY = Math.sin(t * 0.08) > 0.5 ? 1 : 0;
+      // Character 2: Male (You) in battle stance firing cyan energy blast toward Doctor Doom
+      const himX = 74;
+      const breathY = Math.sin(t * 0.14) > 0.4 ? 1 : 0;
       const himY = 72 + breathY;
-      // Dark jeans / legs
+      // Dark jeans / legs (wide battle stance)
       ctx.fillStyle = "#1e293b";
-      ctx.fillRect(himX + 1, himY + 10, 2, 5 - breathY);
+      ctx.fillRect(himX, himY + 10, 2, 5 - breathY);
       ctx.fillRect(himX + 4, himY + 10, 2, 5 - breathY);
       // Cobalt hoodie torso
       ctx.fillStyle = "#2563eb";
-      ctx.fillRect(himX, himY + 4, 7, 6);
-      // Arm gently reaching toward the swing
+      ctx.fillRect(himX, himY + 4, 6, 6);
+      // Forward casting arm
       ctx.fillStyle = "#1d4ed8";
-      ctx.fillRect(himX - 2, himY + 5 - (swingDx < 0 ? 1 : 0), 2, 2);
+      ctx.fillRect(himX + 6, himY + 5, 3, 2);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(himX + 9, himY + 5, 2, 2);
       // Face
       ctx.fillStyle = "#fed7aa";
       ctx.fillRect(himX + 1, himY + 1, 4, 3);
       // Dark hair
       ctx.fillStyle = "#09090b";
       ctx.fillRect(himX + 1, himY, 5, 2);
-      ctx.fillRect(himX + 4, himY + 1, 1, 2);
+
+      // Character 3: Doctor Doom on the right bank casting green arcane energy!
+      const doomX = 158;
+      const doomBob = Math.sin(t * 0.14 + 1.2) > 0.4 ? 1 : 0;
+      const doomY = 71 + doomBob;
+      // Flowing dark-green cape behind Doom
+      ctx.fillStyle = "#14532d";
+      ctx.fillRect(doomX + 5, doomY + 3, 4, 12 - doomBob);
+      ctx.fillRect(doomX + 7, doomY + 6, 3, 9 - doomBob);
+      // Dark armored legs & chestplate
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(doomX + 1, doomY + 10, 2, 6 - doomBob);
+      ctx.fillRect(doomX + 4, doomY + 10, 2, 6 - doomBob);
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(doomX + 1, doomY + 4, 5, 6);
+      // Signature gold cape clasps on shoulders
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(doomX + 1, doomY + 4, 1, 1);
+      ctx.fillRect(doomX + 5, doomY + 4, 1, 1);
+      // Emerald green hood + metallic silver mask
+      ctx.fillStyle = "#166534";
+      ctx.fillRect(doomX, doomY, 7, 4);
+      ctx.fillRect(doomX + 5, doomY + 1, 2, 3);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillRect(doomX + 1, doomY + 1, 4, 3);
+      ctx.fillStyle = "#09090b";
+      ctx.fillRect(doomX + 1, doomY + 2, 1, 1);
+      ctx.fillRect(doomX + 3, doomY + 2, 1, 1);
+      // Doom's forward gauntlet casting green magic
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(doomX - 3, doomY + 5, 4, 2);
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(doomX - 5, doomY + 5, 2, 2);
+
+      // Mid-air Energy Beam Clash across the Waterfall (x: 85..153, y: 77)
+      const clashX = 119 + Math.round(Math.sin(t * 0.25) * 3);
+      const beamY = 77;
+      // Your cyan-blue beam (left -> clash)
+      ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.fillRect(85, beamY - 1, clashX - 85, 3);
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillRect(85, beamY, clashX - 85, 1);
+      // Doctor Doom's green arcane beam (right -> clash)
+      ctx.fillStyle = "rgba(34, 197, 94, 0.45)";
+      ctx.fillRect(clashX, beamY - 1, 153 - clashX, 3);
+      ctx.fillStyle = "#bbf7d0";
+      ctx.fillRect(clashX, beamY, 153 - clashX, 1);
+      // Central clash explosion sparks
+      const sparkSize = Math.sin(t * 0.4) > 0 ? 5 : 3;
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(clashX - 2, beamY - 2, sparkSize, sparkSize);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(clashX - 1, beamY - 1, 3, 3);
 
       // Warm glowing pixel lantern near the tree base
       const lanternPulse = Math.sin(t * 0.12) > 0 ? 0.32 : 0.22;
@@ -765,8 +881,8 @@ export function PixelHorizonCanvas({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-background to-transparent"
         />
-        <span className="pointer-events-none absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/80 border border-border/75 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase">
-          {skyState.timeStr} · {skyState.phaseLabel}
+        <span className="pointer-events-none absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/85 border border-amber-500/40 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase">
+          {skyState.timeStr} · {skyState.phaseLabel} · <span className="text-amber-400">INCURSION</span>
         </span>
         {children && (
           <div className="relative z-10 -mt-44 sm:-mt-52 lg:-mt-60 h-44 sm:h-52 lg:h-60 px-4 sm:px-6 flex items-center justify-between">
@@ -801,20 +917,32 @@ export function PixelHorizonCanvas({
         className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent"
       />
 
-      {/* Crisp Pixel-Styled Floating Speech Bubble above the Two Characters */}
+      {/* Crisp Pixel-Styled Floating Speech Bubble above the Characters */}
       <div
         key={chatIndex}
         className={`pointer-events-none absolute bottom-[42%] z-20 transition-all duration-300 ${
           currentChat.speaker === "her"
             ? "left-[14%] sm:left-[20%]"
-            : "left-[24%] sm:left-[28%]"
+            : currentChat.speaker === "doom"
+              ? "right-[14%] sm:right-[24%]"
+              : "left-[24%] sm:left-[28%]"
         }`}
       >
-        <div className="relative px-2.5 py-1 rounded-lg bg-card/95 border border-border shadow-md text-[10px] sm:text-[11px] font-mono font-medium text-foreground whitespace-nowrap animate-in fade-in slide-in-from-bottom-1 duration-200">
+        <div
+          className={`relative px-2.5 py-1 rounded-lg border shadow-md text-[10px] sm:text-[11px] font-mono font-medium whitespace-nowrap animate-in fade-in slide-in-from-bottom-1 duration-200 ${
+            currentChat.speaker === "doom"
+              ? "bg-emerald-950/95 border-emerald-500/50 text-emerald-100"
+              : "bg-card/95 border-border text-foreground"
+          }`}
+        >
           {currentChat.text}
           <span
             aria-hidden="true"
-            className="absolute -bottom-1.5 left-4 w-2.5 h-2.5 rotate-45 bg-card border-r border-b border-border"
+            className={`absolute -bottom-1.5 w-2.5 h-2.5 rotate-45 border-r border-b ${
+              currentChat.speaker === "doom"
+                ? "right-4 bg-emerald-950 border-emerald-500/50"
+                : "left-4 bg-card border-border"
+            }`}
           />
         </div>
       </div>
