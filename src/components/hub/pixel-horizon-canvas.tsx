@@ -245,16 +245,22 @@ export function PixelHorizonCanvas({
 
   const dialogues = isId
     ? [
-        { speaker: "him" as const, text: "Doom! Jangan ganggu semesta ini!" },
-        { speaker: "doom" as const, text: "Incursion tak terhindarkan!" },
-        { speaker: "her" as const, text: "Hati-hati! Langitnya mulai retak!" },
-        { speaker: "him" as const, text: "Tenang, masih bisa kutahan!" },
+        {
+          speaker: "doom" as const,
+          text: "Kalian hidup dari nyawa curian. Sekarang kembalikan!",
+        },
+        { speaker: "him" as const, text: "Tidak semudah itu, Doom!" },
+        { speaker: "doom" as const, text: "Every choice has consequences." },
+        { speaker: "her" as const, text: "Lihat langitnya! Dua Bumi mau tabrakan!" },
       ]
     : [
-        { speaker: "him" as const, text: "Doom! Back off this universe!" },
-        { speaker: "doom" as const, text: "The Incursion is inevitable!" },
-        { speaker: "her" as const, text: "Careful! The sky is fracturing!" },
-        { speaker: "him" as const, text: "Holding the line—watch me!" },
+        {
+          speaker: "doom" as const,
+          text: "All of you have lived stolen lives. Give them back.",
+        },
+        { speaker: "him" as const, text: "Not without a fight, Doom!" },
+        { speaker: "doom" as const, text: "Every choice has consequences." },
+        { speaker: "her" as const, text: "Look up! Two Earths are colliding!" },
       ];
 
   useEffect(() => {
@@ -387,67 +393,93 @@ export function PixelHorizonCanvas({
           ctx.fillRect(sx - 2, sy - 6, 5, 13);
         }
 
-        // Marvel Incursion Event: Two Earths colliding in the upper sky with golden shockwave rings
-        const incX = 76;
-        const incY = 36;
+        // Marvel Incursion Event: Two Round Earths colliding with concentric golden shockwave rings
+        const incX = 82;
+        const incY = 40;
         const incPulse = Math.sin(t * 0.08);
         const collideShift = Math.round(incPulse * 1);
 
-        // Outer golden-amber shockwave glow & concentric rings
-        ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
-        ctx.fillRect(incX - 24, incY - 22, 54, 44);
-        ctx.fillStyle = "rgba(245, 158, 11, 0.28)";
-        ctx.fillRect(incX - 18, incY - 17, 42, 34);
+        const drawPixelDisc = (cx: number, cy: number, r: number, color: string) => {
+          ctx.fillStyle = color;
+          for (let dy = -r; dy <= r; dy++) {
+            const halfW = Math.floor(Math.sqrt(r * r - dy * dy));
+            ctx.fillRect(cx - halfW, cy + dy, halfW * 2 + 1, 1);
+          }
+        };
 
-        // Concentric shockwave ring pixels (top/bottom/left/right arcs)
-        ctx.fillStyle = "rgba(254, 240, 138, 0.78)";
-        ctx.fillRect(incX - 14, incY - 19, 34, 1);
-        ctx.fillRect(incX - 14, incY + 18, 34, 1);
-        ctx.fillRect(incX - 20, incY - 13, 1, 26);
-        ctx.fillRect(incX + 25, incY - 13, 1, 26);
-        // Radiating golden beams
-        ctx.fillStyle = "rgba(253, 224, 71, 0.35)";
-        ctx.fillRect(incX - 27, incY, 7, 1);
-        ctx.fillRect(incX + 26, incY, 8, 1);
-        ctx.fillRect(incX + 2, incY - 25, 1, 6);
-        ctx.fillRect(incX + 2, incY + 19, 1, 6);
+        const drawPixelRing = (cx: number, cy: number, r: number, color: string) => {
+          ctx.fillStyle = color;
+          for (let dy = -r; dy <= r; dy++) {
+            const dx = Math.round(Math.sqrt(r * r - dy * dy));
+            ctx.fillRect(cx - dx, cy + dy, 1, 1);
+            ctx.fillRect(cx + dx, cy + dy, 1, 1);
+          }
+          for (let dx = -r; dx <= r; dx++) {
+            const dy = Math.round(Math.sqrt(r * r - dx * dx));
+            ctx.fillRect(cx + dx, cy - dy, 1, 1);
+            ctx.fillRect(cx + dx, cy + dy, 1, 1);
+          }
+        };
 
-        // Second Earth (scorched amber/crimson planet colliding from the right)
-        const e2x = incX + 11 - collideShift;
+        // Golden Incursion radial aura & burst rays
+        drawPixelDisc(incX + 4, incY, 27, "rgba(245, 158, 11, 0.14)");
+        drawPixelDisc(incX + 4, incY, 21, "rgba(251, 191, 36, 0.22)");
+        ctx.fillStyle = "rgba(254, 240, 138, 0.35)";
+        ctx.fillRect(incX - 30, incY, 68, 1);
+        ctx.fillRect(incX + 4, incY - 31, 1, 62);
+        // Diagonal golden rays
+        for (let d = 14; d <= 26; d += 2) {
+          ctx.fillRect(incX + 4 - d, incY - d, 1, 1);
+          ctx.fillRect(incX + 4 + d, incY - d, 1, 1);
+          ctx.fillRect(incX + 4 - d, incY + d, 1, 1);
+          ctx.fillRect(incX + 4 + d, incY + d, 1, 1);
+        }
+
+        // Second Earth (colliding from the right — blue oceans, green/tan continents, cracked surface)
+        const e2x = incX + 13 - collideShift;
         const e2y = incY;
-        ctx.fillStyle = "#9a3412";
-        ctx.fillRect(e2x - 8, e2y - 9, 16, 18);
-        ctx.fillRect(e2x - 10, e2y - 6, 20, 12);
-        ctx.fillStyle = "#c2410c";
-        ctx.fillRect(e2x - 6, e2y - 7, 11, 14);
-        // Glowing tectonic cracks on 2nd Earth
-        ctx.fillStyle = "#fde047";
-        ctx.fillRect(e2x - 3, e2y - 4, 4, 1);
-        ctx.fillRect(e2x + 1, e2y - 2, 1, 5);
-        ctx.fillRect(e2x - 4, e2y + 3, 5, 1);
-
-        // Main Earth (blue oceans + green/gold continents + fracture cracks)
-        const e1x = incX - 4 + collideShift;
-        const e1y = incY;
-        ctx.fillStyle = "#0284c7";
-        ctx.fillRect(e1x - 10, e1y - 11, 20, 22);
-        ctx.fillRect(e1x - 12, e1y - 8, 24, 16);
-        ctx.fillRect(e1x - 7, e1y - 12, 14, 24);
-        // Continents & clouds
+        drawPixelDisc(e2x, e2y, 13, "#0369a1");
         ctx.fillStyle = "#65a30d";
-        ctx.fillRect(e1x - 7, e1y - 6, 6, 5);
-        ctx.fillRect(e1x - 4, e1y + 1, 5, 6);
+        ctx.fillRect(e2x - 2, e2y - 7, 6, 5);
+        ctx.fillRect(e2x + 1, e2y + 1, 7, 5);
         ctx.fillStyle = "#d97706";
-        ctx.fillRect(e1x + 2, e1y - 7, 5, 9);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-        ctx.fillRect(e1x - 9, e1y - 2, 5, 2);
-        ctx.fillRect(e1x - 2, e1y - 9, 6, 1);
+        ctx.fillRect(e2x - 7, e2y - 3, 5, 7);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.fillRect(e2x + 2, e2y - 9, 5, 1);
+        ctx.fillRect(e2x - 4, e2y + 7, 6, 1);
+        // Golden tectonic cracks on 2nd Earth
+        ctx.fillStyle = "#fde047";
+        ctx.fillRect(e2x - 6, e2y - 5, 4, 1);
+        ctx.fillRect(e2x - 3, e2y - 4, 1, 5);
+        ctx.fillRect(e2x - 5, e2y + 3, 5, 1);
 
-        // Glowing white-gold collision rift between both Earths
+        // Main Earth (left — blue oceans, green/tan continents, white clouds)
+        const e1x = incX - 5 + collideShift;
+        const e1y = incY;
+        drawPixelDisc(e1x, e1y, 15, "#0284c7");
+        ctx.fillStyle = "#84cc16";
+        ctx.fillRect(e1x - 9, e1y - 7, 7, 6);
+        ctx.fillRect(e1x - 6, e1y + 2, 6, 7);
+        ctx.fillStyle = "#ca8a04";
+        ctx.fillRect(e1x + 1, e1y - 8, 6, 10);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.fillRect(e1x - 11, e1y - 1, 6, 2);
+        ctx.fillRect(e1x - 4, e1y - 11, 7, 2);
+        ctx.fillRect(e1x - 2, e1y + 9, 6, 1);
+        // Impact fractures near collision seam
+        ctx.fillStyle = "#fef08a";
+        ctx.fillRect(e1x + 6, e1y - 5, 4, 1);
+        ctx.fillRect(e1x + 7, e1y + 2, 4, 1);
+
+        // Bright white-gold collision rift between both Earths
         ctx.fillStyle = incPulse > 0 ? "#ffffff" : "#fef08a";
-        ctx.fillRect(incX + 5, incY - 10, 2, 20);
-        ctx.fillRect(incX + 4, incY - 6, 1, 4);
-        ctx.fillRect(incX + 7, incY + 1, 1, 5);
+        ctx.fillRect(incX + 4, incY - 12, 2, 24);
+        ctx.fillRect(incX + 3, incY - 7, 1, 5);
+        ctx.fillRect(incX + 6, incY + 1, 1, 6);
+
+        // Iconic Double Concentric White-Gold Incursion Rings
+        drawPixelRing(incX + 4, incY, 20, "rgba(255, 255, 255, 0.92)");
+        drawPixelRing(incX + 4, incY, 24, "rgba(254, 240, 138, 0.82)");
 
         // Drifting Multi-Layer Pixel Clouds
         const clouds = [
@@ -1021,7 +1053,7 @@ export function PixelHorizonCanvas({
         }`}
       >
         <div
-          className={`relative px-2.5 py-1 rounded-lg border shadow-md text-[10px] sm:text-[11px] font-mono font-medium whitespace-nowrap animate-in fade-in slide-in-from-bottom-1 duration-200 ${
+          className={`relative max-w-[210px] sm:max-w-[270px] px-2.5 py-1 rounded-lg border shadow-md text-[10px] sm:text-[11px] font-mono font-medium leading-snug animate-in fade-in slide-in-from-bottom-1 duration-200 ${
             currentChat.speaker === "doom"
               ? "bg-emerald-950/95 border-emerald-500/50 text-emerald-100"
               : "bg-card/95 border-border text-foreground"
