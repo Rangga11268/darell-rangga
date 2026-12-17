@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/app/providers/language-provider";
+import { playMicroTick } from "@/lib/sound";
 
 type Season = "winter" | "spring";
 
@@ -234,7 +235,77 @@ export function PixelHorizonCanvas({
   const [season, setSeason] = useState<Season>("winter");
   const [chatIndex, setChatIndex] = useState(0);
   const [now, setNow] = useState<Date>(() => new Date());
+  const [gameMode, setGameMode] = useState<"idle" | "playing" | "won" | "lost">("idle");
+  const [clashPctDisplay, setClashPctDisplay] = useState(50);
+  const [counterActive, setCounterActive] = useState(false);
+  const [wins, setWins] = useState(0);
+  const gameRef = useRef<{
+    mode: "idle" | "playing" | "won" | "lost";
+    clashPct: number;
+    counterWindow: boolean;
+    outcomeTick: number;
+  }>({
+    mode: "idle",
+    clashPct: 50,
+    counterWindow: false,
+    outcomeTick: 0,
+  });
   const H = variant === "waterfall" ? WATERFALL_H : SKY_H;
+
+  const startGame = useCallback(() => {
+    playMicroTick();
+    gameRef.current = {
+      mode: "playing",
+      clashPct: 48,
+      counterWindow: false,
+      outcomeTick: 0,
+    };
+    setGameMode("playing");
+    setClashPctDisplay(48);
+    setCounterActive(false);
+  }, []);
+
+  const exitGame = useCallback(() => {
+    playMicroTick();
+    gameRef.current.mode = "idle";
+    gameRef.current.clashPct = 50;
+    gameRef.current.counterWindow = false;
+    setGameMode("idle");
+    setCounterActive(false);
+  }, []);
+
+  const triggerBlast = useCallback(() => {
+    const g = gameRef.current;
+    if (g.mode !== "playing") return;
+    playMicroTick();
+    const gain = g.counterWindow ? 14 : 6.5;
+    g.clashPct = Math.min(100, g.clashPct + gain);
+    if (g.counterWindow) {
+      g.counterWindow = false;
+      setCounterActive(false);
+    }
+    setClashPctDisplay(Math.round(g.clashPct));
+    if (g.clashPct >= 100) {
+      g.mode = "won";
+      g.outcomeTick = 0;
+      setGameMode("won");
+      setWins((w) => w + 1);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (variant !== "waterfall" || gameMode !== "playing") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        triggerBlast();
+      } else if (e.key === "Escape") {
+        exitGame();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [variant, gameMode, triggerBlast, exitGame]);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 60_000);
@@ -696,8 +767,13 @@ export function PixelHorizonCanvas({
       ctx.fillRect(32, 32, 10, 5);
       ctx.fillRect(46, 44, 10, 5);
 
+      const g = gameRef.current;
+      const isPlaying = variant === "waterfall" && g.mode === "playing";
+      const isWon = variant === "waterfall" && g.mode === "won";
+      const isLost = variant === "waterfall" && g.mode === "lost";
+
       const cycle = t % 140;
-      const isBattleAlert = cycle >= 22 && cycle < 128;
+      const isBattleAlert = isPlaying || isWon || isLost || (cycle >= 22 && cycle < 128);
 
       // Swing oscillation (gentle empty sway when she hops off during Doom's arrival)
       const swingDx = isBattleAlert
@@ -722,17 +798,13 @@ export function PixelHorizonCanvas({
       if (!isBattleAlert) {
         const herX = seatX + 1;
         const herY = (seatY | 0) - 9;
-        // Legs kicking gently forward
         ctx.fillStyle = "#1e293b";
         ctx.fillRect(herX + 3, herY + 9, 3, 2);
         ctx.fillRect(herX + 5, herY + 10, 2, 2);
-        // Warm rose sweater / torso
         ctx.fillStyle = season === "spring" ? "#f59e0b" : "#f43f5e";
         ctx.fillRect(herX + 1, herY + 4, 4, 5);
-        // Face
         ctx.fillStyle = "#fed7aa";
         ctx.fillRect(herX + 1, herY + 1, 3, 3);
-        // Long chestnut hair
         ctx.fillStyle = "#451a03";
         ctx.fillRect(herX, herY, 4, 2);
         ctx.fillRect(herX, herY + 1, 1, 6);
@@ -740,78 +812,84 @@ export function PixelHorizonCanvas({
         const hop = Math.sin(t * 0.28) > 0.3 ? -1 : 0;
         const herX = 63;
         const herY = 73 + hop;
-        // Standing legs
         ctx.fillStyle = "#1e293b";
         ctx.fillRect(herX + 1, herY + 9, 1, 5 - hop);
         ctx.fillRect(herX + 3, herY + 9, 1, 5 - hop);
-        // Warm rose sweater / torso
         ctx.fillStyle = season === "spring" ? "#f59e0b" : "#f43f5e";
         ctx.fillRect(herX + 1, herY + 4, 4, 5);
-        // Raised cheering / protective arms + subtle rose spark
         ctx.fillRect(herX, herY + 3 + hop, 1, 2);
         ctx.fillRect(herX + 5, herY + 3 + hop, 1, 2);
-        if (cycle >= 54 && cycle < 120) {
-          ctx.fillStyle = "rgba(251, 113, 133, 0.7)";
+        if (isPlaying || isWon || (cycle >= 54 && cycle < 120)) {
+          ctx.fillStyle = "rgba(251, 113, 133, 0.75)";
           ctx.fillRect(herX + 6, herY + 2, 1, 2);
         }
-        // Face
         ctx.fillStyle = "#fed7aa";
         ctx.fillRect(herX + 1, herY + 1, 3, 3);
-        // Long chestnut hair
         ctx.fillStyle = "#451a03";
         ctx.fillRect(herX, herY, 4, 2);
         ctx.fillRect(herX, herY + 1, 1, 6);
       }
 
-      // Character 2: Male (You) + Doctor Doom Portal Entrance & Energy Clash (140-tick cycle)
-      // Portal scale: opens 0..22, stays open 22..46, closes 46..58, reopens 120..140
+      // Character 2: Male (You) + Doctor Doom Portal Entrance & Energy Clash
       let portalScale = 0;
-      if (cycle < 22) {
-        portalScale = cycle / 22;
-      } else if (cycle < 46) {
-        portalScale = 1;
-      } else if (cycle < 58) {
-        portalScale = 1 - (cycle - 46) / 12;
-      } else if (cycle >= 122 && cycle < 132) {
-        portalScale = (cycle - 122) / 10;
-      } else if (cycle >= 132) {
-        portalScale = 1 - (cycle - 132) / 8;
-      }
-
-      // Doom visibility & horizontal step-out from portal (x: 165 -> 158)
-      const showDoom = cycle >= 20 && cycle <= 135;
+      let showDoom = false;
       let doomX = 158;
-      if (cycle >= 20 && cycle < 42) {
-        const stepProg = (cycle - 20) / 22;
-        doomX = Math.round(166 - stepProg * 8);
-      } else if (cycle >= 124) {
-        const backProg = Math.min(1, (cycle - 124) / 10);
-        doomX = Math.round(158 + backProg * 8);
+      let isClashing = false;
+
+      if (isPlaying) {
+        showDoom = true;
+        doomX = 158;
+        isClashing = true;
+      } else if (isWon) {
+        // Doom knocked back into an opening portal and banished!
+        const wt = g.outcomeTick;
+        portalScale = wt < 24 ? 1 : Math.max(0, 1 - (wt - 24) / 14);
+        showDoom = wt < 22;
+        doomX = Math.min(168, 158 + Math.round(wt * 0.5));
+      } else if (isLost) {
+        showDoom = true;
+        doomX = 154;
+      } else {
+        if (cycle < 22) {
+          portalScale = cycle / 22;
+        } else if (cycle < 46) {
+          portalScale = 1;
+        } else if (cycle < 58) {
+          portalScale = 1 - (cycle - 46) / 12;
+        } else if (cycle >= 122 && cycle < 132) {
+          portalScale = (cycle - 122) / 10;
+        } else if (cycle >= 132) {
+          portalScale = 1 - (cycle - 132) / 8;
+        }
+
+        showDoom = cycle >= 20 && cycle <= 135;
+        if (cycle >= 20 && cycle < 42) {
+          const stepProg = (cycle - 20) / 22;
+          doomX = Math.round(166 - stepProg * 8);
+        } else if (cycle >= 124) {
+          const backProg = Math.min(1, (cycle - 124) / 10);
+          doomX = Math.round(158 + backProg * 8);
+        }
+        isClashing = cycle >= 54 && cycle < 120;
       }
-      const isClashing = cycle >= 54 && cycle < 120;
 
       // Character 2: Male (You)
-      const himX = 74;
+      const himX = isWon ? 77 : isLost ? 71 : 74;
       const breathY = Math.sin(t * 0.14) > 0.4 ? 1 : 0;
       const himY = 72 + breathY;
-      // Dark jeans / legs
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(himX, himY + 10, 2, 5 - breathY);
       ctx.fillRect(himX + 4, himY + 10, 2, 5 - breathY);
-      // Cobalt hoodie torso
       ctx.fillStyle = "#2563eb";
       ctx.fillRect(himX, himY + 4, 6, 6);
-      // Forward casting arm (raised during clash, ready stance before)
       ctx.fillStyle = "#1d4ed8";
       ctx.fillRect(himX + 6, himY + (isClashing ? 5 : 6), 3, 2);
       if (isClashing) {
-        ctx.fillStyle = "#38bdf8";
+        ctx.fillStyle = g.counterWindow ? "#fde047" : "#38bdf8";
         ctx.fillRect(himX + 9, himY + 5, 2, 2);
       }
-      // Face
       ctx.fillStyle = "#fed7aa";
       ctx.fillRect(himX + 1, himY + 1, 4, 3);
-      // Dark hair
       ctx.fillStyle = "#09090b";
       ctx.fillRect(himX + 1, himY, 5, 2);
 
@@ -823,17 +901,14 @@ export function PixelHorizonCanvas({
         const ph = Math.max(4, Math.round(20 * portalScale));
         const swirl = Math.floor(t / 2) % 4;
 
-        // Outer emerald glow & golden-green rim
         ctx.fillStyle = "rgba(34, 197, 94, 0.35)";
         ctx.fillRect(px - ((pw / 2) | 0) - 2, py - ((ph / 2) | 0) - 1, pw + 4, ph + 2);
         ctx.fillStyle = "#22c55e";
         ctx.fillRect(px - ((pw / 2) | 0), py - ((ph / 2) | 0), pw, ph);
-        // Dark dimensional core
         if (pw > 4 && ph > 6) {
           ctx.fillStyle = "#052e16";
           ctx.fillRect(px - ((pw / 2) | 0) + 2, py - ((ph / 2) | 0) + 2, pw - 4, ph - 4);
         }
-        // Swirling golden-lime sparks around portal rim
         ctx.fillStyle = "#fde047";
         ctx.fillRect(px - ((pw / 2) | 0) + swirl, py - ((ph / 2) | 0), 2, 1);
         ctx.fillRect(px + ((pw / 2) | 0) - swirl, py + ((ph / 2) | 0) - 1, 2, 1);
@@ -845,21 +920,17 @@ export function PixelHorizonCanvas({
       if (showDoom) {
         const doomBob = Math.sin(t * 0.14 + 1.2) > 0.4 ? 1 : 0;
         const doomY = 71 + doomBob;
-        // Flowing dark-green cape behind Doom
         ctx.fillStyle = "#14532d";
         ctx.fillRect(doomX + 5, doomY + 3, 4, 12 - doomBob);
         ctx.fillRect(doomX + 7, doomY + 6, 3, 9 - doomBob);
-        // Dark armored legs & chestplate
         ctx.fillStyle = "#1e293b";
         ctx.fillRect(doomX + 1, doomY + 10, 2, 6 - doomBob);
         ctx.fillRect(doomX + 4, doomY + 10, 2, 6 - doomBob);
         ctx.fillStyle = "#334155";
         ctx.fillRect(doomX + 1, doomY + 4, 5, 6);
-        // Signature gold cape clasps on shoulders
         ctx.fillStyle = "#fbbf24";
         ctx.fillRect(doomX + 1, doomY + 4, 1, 1);
         ctx.fillRect(doomX + 5, doomY + 4, 1, 1);
-        // Emerald green hood + metallic silver mask
         ctx.fillStyle = "#166534";
         ctx.fillRect(doomX, doomY, 7, 4);
         ctx.fillRect(doomX + 5, doomY + 1, 2, 3);
@@ -868,7 +939,6 @@ export function PixelHorizonCanvas({
         ctx.fillStyle = "#09090b";
         ctx.fillRect(doomX + 1, doomY + 2, 1, 1);
         ctx.fillRect(doomX + 3, doomY + 2, 1, 1);
-        // Doom's forward gauntlet casting green magic during clash
         ctx.fillStyle = "#475569";
         ctx.fillRect(doomX - 3, doomY + 5, 4, 2);
         if (isClashing) {
@@ -877,23 +947,22 @@ export function PixelHorizonCanvas({
         }
       }
 
-      // Mid-air Energy Beam Clash across the Waterfall (active after Doom steps out)
+      // Mid-air Energy Beam Clash across the Waterfall
       if (isClashing) {
-        const clashX = 119 + Math.round(Math.sin(t * 0.25) * 3);
+        const clashX = isPlaying
+          ? Math.round(87 + (g.clashPct / 100) * 64)
+          : 119 + Math.round(Math.sin(t * 0.25) * 3);
         const beamY = 77;
-        // Your cyan-blue beam (left -> clash)
         ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
-        ctx.fillRect(85, beamY - 1, clashX - 85, 3);
+        ctx.fillRect(85, beamY - 1, Math.max(1, clashX - 85), 3);
         ctx.fillStyle = "#e0f2fe";
-        ctx.fillRect(85, beamY, clashX - 85, 1);
-        // Doctor Doom's green arcane beam (right -> clash)
+        ctx.fillRect(85, beamY, Math.max(1, clashX - 85), 1);
         ctx.fillStyle = "rgba(34, 197, 94, 0.45)";
-        ctx.fillRect(clashX, beamY - 1, 153 - clashX, 3);
+        ctx.fillRect(clashX, beamY - 1, Math.max(1, 153 - clashX), 3);
         ctx.fillStyle = "#bbf7d0";
-        ctx.fillRect(clashX, beamY, 153 - clashX, 1);
-        // Central clash explosion sparks
-        const sparkSize = Math.sin(t * 0.4) > 0 ? 5 : 3;
-        ctx.fillStyle = "#fef08a";
+        ctx.fillRect(clashX, beamY, Math.max(1, 153 - clashX), 1);
+        const sparkSize = Math.sin(t * 0.4) > 0 || (isPlaying && g.counterWindow) ? 5 : 3;
+        ctx.fillStyle = isPlaying && g.counterWindow ? "#f59e0b" : "#fef08a";
         ctx.fillRect(clashX - 2, beamY - 2, sparkSize, sparkSize);
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(clashX - 1, beamY - 1, 3, 3);
@@ -958,6 +1027,39 @@ export function PixelHorizonCanvas({
       if (now - lastFrame < 50) return; // ~20 FPS crisp retro cadence (mobile-friendly)
       lastFrame = now;
       tick += 1;
+
+      if (variant === "waterfall") {
+        const g = gameRef.current;
+        if (g.mode === "playing") {
+          // Doom pushes back steadily; speeds up slightly when cornered
+          const push = g.clashPct > 75 ? 0.72 : 0.56;
+          g.clashPct = Math.max(0, g.clashPct - push);
+
+          // Counter window every 48 ticks for 22 ticks
+          const mod = tick % 48;
+          const shouldCounter = mod >= 26 && mod < 46;
+          if (shouldCounter !== g.counterWindow) {
+            g.counterWindow = shouldCounter;
+            setCounterActive(shouldCounter);
+          }
+
+          if (tick % 3 === 0) {
+            setClashPctDisplay(Math.round(g.clashPct));
+          }
+
+          if (g.clashPct <= 0) {
+            g.mode = "lost";
+            g.counterWindow = false;
+            g.outcomeTick = 0;
+            setCounterActive(false);
+            setClashPctDisplay(0);
+            setGameMode("lost");
+          }
+        } else if (g.mode === "won" || g.mode === "lost") {
+          g.outcomeTick += 1;
+        }
+      }
+
       drawFrame(tick);
     };
 
@@ -1022,9 +1124,23 @@ export function PixelHorizonCanvas({
   return (
     <div
       ref={containerRef}
-      onClick={() => setChatIndex((prev) => (prev + 1) % dialogues.length)}
-      className="relative w-full overflow-hidden bg-transparent cursor-pointer select-none group"
-      title={isId ? "Klik untuk ganti obrolan" : "Click to cycle chat"}
+      onClick={() => {
+        if (gameMode === "playing") {
+          triggerBlast();
+        } else if (gameMode === "idle") {
+          setChatIndex((prev) => (prev + 1) % dialogues.length);
+        }
+      }}
+      className="relative w-full overflow-hidden bg-transparent cursor-pointer select-none touch-manipulation group"
+      title={
+        gameMode === "playing"
+          ? isId
+            ? "Tap cepat atau tekan Spasi!"
+            : "Tap rapidly or press Space!"
+          : isId
+            ? "Klik untuk ganti obrolan"
+            : "Click to cycle chat"
+      }
     >
       {/* Procedural Pixel-Art Waterfall Canvas full-bleed */}
       <canvas
@@ -1041,48 +1157,140 @@ export function PixelHorizonCanvas({
         className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent"
       />
 
-      {/* Crisp Pixel-Styled Floating Speech Bubble above the Characters */}
-      <div
-        key={chatIndex}
-        className={`pointer-events-none absolute bottom-[42%] z-20 transition-all duration-300 ${
-          currentChat.speaker === "her"
-            ? "left-[14%] sm:left-[20%]"
-            : currentChat.speaker === "doom"
-              ? "right-[14%] sm:right-[24%]"
-              : "left-[24%] sm:left-[28%]"
-        }`}
-      >
-        <div
-          className={`relative max-w-[210px] sm:max-w-[270px] px-2.5 py-1 rounded-lg border shadow-md text-[10px] sm:text-[11px] font-mono font-medium leading-snug animate-in fade-in slide-in-from-bottom-1 duration-200 ${
-            currentChat.speaker === "doom"
-              ? "bg-emerald-950/95 border-emerald-500/50 text-emerald-100"
-              : "bg-card/95 border-border text-foreground"
-          }`}
-        >
-          {currentChat.text}
-          <span
-            aria-hidden="true"
-            className={`absolute -bottom-1.5 w-2.5 h-2.5 rotate-45 border-r border-b ${
-              currentChat.speaker === "doom"
-                ? "right-4 bg-emerald-950 border-emerald-500/50"
-                : "left-4 bg-card border-border"
+      {/* Idle: Floating Speech Bubble + "Fight Doom" Trigger Button */}
+      {gameMode === "idle" && (
+        <>
+          <div
+            key={chatIndex}
+            className={`pointer-events-none absolute bottom-[42%] z-20 transition-all duration-300 ${
+              currentChat.speaker === "her"
+                ? "left-[14%] sm:left-[20%]"
+                : currentChat.speaker === "doom"
+                  ? "right-[14%] sm:right-[24%]"
+                  : "left-[24%] sm:left-[28%]"
             }`}
-          />
+          >
+            <div
+              className={`relative max-w-[210px] sm:max-w-[270px] px-2.5 py-1 rounded-lg border shadow-md text-[10px] sm:text-[11px] font-mono font-medium leading-snug animate-in fade-in slide-in-from-bottom-1 duration-200 ${
+                currentChat.speaker === "doom"
+                  ? "bg-emerald-950/95 border-emerald-500/50 text-emerald-100"
+                  : "bg-card/95 border-border text-foreground"
+              }`}
+            >
+              {currentChat.text}
+              <span
+                aria-hidden="true"
+                className={`absolute -bottom-1.5 w-2.5 h-2.5 rotate-45 border-r border-b ${
+                  currentChat.speaker === "doom"
+                    ? "right-4 bg-emerald-950 border-emerald-500/50"
+                    : "left-4 bg-card border-border"
+                }`}
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              startGame();
+            }}
+            className="absolute top-3 left-3 sm:left-5 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] text-white text-[10px] font-mono font-bold tracking-wider uppercase shadow-[0_3px_0_0_#1e3a8a] hover:-translate-y-0.5 active:translate-y-[1px] transition-all cursor-pointer"
+          >
+            <span>{isId ? "⚔ Lawan Doom" : "⚔ Fight Doom"}</span>
+            {wins > 0 && <span className="text-sky-200">({wins})</span>}
+          </button>
+        </>
+      )}
+
+      {/* Playing: Compact Beam Clash Tug-of-War HUD */}
+      {gameMode === "playing" && (
+        <div className="pointer-events-none absolute top-3 inset-x-3 sm:inset-x-5 z-20 flex items-center justify-between gap-2">
+          <div className="flex-1 max-w-sm mx-auto rounded-full bg-card/90 border border-border/80 px-3 py-1.5 shadow-lg space-y-1">
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold">
+              <span className="text-sky-400">YOU {clashPctDisplay}%</span>
+              <span className={counterActive ? "text-amber-400 animate-pulse" : "text-muted-foreground"}>
+                {counterActive
+                  ? isId
+                    ? "⚡ COUNTER 2X!"
+                    : "⚡ 2X COUNTER!"
+                  : isId
+                    ? "TAP / SPASI!"
+                    : "TAP / SPACE!"}
+              </span>
+              <span className="text-emerald-400">DOOM {100 - clashPctDisplay}%</span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-emerald-500/70 overflow-hidden">
+              <div
+                className="h-full bg-sky-400 transition-[width] duration-75"
+                style={{ width: `${clashPctDisplay}%` }}
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              exitGame();
+            }}
+            className="pointer-events-auto px-2.5 py-1 rounded-full bg-card/90 border border-border text-[10px] font-mono font-bold text-muted-foreground hover:text-foreground cursor-pointer"
+          >
+            {isId ? "Keluar" : "Exit"}
+          </button>
         </div>
-      </div>
+      )}
+
+      {/* Win / Lose Overlay */}
+      {(gameMode === "won" || gameMode === "lost") && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-card/95 border border-border shadow-xl font-mono"
+        >
+          <span
+            className={`text-[11px] font-bold ${
+              gameMode === "won" ? "text-sky-400" : "text-emerald-400"
+            }`}
+          >
+            {gameMode === "won"
+              ? isId
+                ? "DOOM TERUSIR!"
+                : "DOOM BANISHED!"
+              : isId
+                ? "DOOM MENANG!"
+                : "DOOM PREVAILS!"}
+          </span>
+          <button
+            type="button"
+            onClick={startGame}
+            className="px-2.5 py-1 rounded-full bg-foreground text-background text-[10px] font-bold cursor-pointer hover:opacity-90"
+          >
+            {isId ? "Main Lagi" : "Retry"}
+          </button>
+          <button
+            type="button"
+            onClick={exitGame}
+            className="px-2 py-1 rounded-full border border-border text-[10px] text-muted-foreground hover:text-foreground cursor-pointer"
+          >
+            {isId ? "Tutup" : "Close"}
+          </button>
+        </div>
+      )}
 
       {/* Top-Right Interactive Season Pill (Winter ↔ Autumn) */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setSeason((prev) => (prev === "winter" ? "spring" : "winter"));
-        }}
-        className="absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/85 hover:bg-card border border-border/80 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase transition-colors cursor-pointer"
-        title="Switch pixel-art season"
-      >
-        {season === "winter" ? "❄ WINTER" : "✦ AUTUMN"} • 25 FPS
-      </button>
+      {gameMode === "idle" && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setSeason((prev) => (prev === "winter" ? "spring" : "winter"));
+          }}
+          className="absolute top-3 right-3 sm:right-5 z-20 px-2.5 py-0.5 rounded-full bg-card/85 hover:bg-card border border-border/80 text-[10px] font-mono font-bold text-foreground tracking-wider uppercase transition-colors cursor-pointer"
+          title="Switch pixel-art season"
+        >
+          {season === "winter" ? "❄ WINTER" : "✦ AUTUMN"} • 20 FPS
+        </button>
+      )}
 
       {/* Optional Foreground Content Slot */}
       {children && (
